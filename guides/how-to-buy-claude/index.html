@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude 怎么买？订阅和 API 怎么选，买号前先看这些坑 | API Ranking</title>
+<meta name="description" content="先看结论：官方订阅和 API 怎么付款、能不能退，国内怎么买 Claude，买 Claude 账号常见的被骗方式和防法，一页说清。Claude 怎么买划算？订阅（Pro、Max）按月付，网页、桌面、手机和 Claude Code 共用额度；API 先充值按 token 扣，适合接 Claude Code、Codex、agent 写代码。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude 怎么买？订阅和 API 怎么选，买号前先看这些坑 | API Ranking">
+<meta property="og:description" content="先看结论：官方订阅和 API 怎么付款、能不能退，国内怎么买 Claude，买 Claude 账号常见的被骗方式和防法，一页说清。Claude 怎么买划算？订阅（Pro、Max）按月付，网页、桌面、手机和 Claude Code 共用额度；API 先充值按 token 扣，适合接 Claude Code、Codex、agent 写代码。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 怎么买？订阅和 API 怎么选，买号前先看这些坑 | API Ranking">
+<meta name="twitter:description" content="先看结论：官方订阅和 API 怎么付款、能不能退，国内怎么买 Claude，买 Claude 账号常见的被骗方式和防法，一页说清。Claude 怎么买划算？订阅（Pro、Max）按月付，网页、桌面、手机和 Claude Code 共用额度；API 先充值按 token 扣，适合接 Claude Code、Codex、agent 写代码。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude 怎么买？订阅和 API 怎么选，买号前先看这些坑",
+      "description": "Claude 订阅与 API 的区别、各自的购买和付款方式、退款规则、按用法怎么选，以及买 Claude 账号的常见坑",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-16",
+      "dateModified": "2026-10-16",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/how-to-buy-claude"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude 怎么买", "item": "https://www.apiranking.top/guides/how-to-buy-claude"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Claude 怎么买划算？","acceptedAnswer":{"@type":"Answer","text":"看你怎么用。要网页、手机这些官方界面，而且多数时候够用，订阅 Pro 最省心；天天写代码、Pro 总撞上限，再看 Max 或改用 API；一个月用不了几次，按量付费的 API 更省。也可以订阅和 API 一起用，不必二选一。"}},
+        {"@type":"Question","name":"国内怎么买 Claude？","acceptedAnswer":{"@type":"Answer","text":"官方支持地区里没有中国大陆、香港、澳门，官方订阅要支持地区的银行卡。国内更常见的做法是买 API：中转站可以用人民币按量充值，拿到地址和 key 接进 Claude Code 这类客户端，不用登录个人 Claude 账号。第一次先少充一点。"}},
+        {"@type":"Question","name":"Claude API 怎么买？","acceptedAnswer":{"@type":"Answer","text":"官方：登录 Claude Console（platform.claude.com），在 Settings → Billing 绑卡、点 Buy credits 充值，先充后用。买的额度一年后过期、不能延期、不退。中转站：注册后充值，在后台生成 key，按站内价格扣费，比价时把缓存价一起看。"}},
+        {"@type":"Question","name":"Claude Code 怎么买？要单独付费吗？","acceptedAnswer":{"@type":"Answer","text":"不用单独买。Pro 和 Max 订阅都包含 Claude Code，用自己的订阅账号登录就能用，和网页共用额度。也可以不订阅，直接给 Claude Code 配 API key，按实际用量扣费。电脑上设了 ANTHROPIC_API_KEY，Claude Code 会优先用它按 API 扣钱，输入 /status 可以看当前用的是哪种。"}},
+        {"@type":"Question","name":"Claude 账号购买靠谱吗？","acceptedAnswer":{"@type":"Answer","text":"不建议。官方条款不允许把账号登录信息给别人，也不允许让别人用你的账号，买来的号本身就违规。常见的坑有：说好的 5x 独享号，登录一看是 Pro 或额度已被用过；说「不是中转」，实际让你跑脚本把请求改到第三方地址；说「封号包补」，出事后再加条件不退。"}},
+        {"@type":"Question","name":"Claude 怎么付款？能用支付宝、微信吗？","acceptedAnswer":{"@type":"Answer","text":"官方网页订阅只收信用卡或借记卡，不能用支付宝、微信；在手机 App 里订阅，付款方式由 App Store 或 Google Play 决定。官方 API 也是在 Console 绑卡充值。想用人民币付，常见做法是在中转站充值买 API。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/how-to-buy-claude/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/how-to-buy-claude/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Claude 怎么买</h1>
+    <p>先想清楚买订阅还是买 API，再看怎么付款；买号之前先看第五节</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>Claude 有两种买法：<strong>订阅</strong>（Pro 可按月或按年付，Max 按月付，网页、桌面、手机和用订阅登录的 Claude Code 共用额度），和 <strong>API</strong>（先充值，按 token 扣，接 Claude Code、Codex、agent 这类客户端）。</li>
+      <li>官方网页订阅只收信用卡或借记卡；官方支持地区里没有中国大陆、香港、澳门。</li>
+      <li>在国内、主要用来写代码：更常见的是买 API，中转站可以用人民币按量充值，先少充一点试。看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</li>
+      <li>不建议买「成品号」：条款不允许把账号给别人用；常见坑是收钱后交付的其实是第三方 key、套餐货不对板、封号不退。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、先分清：订阅还是 API</h2>
+
+  <table>
+    <thead><tr><th></th><th>订阅（Pro / Max）</th><th>API</th></tr></thead>
+    <tbody>
+      <tr><td>能用在哪</td><td>网页、桌面端、手机，以及用订阅账号登录的 Claude Code</td><td>Claude Code、Codex、agent 等能填地址和 key 的客户端，脚本、自己的程序</td></tr>
+      <tr><td>怎么计费</td><td>固定月费，5 小时窗口加每周上限</td><td>按实际用的 token 扣余额，没有订阅那种窗口</td></tr>
+      <tr><td>怎么付钱</td><td>官方网页绑卡；手机 App 走应用商店</td><td>官方 Console 绑卡预充值；中转站一般能用人民币充值</td></tr>
+      <tr><td>用完了怎样</td><td>等重置、升级，或开按量加购（按 API 原价扣）</td><td>余额用完就调不了，充值后接着用</td></tr>
+      <tr><td>适合谁</td><td>离不开官方网页和手机端的人</td><td>主要写代码、用量忽高忽低、接自己程序的人</td></tr>
+    </tbody>
+  </table>
+  <p>两种账各算各的：订阅不会让你多出 API 余额，充 API 也不会加订阅额度。唯一交叉的是 Max：每月含一笔官方 API 额度（Max 5x 100 美元、Max 20x 200 美元），只能用在 API 调用上，不能用于 Claude Code 和 Claude 应用，当月不用就作废。</p>
+
+  <h2 style="margin-top:36px;">二、订阅怎么买</h2>
+
+  <ul>
+    <li><strong>流程</strong>：登录 claude.ai → 升级 → 选 Pro 或 Max → 填卡付款。在支持地区的手机 App 里也能订，由 App Store / Google Play 收款。</li>
+    <li><strong>价格</strong>：Pro 20 美元/月，年付一次付 200 美元（折合约 17 美元/月），Max 分 100 和 200 美元/月两档，不含税。各档额度差多少，看 <a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a> 里的价格表。</li>
+    <li><strong>付款方式</strong>：网页订阅只收信用卡或借记卡，不收 PayPal、支付宝、微信这类。</li>
+    <li><strong>卡被拒</strong>：官方给的排查方向是——卡的账单地址要在<a href="https://www.anthropic.com/supported-countries" rel="nofollow noopener" target="_blank">支持地区名单</a>里，并且和卡的发行国家一致；银行要求 3DS 验证的要完成验证。</li>
+    <li><strong>退款</strong>：官方默认<strong>不退</strong>，条款或当地法律另有规定的除外；欧洲经济区和英国用户 14 天内可以按用量比例退；在 App Store 订阅的只能找苹果退。见官方<a href="https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan" rel="nofollow noopener" target="_blank">退款说明</a>。</li>
+    <li><strong>取消</strong>：不想续费，在下次扣费日前取消，已付的这一期照常用到结束。</li>
+    <li><strong>Claude Code</strong>：Pro 和 Max 都包含，用你自己的订阅账号登录就能用，不用另买。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">三、API 怎么买</h2>
+
+  <h3>官方 API</h3>
+  <ul>
+    <li>登录 Claude Console（platform.claude.com），进 Settings → Billing，绑卡后点 Buy credits 充值，<strong>先充后用</strong>，余额用完就调不了。</li>
+    <li>可以开自动续充：余额低于你设的数就自动补到目标金额。</li>
+    <li>买的额度<strong>一年后过期，不能延期，也不退</strong>。见官方<a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" rel="nofollow noopener" target="_blank">API 付款说明</a>。</li>
+    <li>API 和订阅用的是同一份支持地区名单。</li>
+  </ul>
+
+  <h3>中转站</h3>
+  <ul>
+    <li>注册、充值（一般支持人民币），在后台生成 key，拿到接口地址和 key 填进客户端。Claude Code、Codex、agent 各自要的接口协议不同，填法见 <a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a>。</li>
+    <li>不用登录你个人的 Claude 账号，也就没有个人账号可封；但站方上游出问题时，这家站会一阵子不稳或报错。</li>
+    <li>挑站看三件事：价格（输入、输出和缓存价一起看，见 <a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5 价格对比</a>）、给的是不是真 Claude（拿到 key 后可以<a href="../../verify-yourself/index.html">自己检测</a>）、站本身靠不靠谱（见 <a href="../../guides/how-to-judge-relay/index.html">中转站靠不靠谱怎么判断</a>）。</li>
+    <li>余额能不能退、会不会过期，各站规则不同，充值前看清；第一次只充够试用的量，试用时看看账单里缓存命中有没有按缓存价扣（<a href="../../verify-yourself/index.html">在线检测</a>也能测扣费和缓存）。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">四、哪种划算：按你的用法选</h2>
+
+  <table>
+    <thead><tr><th>你的情况</th><th>先选</th></tr></thead>
+    <tbody>
+      <tr><td>主要聊天，要网页和手机端</td><td>Pro</td></tr>
+      <tr><td>天天写代码，Pro 经常撞上限</td><td>Max，或改用 API</td></tr>
+      <tr><td>一个月只用几次</td><td>API 按量付费</td></tr>
+      <tr><td>脚本、自动化、接自己的产品</td><td>API</td></tr>
+      <tr><td>聊天和写代码都要</td><td>订阅 + API 一起用，订阅不够时用 API 补</td></tr>
+      <tr><td>在国内、没有官方付款条件，主要写代码</td><td>中转站 API</td></tr>
+    </tbody>
+  </table>
+  <p>拿不准就先订一个月 Pro，看自己是不是经常撞上限，再决定升级还是转 API。API 这边先少充一点，跑几天看实际花多少。</p>
+
+  <h2 style="margin-top:36px;">五、买 Claude 账号前先看这几个坑</h2>
+
+  <p>官方<a href="https://www.anthropic.com/legal/consumer-terms" rel="nofollow noopener" target="_blank">用户条款</a>写明：不能把账号登录信息给别人，也不能让别人用你的账号。买来的号本身就违规；邮箱和账号控制权不在你手里，号被卖家收回或被封之后，你很可能没办法自己恢复。</p>
+
+  <p>买号的人常遇到的情况：</p>
+  <table>
+    <thead><tr><th>卖家说</th><th>实际可能遇到</th><th>怎么防</th></tr></thead>
+    <tbody>
+      <tr><td>「5x / 20x 独享号」</td><td>登录后显示 Pro，或者本周额度已经被用掉一截</td><td>Settings → Usage 能看到套餐档位和已用量；但这一眼只能发现货不对板，证明不了号是你独享的</td></tr>
+      <tr><td>「不是中转」</td><td>付款后让你在终端跑一段脚本、填一个 key，脚本把 Claude Code 的请求地址改成了第三方域名</td><td>不运行卖家发来的脚本。看配置里有没有 ANTHROPIC_BASE_URL 指向陌生地址；在 Claude Code 输入 /status 可以看当前是账号登录还是 key</td></tr>
+      <tr><td>「封号包补」</td><td>收款后再加条件，比如「桌面端不保」，出事就按条件拒绝退款</td><td>这类承诺很难兑现，别把它当成付款的理由</td></tr>
+      <tr><td>「给你账号」</td><td>只发登录验证码，邮箱不交给你</td><td>邮箱不在你手里，号随时能被收回；只给验证码的号别买</td></tr>
+      <tr><td>「扫码转账，马上开」</td><td>钱转过去就没有平台能帮你追</td><td>别直接扫码转账</td></tr>
+    </tbody>
+  </table>
+  <p>另外，有人买来的号登录后几小时内就被封了。</p>
+  <p>如果你要的其实是「Claude Code 能用来写代码」，直接买 API 就行：认准明码标价、能少量充值试用的服务，拿到 key 后先<a href="../../verify-yourself/index.html">检测一下是不是真 Claude</a>。</p>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>Claude 怎么买划算？</strong></p>
+  <p>看你怎么用。要网页、手机这些官方界面，而且多数时候够用，订阅 Pro 最省心；天天写代码、Pro 总撞上限，再看 Max 或改用 API；一个月用不了几次，按量付费的 API 更省。也可以订阅和 API 一起用，不必二选一。</p>
+
+  <p><strong>国内怎么买 Claude？</strong></p>
+  <p>官方支持地区里没有中国大陆、香港、澳门，官方订阅要支持地区的银行卡。国内更常见的做法是买 API：中转站可以用人民币按量充值，拿到地址和 key 接进 Claude Code 这类客户端，不用登录个人 Claude 账号。第一次先少充一点。</p>
+
+  <p><strong>Claude API 怎么买？</strong></p>
+  <p>官方：登录 Claude Console（platform.claude.com），在 Settings → Billing 绑卡、点 Buy credits 充值，先充后用。买的额度一年后过期、不能延期、不退。中转站：注册后充值，在后台生成 key，按站内价格扣费，比价时把缓存价一起看。</p>
+
+  <p><strong>Claude Code 怎么买？要单独付费吗？</strong></p>
+  <p>不用单独买。Pro 和 Max 订阅都包含 Claude Code，用自己的订阅账号登录就能用，和网页共用额度。也可以不订阅，直接给 Claude Code 配 API key，按实际用量扣费。电脑上设了 ANTHROPIC_API_KEY，Claude Code 会优先用它按 API 扣钱，输入 /status 可以看当前用的是哪种。</p>
+
+  <p><strong>Claude 账号购买靠谱吗？</strong></p>
+  <p>不建议。官方条款不允许把账号登录信息给别人，也不允许让别人用你的账号，买来的号本身就违规。常见的坑有：说好的 5x 独享号，登录一看是 Pro 或额度已被用过；说「不是中转」，实际让你跑脚本把请求改到第三方地址；说「封号包补」，出事后再加条件不退。</p>
+
+  <p><strong>Claude 怎么付款？能用支付宝、微信吗？</strong></p>
+  <p>官方网页订阅只收信用卡或借记卡，不能用支付宝、微信；在手机 App 里订阅，付款方式由 App Store 或 Google Play 决定。官方 API 也是在 Console 绑卡充值。想用人民币付，常见做法是在中转站充值买 API。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办？限额规则、重置时间与订阅价格</a></li>
+    <li><a href="../../guides/claude-ban/index.html">Claude 封号了怎么办？原因、申诉与替代方案</a></li>
+    <li><a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程：Claude Code / Codex / Cursor</a></li>
+    <li><a href="../../rankings/claude-api/index.html">Claude API 中转站排行</a></li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

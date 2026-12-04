@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>中转站渠道分组科普：Max / 逆向 / Kiro / 反重力 / 官转 8 类技术来源详解 | API Ranking</title>
+<meta name="description" content="先看结论：常有人问 Kiro是什么、Claude Kiro 和 AWS-Q 渠道是什么关系，本文一并讲清，并解释Kiro逆向是什么、AWSQ逆向是什么意思、Claude逆向是什么意思，以及Kiro是Claude吗。AI API 中转站后台的「Claude Max」「逆向 0.3x」「claude_cc」「Kiro 渠道」「反重力」「官转」「直连」「拼车」都是什么意思？本文按技术来源把常见 8 类渠道分组讲清楚：哪种最便宜、哪种最稳定、各自的掉包/降级/跑路风险，帮你看懂中转站后台「分组倍率」的门道，充值前就分清哪些分组值得用、哪些便宜背后有坑，选对真正靠谱的渠道。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="中转站渠道分组科普：Max / 逆向 / Kiro / 反重力 / 官转 8 类技术来源详解 | API Ranking">
+<meta property="og:description" content="先看结论：常有人问 Kiro是什么、Claude Kiro 和 AWS-Q 渠道是什么关系，本文一并讲清，并解释Kiro逆向是什么、AWSQ逆向是什么意思、Claude逆向是什么意思，以及Kiro是Claude吗。AI API 中转站后台的「Claude Max」「逆向 0.3x」「claude_cc」「Kiro 渠道」「反重力」「官转」「直连」「拼车」都是什么意思？本文按技术来源把常见 8 类渠道分组讲清楚：哪种最便宜、哪种最稳定、各自的掉包/降级/跑路风险，帮你看懂中转站后台「分组倍率」的门道，充值前就分清哪些分组值得用、哪些便宜背后有坑，选对真正靠谱的渠道。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中转站渠道分组科普：Max / 逆向 / Kiro / 反重力 / 官转 8 类技术来源详解 | API Ranking">
+<meta name="twitter:description" content="先看结论：常有人问 Kiro是什么、Claude Kiro 和 AWS-Q 渠道是什么关系，本文一并讲清，并解释Kiro逆向是什么、AWSQ逆向是什么意思、Claude逆向是什么意思，以及Kiro是Claude吗。AI API 中转站后台的「Claude Max」「逆向 0.3x」「claude_cc」「Kiro 渠道」「反重力」「官转」「直连」「拼车」都是什么意思？本文按技术来源把常见 8 类渠道分组讲清楚：哪种最便宜、哪种最稳定、各自的掉包/降级/跑路风险，帮你看懂中转站后台「分组倍率」的门道，充值前就分清哪些分组值得用、哪些便宜背后有坑，选对真正靠谱的渠道。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "AI API 中转站渠道分组科普：8 类渠道技术来源详解",
+      "description": "把中转站后台五花八门的「渠道分组」按技术来源归类讲清楚",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/channel-groups"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "渠道分组科普", "item": "https://www.apiranking.top/guides/channel-groups"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "中转站的倍率是什么意思？怎么算？", "acceptedAnswer": {"@type": "Answer", "text": "倍率就是站价是官方价的几倍。中转站习惯把 1 元人民币当 1 美元额度用，所以站价 ≈ 官方美元价 × 倍率，按人民币收（后台把模型倍率和分组倍率分开写的，两个相乘）：Claude Sonnet 5.5 官方输入 $2/百万 token，1.5x 就是 ¥3/百万，0.5x 就是 ¥1/百万。有的站充值不是 1 元换 1 美元（比如 ¥0.5 就换 $1 额度），实付就再打对折；不想算就直接看 比价页，每个渠道的站价都列好了。倍率低于 1 多是订阅切片、IDE 配额或逆向渠道，越低越要看清是哪一类，对照上面 8 类说明。"}},
+        {"@type": "Question", "name": "倍率越高越好还是越低越好？", "acceptedAnswer": {"@type": "Answer", "text": "对花钱来说越低越便宜：同一个模型、充值比例相同时，0.5x 的站价只有 1x 的一半。但倍率只管价格，不管渠道：倍率低于 1 的多是订阅切片、IDE 配额或逆向渠道，稳不稳、真不真要另外看；倍率高也不代表更真。挑站时先看渠道类型和检测结果，再在同一类渠道里比倍率。不用自己算，比价页已经把每个渠道按倍率换算成站价了。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/channel-groups/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/channel-groups/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link active">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow">
+
+  <div class="cms-content"><!-- Hero -->
+<div style="padding:32px 0 24px; text-align:center; border-bottom:1px solid var(--border);">
+  <h1 style="font-family:var(--mono); font-size:36px; font-weight:800; line-height:1.2; margin:0 0 12px; letter-spacing:.02em;">
+    比价表里的<br><em style="font-style:normal; background:linear-gradient(90deg,#4f8ef7,#16a34a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">「分组名」</em>都是什么？
+  </h1>
+  <p style="color:var(--text-2); font-size:13px; margin:0;">Max / 逆向 / Kiro / 反重力 / 官转 / Vertex · 按技术来源讲清 8 类</p>
+</div>
+
+<!-- 一句话引言 -->
+<div style="margin:24px 0; padding:16px 20px; background:var(--bg-card); border-left:3px solid var(--blue); border-radius:4px; font-size:14px; line-height:1.8; color:var(--text-2);">
+  访问 Claude / GPT / Gemini 这些模型，<strong style="color:var(--text-1);">技术上有不止一种途径</strong>——官方 API、订阅套餐、第三方云（Vertex / Bedrock）、IDE 免费额度、甚至逆向网页版……每种途径成本不同、限制不同。中转站把这些来源做成「分组」卖给你，每个分组 = <strong style="color:var(--text-1);">一种特定上游 + 一套定价策略</strong>。
+</div>
+
+<!-- 三档信任度 chip 速览 -->
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:24px 0;">
+  <div style="padding:14px 14px; background:rgba(22,163,74,.06); border-left:3px solid #16a34a; border-radius:4px;">
+    <div style="font-size:12px; color:#16a34a; font-weight:700; letter-spacing:.04em; margin-bottom:6px;">● 完美</div>
+    <div style="font-size:12px; line-height:1.65; color:var(--text-2);">官转 / Max 套餐 / Claude Code 专属<br><span style="color:var(--text-3);">底层=官方 API，行为完全对齐</span></div>
+  </div>
+  <div style="padding:14px 14px; background:rgba(79,142,247,.06); border-left:3px solid #4f8ef7; border-radius:4px;">
+    <div style="font-size:12px; color:#4f8ef7; font-weight:700; letter-spacing:.04em; margin-bottom:6px;">● 良好</div>
+    <div style="font-size:12px; line-height:1.65; color:var(--text-2);">Vertex / Bedrock / Kiro / 反重力<br><span style="color:var(--text-3);">底层正版，细节字段或有差异</span></div>
+  </div>
+  <div style="padding:14px 14px; background:rgba(245,158,11,.06); border-left:3px solid #f59e0b; border-radius:4px;">
+    <div style="font-size:12px; color:#f59e0b; font-weight:700; letter-spacing:.04em; margin-bottom:6px;">● 看实现</div>
+    <div style="font-size:12px; line-height:1.65; color:var(--text-2);">逆向 / 按次计费<br><span style="color:var(--text-3);">非官方接口，能不能用因站而异</span></div>
+  </div>
+</div>
+
+<!-- Claude Code 客户端兼容性表 -->
+<div id="cc-pick" style="margin:32px 0 28px; padding:20px 24px; background:var(--bg-card); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:8px;">
+    <span style="font-size:18px;">⭐</span>
+    <h2 style="margin:0; font-size:18px; font-weight:700;">用 Claude Code 客户端的话，挑哪几个分组</h2>
+  </div>
+  <p style="font-size:13px; color:var(--text-2); margin:0 0 14px;">不同分组对 CC 的兼容性差很多，按「能用 + 行为对齐官方」从优到劣排：</p>
+  <table style="width:100%; border-collapse:collapse; font-size:13px;">
+    <thead>
+      <tr style="background:rgba(255,255,255,.03);">
+        <th style="padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); font-family:var(--mono); font-size:11px; color:var(--text-2); letter-spacing:.04em;">分组类型</th>
+        <th style="padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); font-family:var(--mono); font-size:11px; color:var(--text-2); letter-spacing:.04em;">CC 兼容性</th>
+        <th style="padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); font-family:var(--mono); font-size:11px; color:var(--text-2); letter-spacing:.04em;">说明</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><a href="#max" style="color:var(--blue);">Max 套餐</a></td><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><span style="padding:2px 8px; background:rgba(22,163,74,.12); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">完美</span></td><td style="padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-2);">订阅本就是为 CC 设计；许多 Max 分组只接受 CC 客户端</td></tr>
+      <tr><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><a href="#cc-only" style="color:var(--blue);">Claude Code 专属</a></td><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><span style="padding:2px 8px; background:rgba(22,163,74,.12); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">完美</span></td><td style="padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-2);">顾名思义，非 CC 客户端调不通</td></tr>
+      <tr><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><a href="#official" style="color:var(--blue);">官转 / 直连</a></td><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><span style="padding:2px 8px; background:rgba(22,163,74,.12); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">完美</span></td><td style="padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-2);">底层就是 Anthropic 官方 API，行为完全对齐</td></tr>
+      <tr><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><a href="#vertex" style="color:var(--blue);">Vertex / Bedrock</a></td><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><span style="padding:2px 8px; background:rgba(79,142,247,.12); color:#4f8ef7; font-size:11px; font-weight:600; border-radius:3px;">良好</span></td><td style="padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-2);">底层真 Claude，需 CC 支持 Vertex/Bedrock 模式或站内协议转换</td></tr>
+      <tr><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><a href="#kiro" style="color:var(--blue);">Kiro</a></td><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><span style="padding:2px 8px; background:rgba(79,142,247,.12); color:#4f8ef7; font-size:11px; font-weight:600; border-radius:3px;">良好</span></td><td style="padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-2);">底层 AWS Bedrock 的 Claude，中转站做协议转换后输出标准格式</td></tr>
+      <tr><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><a href="#reverse" style="color:var(--blue);">逆向</a></td><td style="padding:8px 10px; border-bottom:1px solid var(--border);"><span style="padding:2px 8px; background:rgba(245,158,11,.12); color:#f59e0b; font-size:11px; font-weight:600; border-radius:3px;">看实现</span></td><td style="padding:8px 10px; border-bottom:1px solid var(--border); color:var(--text-2);">网页协议封装，stop_reason / 流式 / 长上下文可能与官方差异</td></tr>
+      <tr><td style="padding:8px 10px;"><a href="#per-call" style="color:var(--blue);">按次计费</a></td><td style="padding:8px 10px;"><span style="padding:2px 8px; background:rgba(245,158,11,.12); color:#f59e0b; font-size:11px; font-weight:600; border-radius:3px;">看实现</span></td><td style="padding:8px 10px; color:var(--text-2);">取决于上游；单次请求隐含上下文/输出上限，长会话易被截</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 8 个渠道分类 -->
+<div style="margin:32px 0 8px; text-align:center;">
+  <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:6px;">8   T Y P E S</div>
+  <h2 style="margin:0; font-size:22px; font-weight:700;">8 类常见渠道分组</h2>
+</div>
+
+<!-- ① 官转 / 直连（完美·绿） -->
+<div id="official" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #16a34a; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#16a34a; line-height:1;">01</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">官转 / 直连</h2>
+    <span style="padding:2px 8px; background:rgba(22,163,74,.12); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">完美</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：中转站直接持有 Anthropic / OpenAI / Google 的官方 API key，收到请求转发到官方端点，响应原样转回。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">官转</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">直连克劳德</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Claude 官方</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型场景</strong>：上下文长度、模型版本、stop_reason、流式输出完全按官方文档来。</p>
+  </div>
+</div>
+
+<!-- ② Max 套餐（完美·绿） -->
+<div id="max" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #16a34a; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#16a34a; line-height:1;">02</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">Max / Pro / Plus 订阅套餐</h2>
+    <span style="padding:2px 8px; background:rgba(22,163,74,.12); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">完美</span>
+    <span style="padding:2px 8px; background:rgba(229,57,53,.1); color:#e53935; font-size:11px; font-weight:600; border-radius:3px;">$200/月</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：各家官方的个人订阅都含一定调用额度——Anthropic 的 Claude Pro / Max（Max 约 $200/月）、OpenAI 的 ChatGPT Plus / Pro。中转站买若干份订阅组成「号池」，切片按 token 转卖。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Max</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">纯 MAX</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Claude Max（仅 CC）</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Pro号池</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Plus号池</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">codex-pro</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型限制</strong>：订阅有官方频率上限 + 中转站为多用户共用再叠加一层；部分渠道只允许 Claude Code / Codex 等官方客户端访问。</p>
+  </div>
+</div>
+
+<!-- ③ CC 专属（完美·绿） -->
+<div id="cc-only" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #16a34a; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#16a34a; line-height:1;">03</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">Claude Code / Codex 专属</h2>
+    <span style="padding:2px 8px; background:rgba(22,163,74,.12); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">完美</span>
+    <span style="padding:2px 8px; background:var(--bg-hover); color:var(--text-2); font-size:11px; font-weight:500; border-radius:3px;">仅 CC / Codex 客户端</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：渠道只接受官方 CLI 客户端（Anthropic 的 Claude Code、OpenAI 的 Codex）发来的请求，拒绝普通 SDK / 第三方编辑器。通常通过 User-Agent / anthropic-version 请求头判断。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">claude_cc</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Claude Code 专属</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">仅 CC</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">codex-pro</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型限制</strong>：用 Cline / Cursor / Continue / 自写 SDK 调不通，必须官方 Claude Code / Codex CLI。</p>
+  </div>
+</div>
+
+<!-- ④ Vertex / Bedrock（良好·蓝） -->
+<div id="vertex" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #4f8ef7; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#4f8ef7; line-height:1;">04</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">Vertex / AWS Bedrock</h2>
+    <span style="padding:2px 8px; background:rgba(79,142,247,.12); color:#4f8ef7; font-size:11px; font-weight:600; border-radius:3px;">良好</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：Anthropic 把 Claude 同时上架到 Google Cloud Vertex AI 和 AWS Bedrock。中转站通过这两个云的企业 API 转发——本质仍是 Claude，只是中间多一层云厂商。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Vertex</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">AWS 分组</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型特征</strong>：与 Anthropic 官方 API 功能几乎一致，请求结构有细微差异（需要 Vertex/Bedrock SDK 或额外认证字段）。</p>
+  </div>
+</div>
+
+<!-- ⑤ Kiro（良好·蓝） -->
+<div id="kiro" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #4f8ef7; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#4f8ef7; line-height:1;">05</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">Kiro 渠道</h2>
+    <span style="padding:2px 8px; background:rgba(79,142,247,.12); color:#4f8ef7; font-size:11px; font-weight:600; border-radius:3px;">良好</span>
+    <span style="padding:2px 8px; background:rgba(22,163,74,.1); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">极低价</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：Kiro 是 Amazon 的 AI 编程 IDE，公测期向开发者免费提供 Claude 调用（通过 AWS Bedrock）。中转站注册大量 Kiro 账号、提取免费配额按 token 转卖。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Kiro</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Kiro 分组</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型特征</strong>：受 Kiro 公测政策影响，价格、可用性随 Amazon 推广策略变化；底层 AWS Bedrock 的 Claude，metadata 上可能与直连有差异。</p>
+  </div>
+</div>
+
+<!-- ⑥ 反重力（良好·蓝） -->
+<div id="antigravity" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #4f8ef7; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#4f8ef7; line-height:1;">06</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">反重力 / Antigravity</h2>
+    <span style="padding:2px 8px; background:rgba(79,142,247,.12); color:#4f8ef7; font-size:11px; font-weight:600; border-radius:3px;">良好</span>
+    <span style="padding:2px 8px; background:rgba(22,163,74,.1); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">极低价</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：Antigravity 是 Google 推出的 AI 编程 IDE，免费向开发者提供 Gemini 3 Pro 等调用额度。中转站提取免费配额按 token 转卖给需要 Gemini API 的用户。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">反重力</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Antigravity</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型特征</strong>：底层为 Google 官方 Gemini，但通过 IDE 工具链转出，部分 IDE 专属能力（内嵌工具调用）转出后可能不可用。</p>
+  </div>
+</div>
+
+<!-- ⑦ 逆向（看实现·黄） -->
+<div id="reverse" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #f59e0b; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#f59e0b; line-height:1;">07</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">逆向</h2>
+    <span style="padding:2px 8px; background:rgba(245,158,11,.12); color:#f59e0b; font-size:11px; font-weight:600; border-radius:3px;">看实现</span>
+    <span style="padding:2px 8px; background:rgba(22,163,74,.1); color:#16a34a; font-size:11px; font-weight:600; border-radius:3px;">便宜</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：通过逆向 Claude.ai / ChatGPT / Gemini 等<strong>网页对话产品</strong>的私有协议，把网页版的对话能力包装成 API。不调用官方付费 API，而是模拟浏览器登录 Pro/Plus 账号自动化网页对话。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">Claude 逆向</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">逆向 0.3x</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">酒馆</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型特征</strong>：与官方 API 在 stop_reason / 流式格式 / 上下文长度等细节上可能有差异（底层不是 API 而是网页协议封装）。</p>
+  </div>
+</div>
+
+<!-- ⑧ 按次计费（看实现·黄） -->
+<div id="per-call" style="margin-bottom:14px; padding:20px 24px; background:var(--bg-card); border-left:4px solid #f59e0b; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:12px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:32px; font-weight:800; color:#f59e0b; line-height:1;">08</span>
+    <h2 style="margin:0; font-size:19px; font-weight:700;">按次计费</h2>
+    <span style="padding:2px 8px; background:rgba(245,158,11,.12); color:#f59e0b; font-size:11px; font-weight:600; border-radius:3px;">看实现</span>
+    <span style="padding:2px 8px; background:var(--bg-hover); color:var(--text-2); font-size:11px; font-weight:500; border-radius:3px;">计费方式</span>
+  </div>
+  <div style="font-size:13px; line-height:1.85; color:var(--text-1);">
+    <p style="margin:0 0 6px;"><strong>技术来源</strong>：不是一种"渠道来源"，而是<strong>计费方式</strong>——中转站把若干上游打包，按"¥X / 请求"或"N 次套餐"卖，不按 token 算钱。</p>
+    <p style="margin:0 0 6px;"><strong>常见分组命名</strong>：<code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">all（按次，¥0.1/请求）</code> <code style="font-family:var(--mono); font-size:12px; background:var(--bg-hover); padding:1px 5px; border-radius:3px;">[云愿] 按次计费</code></p>
+    <p style="margin:0; color:var(--text-2);"><strong style="color:var(--text-1);">典型特征</strong>：单价看着极低（¥0.1/请求），但每次请求隐含上下文 / 输出长度上限；因为单位不同（次 vs token），不能直接和按 token 的分组横向比价。</p>
+  </div>
+</div>
+
+<!-- 底部 CTA -->
+<div style="margin:36px 0 20px; padding:24px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px; text-align:center;">
+  <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:8px;">N E X T   S T E P</div>
+  <h2 style="margin:0 0 14px; font-size:18px; font-weight:700;">看懂分组后，去比价</h2>
+  <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
+    <a href="../../price/claude-opus-5-5/index.html" style="display:inline-block; padding:8px 16px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:600; font-size:12px; letter-spacing:.04em; text-decoration:none; border-radius:5px;">Claude Opus 5.5 →</a>
+    <a href="../../price/claude-sonnet-5-5/index.html" style="display:inline-block; padding:8px 16px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:600; font-size:12px; letter-spacing:.04em; text-decoration:none; border-radius:5px;">Claude Sonnet 5.5 →</a>
+    <a href="../../price/gpt-6-1-sol/index.html" style="display:inline-block; padding:8px 16px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:600; font-size:12px; letter-spacing:.04em; text-decoration:none; border-radius:5px;">GPT-6.1 Sol →</a>
+    <a href="../../price/gemini-4-argon/index.html" style="display:inline-block; padding:8px 16px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:600; font-size:12px; letter-spacing:.04em; text-decoration:none; border-radius:5px;">Gemini 4 Argon →</a>
+  </div>
+</div>
+
+<div style="font-size:11px; color:var(--text-3); line-height:1.7; padding-top:14px; border-top:1px solid var(--border);">
+  本文是 apirank 对常见渠道分组的技术来源归纳。中转站的实际分组命名千差万别，归类仅供理解参考。
+  发现归类有误或新出现的分组类型，欢迎在 <a href="../../about/index.html" style="color:var(--text-3);">关于本站</a> 反馈。
+</div>
+</div>
+
+  
+  <section class="guide-cta-panel">
+    <div class="guide-cta-title">看完了，下一步</div>
+    <div class="guide-cta-grid">
+      <a href="../../verify-yourself/index.html" class="guide-cta-card guide-cta-primary">
+        <div class="guide-cta-card-title">测我买的 Claude 是不是真的</div>
+        <div class="guide-cta-card-desc">用自己的 key 当场跑多维度检测 · 不存 key</div>
+      </a>
+      <a href="../../index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">看综合排行 + 价格</div>
+        <div class="guide-cta-card-desc">收录中转站横向比 · 6h 更新</div>
+      </a>
+      <a href="../../guides/how-to-judge-relay/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">怎么判断中转站靠不靠谱</div>
+        <div class="guide-cta-card-desc">5 个红灯 + 4 个绿灯 + 自测方法</div>
+      </a>
+      <a href="../../pitfalls/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">选站避雷</div>
+        <div class="guide-cta-card-desc">7 类常见坑 + 怎么避</div>
+      </a>
+    </div>
+  </section>
+
+  
+  <details class="trust-tldr">
+    <summary><strong>中转站的倍率是什么意思？怎么算？</strong></summary>
+    <div class="faq-a">倍率就是站价是官方价的几倍。中转站习惯把 1 元人民币当 1 美元额度用，所以站价 ≈ 官方美元价 × 倍率，按人民币收（后台把模型倍率和分组倍率分开写的，两个相乘）：Claude Sonnet 5.5 官方输入 $2/百万 token，1.5x 就是 ¥3/百万，0.5x 就是 ¥1/百万。有的站充值不是 1 元换 1 美元（比如 ¥0.5 就换 $1 额度），实付就再打对折；不想算就直接看 <a href="../../price/claude-sonnet-5-5/index.html">比价页</a>，每个渠道的站价都列好了。倍率低于 1 多是订阅切片、IDE 配额或逆向渠道，越低越要看清是哪一类，对照上面 8 类说明。</div>
+  </details>
+  
+  <details class="trust-tldr">
+    <summary><strong>倍率越高越好还是越低越好？</strong></summary>
+    <div class="faq-a">对花钱来说越低越便宜：同一个模型、充值比例相同时，0.5x 的站价只有 1x 的一半。但倍率只管价格，不管渠道：倍率低的多是来源不同的渠道（见上面 8 类），稳不稳、真不真要另外看；倍率高也不代表更真。挑站时先看渠道类型和检测结果，再在同一类渠道里比倍率。不用自己算，<a href="../../price/claude-sonnet-5-5/index.html">比价页</a>已经把每个渠道按倍率换算成站价了。</div>
+  </details>
+
+  
+  <details class="trust-tldr">
+    <summary><strong>30 秒读懂渠道分组</strong> · 看完直接去测/比价</summary>
+    <ul>
+      <li>本文按<strong>技术来源</strong>把中转站"分组"梳理成 8 类（Max / 逆向 / Kiro / 反重力 / 官转 / 直连 / 拼车 / 企业云）</li>
+      <li>哪种最便宜≠哪种最稳：<strong>低价分组掉包/降级概率显著更高</strong>（独立研究实测）</li>
+      <li>读完想测自己买的 Claude 是不是真的 → <a href="../../verify-yourself/index.html">一键自测真假 →</a></li>
+      <li>读完直接看排行 → <a href="../../rankings/claude-api/index.html">Claude</a> · <a href="../../rankings/gpt-api/index.html">GPT</a> · <a href="../../rankings/gemini-api/index.html">Gemini</a></li>
+    </ul>
+  </details>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

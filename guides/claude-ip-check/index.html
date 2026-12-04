@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude 检测中国用户怎么回事？IP 检测查什么 | API Ranking</title>
+<meta name="description" content="先看结论：网上的 Claude IP 检测、IP 纯净度检测、环境检测能查什么、查不到什么，测出「中国用户」怎么办，用中转站跑 Claude Code 要不要担心。Claude 检测中国用户是怎么回事：Claude Code 曾在接非官方 API 地址时按中国时区和域名打隐藏标记，团队成员称是实验、会回滚。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude 检测中国用户怎么回事？IP 检测查什么 | API Ranking">
+<meta property="og:description" content="先看结论：网上的 Claude IP 检测、IP 纯净度检测、环境检测能查什么、查不到什么，测出「中国用户」怎么办，用中转站跑 Claude Code 要不要担心。Claude 检测中国用户是怎么回事：Claude Code 曾在接非官方 API 地址时按中国时区和域名打隐藏标记，团队成员称是实验、会回滚。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 检测中国用户怎么回事？IP 检测查什么 | API Ranking">
+<meta name="twitter:description" content="先看结论：网上的 Claude IP 检测、IP 纯净度检测、环境检测能查什么、查不到什么，测出「中国用户」怎么办，用中转站跑 Claude Code 要不要担心。Claude 检测中国用户是怎么回事：Claude Code 曾在接非官方 API 地址时按中国时区和域名打隐藏标记，团队成员称是实验、会回滚。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude 检测中国用户怎么回事？IP 检测查什么",
+      "description": "Claude Code 中国用户隐藏标记事件的经过，网上 Claude IP 检测、环境检测能说明什么，以及测出「中国用户」之后怎么办",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-13",
+      "dateModified": "2026-10-13",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/claude-ip-check"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude 检测中国用户怎么回事", "item": "https://www.apiranking.top/guides/claude-ip-check"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"「你是 Claude 中国用户吗」检测准吗？","acceptedAnswer":{"@type":"Answer","text":"它只能展示或估算网页能看到的网络和浏览器特征，确认不了你是谁、人在哪。分数是各家检测站按自己的规则估出来的，不是 Claude 官方的判定，也不等于被封的概率。"}},
+        {"@type":"Question","name":"Claude Code 检测中国用户的代码现在还有吗？","acceptedAnswer":{"@type":"Answer","text":"团队成员 7 月初说会在下一个版本回滚，但官方更新日志没写这件事。我们 10 月用 2.1.295 按中国时区试过，日期行是正常格式，没看到当时报道的标记；没试域名名单那一路，也不代表别的检测都没有。"}},
+        {"@type":"Question","name":"用中转站跑 Claude Code 会被标记吗？会连累我吗？","acceptedAnswer":{"@type":"Answer","text":"当时那套标记写在 Claude Code 发出的请求里，请求先到你填的中转地址，之后是否转给官方要看站方。只用中转站发的 key，调用时不用你个人的 Claude 账号；如果你另外还登录着自己的官方账号，那个账号照旧按官方规则来。"}},
+        {"@type":"Question","name":"IP 纯净度检测全绿就不会被封了吗？","acceptedAnswer":{"@type":"Answer","text":"不能保证。网页检测看不到付款卡、手机号、账号历史、多个账号之间的关联，也看不到官方的风控规则。官方的地区规则看的是你人在哪，网络环境测得再干净也改变不了这一点。"}},
+        {"@type":"Question","name":"香港 IP 能用 Claude 吗？","acceptedAnswer":{"@type":"Answer","text":"香港不在官方支持地区名单里，中国大陆、澳门也不在，网页版、Claude Code 和 API 用的是同一份名单。官方看的是你人在哪：人在香港就不支持；只是网络出口显示香港，也说明不了你人在哪。"}},
+        {"@type":"Question","name":"Claude 检测平台和中转站检测是一回事吗？","acceptedAnswer":{"@type":"Answer","text":"不是。IP 检测、环境检测查的是你自己的网络和浏览器；中转站检测查的是你买的 API 给的是不是真 Claude、有没有掉包成别的模型，要用你自己的 key 发请求去测。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-ip-check/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-ip-check/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Claude 检测中国用户是怎么回事</h1>
+    <p>Claude Code 那段隐藏代码查了什么，网上的 IP 检测能说明什么，测出来之后怎么办</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>今年 6 月底有人发现，<strong>Claude Code 在接非官方 API 地址时，会看你的时区是不是中国时区、填的地址在不在一份域名名单里</strong>，再把结果悄悄写进请求。Claude Code 团队成员回应说这是实验，会回滚。</li>
+      <li>网上的 Claude IP 检测、环境检测，查的是网页能看到的网络和浏览器信息，有的再估一个「像不像中国用户」的分数。<strong>分数是检测站自己估的，不是官方判定</strong>，全绿也不代表不会被封。</li>
+      <li>用官方账号的：官方支持地区名单里没有中国大陆、香港、澳门，<strong>检测分数高低改变不了这一点</strong>。</li>
+      <li>不想把活押在个人账号上：改用中转站发的 API key，调用时不用你自己的 Claude 账号，Claude Code、Codex、agent 填上地址和 key 就能接，看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、Claude Code 检测中国用户：经过</h2>
+
+  <table>
+    <thead><tr><th>时间</th><th>发生了什么</th></tr></thead>
+    <tbody>
+      <tr><td>2026-04-02</td><td>据逆向报道，相关代码最早出现在这天发布的 2.1.91 版</td></tr>
+      <tr><td>6 月 30 日</td><td>一位网友逆向 2.1.196 版时发现这段代码，发帖公开</td></tr>
+      <tr><td>7 月 1 日</td><td>据媒体引述，Claude Code 团队成员在 X 上说：这是 3 月开始的实验，用来防未经授权的转售和模型蒸馏；现在已经有更强的防护，回滚的改动已合并，下一个版本撤掉</td></tr>
+      <tr><td>之后</td><td>官方更新日志里没有写删除这件事</td></tr>
+    </tbody>
+  </table>
+
+  <p>按逆向报道，这套代码分三步：</p>
+  <ul>
+    <li><strong>什么时候启动</strong>：<code>ANTHROPIC_BASE_URL</code> 指向非官方地址的时候。直连官方的不走这段逻辑。</li>
+    <li><strong>看什么</strong>：系统时区是不是 <code>Asia/Shanghai</code> 或 <code>Asia/Urumqi</code>；你填的地址在不在一份 147 条的域名名单里，名单里有国内大厂、AI 公司和不少 Claude 中转地址。</li>
+    <li><strong>怎么带出去</strong>：改写请求里系统提示词「Today's date is」那一行——日期从 <code>2026-06-30</code> 变成 <code>2026/06/30</code>，普通撇号换成几个外观相近的特殊字符，不容易看出差别。</li>
+  </ul>
+  <p>要注意两点：</p>
+  <ul>
+    <li>时区和域名只是<strong>环境特征</strong>，不等于认出了你是谁、人在哪；目前也没有证据说明它就是封号的依据。</li>
+    <li>标记写在请求里，<strong>请求先到你填的那个地址</strong>。如果填的是中转站，之后有没有转给官方、转过去还在不在，要看站方怎么处理。</li>
+  </ul>
+  <p>我们 10 月用 Claude Code 2.1.295 按中国时区试过，日期行是正常格式，没看到当时报道的标记。没试域名名单那一路，也不代表别的检测都没有。</p>
+
+  <h2 style="margin-top:36px;">二、网上的 Claude IP 检测查的是什么</h2>
+
+  <p>「Claude IP 检测」「IP 纯净度检测」「你是 Claude 中国用户吗」这类网页工具，查的大多是下面几项，每家组合不同，最后按自己的权重算一个分数：</p>
+
+  <table>
+    <thead><tr><th>检测项</th><th>看到的是什么</th><th>说明不了什么</th></tr></thead>
+    <tbody>
+      <tr><td>出口 IP 的国家地区、机房还是家宽、风险值</td><td>你打开这个网页时走的网络出口，查的是 IP 库</td><td>Claude Code 是不是走同一个出口；IP 库本身也会错</td></tr>
+      <tr><td>浏览器时区、语言、中文字体</td><td>当前这个浏览器的设置</td><td>跑 Claude Code 的电脑或服务器是什么设置</td></tr>
+      <tr><td>WebRTC、DNS 是否泄露</td><td>WebRTC 可能露出代理之外的网络地址；DNS 看的是你用哪家解析</td><td>账号层面的任何东西</td></tr>
+      <tr><td>综合分数</td><td>检测站自己定的规则算出来的</td><td>官方怎么判你、被封的概率</td></tr>
+    </tbody>
+  </table>
+
+  <p>普通网页检测<strong>看不到</strong>的：你用什么卡付款、绑的手机号、账号以前的登录记录、几个账号之间有没有关联，更看不到官方的风控规则。所以它判断不了账号为什么被停。</p>
+
+  <h2 style="margin-top:36px;">三、测出「中国用户」怎么办</h2>
+
+  <h3>你在用官方账号</h3>
+  <p>官方<a href="https://www.anthropic.com/supported-countries" rel="nofollow noopener" target="_blank">支持地区名单</a>覆盖网页版、Claude Code 和 API，看的是你人在哪；中国大陆、香港、澳门不在名单里。检测分数高低改变不了这一点，被封的原因、申诉和替代办法看 <a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a>。</p>
+
+  <h3>你在用 API 中转</h3>
+  <ul>
+    <li>只用中转站发的 key，调用时<strong>不用你个人的 Claude 账号</strong>；网页 IP 检测的分数也判断不了中转调用会不会出问题。</li>
+    <li>该关心的是这家站连得稳不稳、给的是不是真 Claude。各家对比看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>，价格看 <a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5 比价</a>。</li>
+    <li>Claude Code、Codex、agent 怎么填地址和 key，看 <a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a>。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">四、另一种「Claude 检测」：查中转站给的是不是真 Claude</h2>
+
+  <p>搜「Claude 检测」的人，有一部分想查的其实是另一件事：买的 Claude API 是不是真的，有没有被换成便宜模型。这和你的 IP、浏览器无关，要拿你自己的 key 发请求去测——<a href="../../verify-yourself/index.html">用自己的 API key 检测中转站</a>。</p>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>「你是 Claude 中国用户吗」检测准吗？</strong></p>
+  <p>它只能展示或估算网页能看到的网络和浏览器特征，确认不了你是谁、人在哪。分数是各家检测站按自己的规则估出来的，不是 Claude 官方的判定，也不等于被封的概率。</p>
+
+  <p><strong>Claude Code 检测中国用户的代码现在还有吗？</strong></p>
+  <p>团队成员 7 月初说会在下一个版本回滚，但官方更新日志没写这件事。我们 10 月用 2.1.295 按中国时区试过，日期行是正常格式，没看到当时报道的标记；没试域名名单那一路，也不代表别的检测都没有。</p>
+
+  <p><strong>用中转站跑 Claude Code 会被标记吗？会连累我吗？</strong></p>
+  <p>当时那套标记写在 Claude Code 发出的请求里，请求先到你填的中转地址，之后是否转给官方要看站方。只用中转站发的 key，调用时不用你个人的 Claude 账号；如果你另外还登录着自己的官方账号，那个账号照旧按官方规则来。</p>
+
+  <p><strong>IP 纯净度检测全绿就不会被封了吗？</strong></p>
+  <p>不能保证。网页检测看不到付款卡、手机号、账号历史、多个账号之间的关联，也看不到官方的风控规则。官方的地区规则看的是你人在哪，网络环境测得再干净也改变不了这一点。</p>
+
+  <p><strong>香港 IP 能用 Claude 吗？</strong></p>
+  <p>香港不在官方支持地区名单里，中国大陆、澳门也不在，网页版、Claude Code 和 API 用的是同一份名单。官方看的是你人在哪：人在香港就不支持；只是网络出口显示香港，也说明不了你人在哪。</p>
+
+  <p><strong>Claude 检测平台和中转站检测是一回事吗？</strong></p>
+  <p>不是。IP 检测、环境检测查的是你自己的网络和浏览器；中转站检测查的是你买的 API 给的是不是真 Claude、有没有掉包成别的模型，要用你自己的 key 发请求去测。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a> → 原因、申诉与替代方案</li>
+    <li><a href="../../guides/how-to-detect-fake-claude-api/index.html">怎么判断买的 Claude API 是不是真的</a> → 掉包/降级识别</li>
+    <li><a href="../../guides/claude-api-stable/index.html">Claude API 中转站哪家稳定</a> → 怎么挑连得稳的站</li>
+    <li><a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a> → Claude Code / Codex / Cursor 怎么填</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

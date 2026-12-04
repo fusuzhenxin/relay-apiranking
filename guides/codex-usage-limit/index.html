@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Codex 额度不够用怎么办？额度怎么算、怎么查、多久重置 | API Ranking</title>
+<meta name="description" content="先看结论：讲清 Plus 能发多少条、怎么查剩余额度和重置时间、撞上限的提示是什么意思，以及额度用完后的出路：等重置、用重置次数、充 credits、升级，或改用按量付费的 API key。Codex 的 CLI、IDE 插件、桌面端和云端任务共用一份额度：Plus 每 5 小时一个窗口，Pro 目前没有 5 小时限制，另外都可能有周上限。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Codex 额度不够用怎么办？额度怎么算、怎么查、多久重置 | API Ranking">
+<meta property="og:description" content="先看结论：讲清 Plus 能发多少条、怎么查剩余额度和重置时间、撞上限的提示是什么意思，以及额度用完后的出路：等重置、用重置次数、充 credits、升级，或改用按量付费的 API key。Codex 的 CLI、IDE 插件、桌面端和云端任务共用一份额度：Plus 每 5 小时一个窗口，Pro 目前没有 5 小时限制，另外都可能有周上限。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex 额度不够用怎么办？额度怎么算、怎么查、多久重置 | API Ranking">
+<meta name="twitter:description" content="先看结论：讲清 Plus 能发多少条、怎么查剩余额度和重置时间、撞上限的提示是什么意思，以及额度用完后的出路：等重置、用重置次数、充 credits、升级，或改用按量付费的 API key。Codex 的 CLI、IDE 插件、桌面端和云端任务共用一份额度：Plus 每 5 小时一个窗口，Pro 目前没有 5 小时限制，另外都可能有周上限。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Codex 额度不够用怎么办？额度怎么算、怎么查、多久重置",
+      "description": "Codex 订阅额度的 5 小时与每周限额规则、查看与重置方法、撞上限提示的含义，以及额度用完后的几种选择",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-19",
+      "dateModified": "2026-10-19",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/codex-usage-limit"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Codex 额度不够用怎么办", "item": "https://www.apiranking.top/guides/codex-usage-limit"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Codex 额度多久重置一次？","acceptedAnswer":{"@type":"Answer","text":"Plus 和 Standard Business 有 5 小时窗口，另外可能有周上限，两道分开算；Pro 目前没有 5 小时限制，但可能有周上限。具体几点重置，以撞限提示里的 try again at 时间和用量页显示的为准。官方偶尔还会给付费账号做一次全局重置，没有固定日子。"}},
+        {"@type":"Question","name":"ChatGPT Plus 有多少 Codex 额度？","acceptedAnswer":{"@type":"Answer","text":"官方不给固定条数，只给每 5 小时本地消息的估算：GPT-6.1 Sol 约 15–160 条，GPT-6 Sol 约 15–150 条，GPT-6 Astra 约 5–45 条，GPT-6 Luna 约 350–3,000 条。任务越大、上下文越长，条数越靠下限；云端任务可能更耗；开 Fast 按 2.5 倍扣套餐额度。"}},
+        {"@type":"Question","name":"Codex 5 小时限制取消了吗？","acceptedAnswer":{"@type":"Answer","text":"看档位。官方现在写的是 Pro 目前没有 5 小时限制，Plus 和 Standard Business 仍有。没有 5 小时限制也不等于不限量，各档都可能撞周上限。"}},
+        {"@type":"Question","name":"Codex 额度用完了怎么办？","acceptedAnswer":{"@type":"Answer","text":"先看提示撞的是哪一道。订阅内有四条路：等到提示里的时间、用账号里已有的重置次数、充 credits、升级。经常不够又主要在本地写代码，可以改用 API key 按量付费，不占订阅额度：用官方 key 按 OpenAI 官方价扣，用中转站的 key 按中转站的价格扣。"}},
+        {"@type":"Question","name":"Codex 额度怎么充值？","acceptedAnswer":{"@type":"Answer","text":"Plus 和 Pro 可以在 chatgpt.com/settings/usage 买 credits，不用换档，撞限提示里也带这个链接。套餐额度用完才开始扣 credits，可以开自动续充。credits 买后 12 个月有效、不能退，也不能拿去调 API。Business 账号要找管理员。"}},
+        {"@type":"Question","name":"显示还有额度，却提示已达上限？","acceptedAnswer":{"@type":"Answer","text":"先看提示原文：可能是另一道限额（5 小时或周上限）用完了，也可能只是某个模型的限额用完，换模型就行。都不是的话，在 CLI 里再输一次 /status，或者重启 Codex、退出后重新登录；再查 ~/.codex/config.toml 有没有以前留下的自定义地址，用 codex login status 确认登的是不是 ChatGPT 账号。"}},
+        {"@type":"Question","name":"Codex 额度和 ChatGPT 聊天共用吗？","acceptedAnswer":{"@type":"Answer","text":"普通 ChatGPT 聊天、文件上传、生图、语音是另一套限额，不占 Codex 额度。Codex 的 CLI、IDE 插件、桌面端、云端任务，以及 ChatGPT Work、ChatGPT for Excel、Workspace Agents，共用同一份额度和 credits。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/codex-usage-limit/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/codex-usage-limit/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Codex 额度不够用怎么办</h1>
+    <p>先弄清额度怎么算、撞的是哪一道，再选：等、用重置次数、充 credits、升级，还是改用 API key</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>Codex 的 CLI、IDE 插件、桌面端和云端任务<strong>共用一份额度</strong>，跟普通 ChatGPT 聊天的限额分开。</li>
+      <li>Plus：<strong>每 5 小时一个窗口</strong>，另外可能有周上限。Pro：<strong>目前没有 5 小时限制</strong>，但也可能撞周上限。</li>
+      <li>剩多少、几点重置：CLI 里输 <code>/status</code> 或 <code>/usage</code>，网页看 <a href="https://chatgpt.com/codex/settings/usage" rel="nofollow noopener" target="_blank">用量页</a>。</li>
+      <li>用完了：等提示里的时间、用重置次数、充 credits 或升级。经常不够、主要在本地写代码的，改用 <strong>API key 按量付费</strong>，不占订阅额度，看 <a href="../../rankings/codex-api/index.html">Codex 中转站排行</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、额度是怎么算的</h2>
+
+  <ul>
+    <li><strong>共用</strong>：CLI、IDE 插件（VS Code 等）、桌面端、云端任务，加上 ChatGPT Work、ChatGPT for Excel、Workspace Agents，扣的是同一份额度和 credits。普通 ChatGPT 里的聊天、文件上传、生图、语音是另一套，不占 Codex 额度；在 Codex 里带生图的回合，照样扣 Codex 额度（见下面的倍速表）。</li>
+    <li><strong>5 小时窗口</strong>：Plus 和 Standard Business 有。Pro 目前没有。</li>
+    <li><strong>周上限</strong>：官方写的是「可能另有周上限」，不公布具体数字。Pro 没有 5 小时限制，不等于不限量。</li>
+    <li><strong>没有固定条数</strong>：扣多少看模型、任务大小和上下文长度。云端任务可能比本地更耗。</li>
+    <li><strong>Free 和 Go</strong>：只有有限的试用，不含云端任务。</li>
+  </ul>
+
+  <h3>Plus 每 5 小时大概能发多少条</h3>
+  <p>官方给的是本地消息（在 CLI、IDE、桌面端里发的）的估算区间，Standard Business 相同：</p>
+  <table>
+    <thead><tr><th>模型</th><th>每 5 小时本地消息</th></tr></thead>
+    <tbody>
+      <tr><td><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a></td><td>约 15–160 条</td></tr>
+      <tr><td><a href="../../price/gpt-6-sol/index.html">GPT-6 Sol</a></td><td>约 15–150 条</td></tr>
+      <tr><td><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a></td><td>约 5–45 条</td></tr>
+      <tr><td><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></td><td>约 350–3,000 条</td></tr>
+    </tbody>
+  </table>
+  <p>区间这么宽，是因为一条「改一个函数」和一条「把整个项目重构一遍」扣的完全不是一个量。以 <a href="https://developers.openai.com/codex/pricing" rel="nofollow noopener" target="_blank">官方 Codex 定价页</a> 为准。</p>
+
+  <h3>开 Fast、Ultrafast 和生图会扣得更快</h3>
+  <table>
+    <thead><tr><th>用法</th><th>扣套餐额度</th><th>扣 credits</th></tr></thead>
+    <tbody>
+      <tr><td>标准速度</td><td>1 倍</td><td>1 倍</td></tr>
+      <tr><td>Fast</td><td>2.5 倍</td><td>2 倍</td></tr>
+      <tr><td>Ultrafast（只有 Pro 500，限 GPT-6 Astra、GPT-6.1 Sol）</td><td>8 倍</td><td>6 倍</td></tr>
+      <tr><td>Codex 里带生图的回合</td><td>平均约 3–5 倍</td><td>套餐用完后同样扣 credits</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:36px;">二、怎么看剩余额度和重置时间</h2>
+
+  <ul>
+    <li><strong>CLI</strong>：在 Codex 的交互界面里输入 <code>/status</code>，看当前会话和额度；<code>/usage</code> 看账号的用量（<code>/usage daily</code>、<code>/usage weekly</code>），账号里有重置次数的，也在这里用。这两个是界面里的斜杠命令，不是在终端里跑 <code>codex /status</code>。</li>
+    <li><strong>网页</strong>：<a href="https://chatgpt.com/codex/settings/usage" rel="nofollow noopener" target="_blank">chatgpt.com/codex/settings/usage</a>，看当前额度和重置时间。</li>
+    <li><strong>桌面端</strong>：设置里的 Usage。</li>
+  </ul>
+
+  <h3>额度显示不对、显示不出来</h3>
+  <table>
+    <thead><tr><th>现象</th><th>先这样试</th></tr></thead>
+    <tbody>
+      <tr><td>刚打开时 <code>/status</code> 的数字像是旧的</td><td>再输一次 <code>/status</code>，常见情况是第二次就对了</td></tr>
+      <tr><td>用量显示 Unavailable，或者一直加载不出来</td><td>重启 Codex；不行就退出登录再登录。断网时启动过的，联网后要重启才会显示</td></tr>
+      <tr><td>页面上还有额度，Codex 却说用完了</td><td>先看提示原文（见第四节），可能是另一道限额或某个模型的限额。都不是的话，查 <code>~/.codex/config.toml</code> 里有没有以前留下的自定义地址，用 <code>codex login status</code> 确认登的是 ChatGPT 账号、跟网页是同一个账号和工作区</td></tr>
+      <tr><td>刚买了 credits 或刚升级，还是提示用完</td><td>确认 Codex 登的账号和工作区跟购买时是同一个，再退出登录、重新登录，常见情况是这样就生效了</td></tr>
+      <tr><td>接了自定义地址后，额度不显示了</td><td>正常。走自定义地址时用的不是订阅额度，订阅的额度信息自然不显示</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:36px;">三、多久重置一次</h2>
+
+  <ul>
+    <li><strong>5 小时窗口</strong>（Plus、Standard Business）：不是每天固定几点。几点能接着用，以撞限提示里 <code>try again at</code> 后面的时间和用量页显示的为准。</li>
+    <li><strong>周上限</strong>：跟 5 小时窗口分开算。周上限用完了，等 5 小时窗口过去也没用。</li>
+    <li><strong>全局重置</strong>：官方偶尔会给付费账号把额度一次性回满，直接生效，没有固定日子。</li>
+    <li><strong>存档的重置次数</strong>（社区常叫「重置卡」）：活动送的，账号里有才能用，以后还送不送官方不保证。用掉一次完整的，会同时刷新 5 小时和每周额度，<strong>周重置日也会跟着变</strong>。在 CLI 的 <code>/usage</code> 里使用。</li>
+    <li>客服不会手动帮你重置。</li>
+  </ul>
+  <p>手里有重置次数的，别在周额度快自然重置时用掉，不然等于白用。历次全局重置记录和 Codex 一般几点重置，看 <a href="../../codex-radar/index.html">Codex 雷达</a>。</p>
+
+  <h2 style="margin-top:36px;">四、撞上限的提示是什么意思</h2>
+
+  <table>
+    <thead><tr><th>提示开头</th><th>谁会看到</th><th>怎么办</th></tr></thead>
+    <tbody>
+      <tr><td><code>You've hit your usage limit. Upgrade to Pro…</code></td><td>Plus</td><td>等提示里的时间，或充 credits、升级 Pro</td></tr>
+      <tr><td><code>You've hit your usage limit. Upgrade to Plus to continue using Codex…</code></td><td>Free、Go</td><td>等，或升级 Plus</td></tr>
+      <tr><td><code>You've hit your usage limit. Visit … to purchase more credits…</code></td><td>Pro</td><td>等，或充 credits</td></tr>
+      <tr><td><code>…send a request to your admin…</code></td><td>Business</td><td>等，或找管理员</td></tr>
+      <tr><td><code>You've hit your usage limit for &lt;模型&gt;. Switch to another model now…</code></td><td>任何档位</td><td>只是这个模型的限额用完了，<code>/model</code> 换一个就能接着用</td></tr>
+    </tbody>
+  </table>
+  <p>前四种是整份额度用完了，换模型没用。提示末尾都会写什么时候能再用。</p>
+  <p>正在跑的那一步撞上限，Codex 一般会把这一步做完再停，新任务才会被拦。</p>
+
+  <h2 style="margin-top:36px;">五、额度不够用，有这几条路</h2>
+
+  <table>
+    <thead><tr><th>办法</th><th>花什么钱</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td>等到提示里的时间</td><td>不花钱</td><td>不急，偶尔撞上限</td></tr>
+      <tr><td>用存档的重置次数</td><td>不花钱，账号里有才行</td><td>急着用，周额度离自然重置还远</td></tr>
+      <tr><td>充 credits</td><td>另买的 credits</td><td>偶尔差一点，不想换档</td></tr>
+      <tr><td>升级（Free/Go → Plus → Pro）</td><td>每月订阅费</td><td>天天撞上限，又要用云端任务</td></tr>
+      <tr><td>官方 API key</td><td>OpenAI API 余额，按官方价扣</td><td>主要在本地写代码，经常不够用</td></tr>
+      <tr><td>中转站的 key</td><td>中转站余额，按中转站价格扣</td><td>同上，想比官方便宜</td></tr>
+    </tbody>
+  </table>
+
+  <h3>订阅价格</h3>
+  <table>
+    <thead><tr><th>档位</th><th>价格（美国，美元 / 月）</th><th>Codex</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>0</td><td>有限试用</td></tr>
+      <tr><td>Go</td><td>8</td><td>有限试用</td></tr>
+      <tr><td>Plus</td><td>20</td><td>完整可用，有 5 小时窗口</td></tr>
+      <tr><td>Pro 100 / Pro 200 / Pro 500</td><td>100 / 200 / 500</td><td>额度更多，目前没有 5 小时限制；Ultrafast 只有 Pro 500</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--text-3); font-size:13px;">其他地区按当地币种收费，价格可能不同。以官方 <a href="https://chatgpt.com/pricing" rel="nofollow noopener" target="_blank">定价页</a> 为准。</p>
+
+  <h3>充 credits</h3>
+  <ul>
+    <li>Plus 和 Pro 不用换档就能买，入口在 <a href="https://chatgpt.com/settings/usage" rel="nofollow noopener" target="_blank">chatgpt.com/settings/usage</a>，撞限提示里也带这个链接。</li>
+    <li>先扣套餐额度，用完才扣 credits；可以开自动续充。</li>
+    <li>买后 12 个月有效，不能退。</li>
+    <li>这些 credits 只能在 Codex 和 ChatGPT 里用，<strong>不能拿去调 API</strong>。</li>
+    <li>按模型和 token 数扣，各模型扣多少见 <a href="https://developers.openai.com/codex/pricing" rel="nofollow noopener" target="_blank">官方 Codex 定价页</a>。</li>
+  </ul>
+
+  <h3>改用 API key</h3>
+  <p>CLI、IDE 插件和桌面端都能用 API key 登录。登录后按 API 价格计费，不占订阅额度，也不受订阅的 5 小时窗口和周上限；API 自己的速率限制和余额照常算。几点要先知道：</p>
+  <ul>
+    <li><strong>两边各算各的</strong>：API key 不会给订阅加额度，订阅的限额也照旧。</li>
+    <li><strong>只能本地用</strong>：云端任务必须用 ChatGPT 账号登录，API key 模式下用不了。</li>
+    <li><strong>官方 key</strong>：先把 Key 设成环境变量 <code>OPENAI_API_KEY</code>，再运行 <code>printenv OPENAI_API_KEY | codex login --with-api-key</code>，按 OpenAI 官方 API 价扣。</li>
+    <li><strong>中转站的 key</strong>：要在 <code>~/.codex/config.toml</code> 里配自定义地址，按中转站的价格扣。填法见 <a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a> 第三节。各家价格对比看 <a href="../../rankings/codex-api/index.html">Codex 中转站排行</a>，单个模型看 <a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol 价格对比</a>；买之前可以 <a href="../../verify-yourself/index.html">用自己的 key 测真假</a>。</li>
+    <li><strong>想切回订阅</strong>：在 CLI 里输 <code>/logout</code> 退出，把 <code>config.toml</code> 里的自定义地址和 <code>forced_login_method = "api"</code> 这类设置删掉，再用 ChatGPT 账号重新登录，最后 <code>codex login status</code> 确认。只删配置不重新登录，可能还在按 API 扣钱。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">六、怎么让额度更耐用</h2>
+  <ul>
+    <li>简单的活用 <strong>GPT-6 Luna</strong>，同样 5 小时能发的条数多得多；难题再切大模型。用 <code>/model</code> 切换。</li>
+    <li>不赶时间就别开 Fast，它按 2.5 倍扣套餐额度（用 credits 时按 2 倍）。</li>
+    <li>能在本地做的别丢给云端任务，云端可能更耗。</li>
+    <li>跟当前无关的新任务，用 <code>/new</code> 开新对话，不带上一段的历史；同一个任务做久了，用 <code>/compact</code> 把前面的对话压成摘要。</li>
+    <li>一次把需求说清楚、范围划小，别让它在整个仓库里来回翻。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>Codex 额度多久重置一次？</strong></p>
+  <p>Plus 和 Standard Business 有 5 小时窗口，另外可能有周上限，两道分开算；Pro 目前没有 5 小时限制，但可能有周上限。具体几点重置，以撞限提示里的 try again at 时间和用量页显示的为准。官方偶尔还会给付费账号做一次全局重置，没有固定日子。</p>
+
+  <p><strong>ChatGPT Plus 有多少 Codex 额度？</strong></p>
+  <p>官方不给固定条数，只给每 5 小时本地消息的估算：GPT-6.1 Sol 约 15–160 条，GPT-6 Sol 约 15–150 条，GPT-6 Astra 约 5–45 条，GPT-6 Luna 约 350–3,000 条。任务越大、上下文越长，条数越靠下限；云端任务可能更耗；开 Fast 按 2.5 倍扣套餐额度。</p>
+
+  <p><strong>Codex 5 小时限制取消了吗？</strong></p>
+  <p>看档位。官方现在写的是 Pro 目前没有 5 小时限制，Plus 和 Standard Business 仍有。没有 5 小时限制也不等于不限量，各档都可能撞周上限。</p>
+
+  <p><strong>Codex 额度用完了怎么办？</strong></p>
+  <p>先看提示撞的是哪一道。订阅内有四条路：等到提示里的时间、用账号里已有的重置次数、充 credits、升级。经常不够又主要在本地写代码，可以改用 API key 按量付费，不占订阅额度：用官方 key 按 OpenAI 官方价扣，用中转站的 key 按中转站的价格扣。</p>
+
+  <p><strong>Codex 额度怎么充值？</strong></p>
+  <p>Plus 和 Pro 可以在 chatgpt.com/settings/usage 买 credits，不用换档，撞限提示里也带这个链接。套餐额度用完才开始扣 credits，可以开自动续充。credits 买后 12 个月有效、不能退，也不能拿去调 API。Business 账号要找管理员。</p>
+
+  <p><strong>显示还有额度，却提示已达上限？</strong></p>
+  <p>先看提示原文：可能是另一道限额（5 小时或周上限）用完了，也可能只是某个模型的限额用完，换模型就行。都不是的话，在 CLI 里再输一次 /status，或者重启 Codex、退出后重新登录；再查 ~/.codex/config.toml 有没有以前留下的自定义地址，用 codex login status 确认登的是不是 ChatGPT 账号。</p>
+
+  <p><strong>Codex 额度和 ChatGPT 聊天共用吗？</strong></p>
+  <p>普通 ChatGPT 聊天、文件上传、生图、语音是另一套限额，不占 Codex 额度。Codex 的 CLI、IDE 插件、桌面端、云端任务，以及 ChatGPT Work、ChatGPT for Excel、Workspace Agents，共用同一份额度和 credits。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../rankings/codex-api/index.html">Codex 中转站排行</a> → 按量付费哪家稳、哪家便宜</li>
+    <li><a href="../../codex-radar/index.html">Codex 雷达</a> → 今天重置了吗、一般几点重置、各模型智商指数</li>
+    <li><a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a> → Codex、Claude Code、Cursor 的地址和 Key 填在哪</li>
+    <li><a href="../../guides/token-billing/index.html">1M token 是多少字</a> → 改用 API 后，百万 token 价格和缓存命中怎么算</li>
+    <li><a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a> → 同时在用 Claude Code 的话看这篇</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude API 中转站哪家稳定？4 维评测 + Claude Code 适配指南 | API Ranking</title>
+<meta name="description" content="先看结论：这篇按 4 个口径（模型真假/连通率/链路/兼容性）拆解，给 Claude Code 用户专属选站清单、长命站 vs 短命站对照表，和大陆网络链路的隐形断流原因，教你避开半夜掉线、限速降智、突然跑路的坑，选一家真正能长期稳定跑 Claude Code 的中转站。买 Claude API 中转站，连通率 99% 不等于你能稳定用。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude API 中转站哪家稳定？4 维评测 + Claude Code 适配指南 | API Ranking">
+<meta property="og:description" content="先看结论：这篇按 4 个口径（模型真假/连通率/链路/兼容性）拆解，给 Claude Code 用户专属选站清单、长命站 vs 短命站对照表，和大陆网络链路的隐形断流原因，教你避开半夜掉线、限速降智、突然跑路的坑，选一家真正能长期稳定跑 Claude Code 的中转站。买 Claude API 中转站，连通率 99% 不等于你能稳定用。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude API 中转站哪家稳定？4 维评测 + Claude Code 适配指南 | API Ranking">
+<meta name="twitter:description" content="先看结论：这篇按 4 个口径（模型真假/连通率/链路/兼容性）拆解，给 Claude Code 用户专属选站清单、长命站 vs 短命站对照表，和大陆网络链路的隐形断流原因，教你避开半夜掉线、限速降智、突然跑路的坑，选一家真正能长期稳定跑 Claude Code 的中转站。买 Claude API 中转站，连通率 99% 不等于你能稳定用。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude API 中转站哪家稳定？4 维评测 + Claude Code 适配指南",
+      "description": "从模型真假、连通率、大陆网络链路、客户端兼容矩阵 4 维拆解 Claude API 中转站的稳定性，给出长命站 vs 短命站对照表和按场景选站建议",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/claude-api-stable"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude API 中转站稳定性", "item": "https://www.apiranking.top/guides/claude-api-stable"}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-api-stable/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-api-stable/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+
+<div class="cnt-narrow cms-content">
+
+<h1>Claude API 中转站哪家稳定？4 维评测 + Claude Code 适配指南</h1>
+
+<p>买 Claude API 中转站，<strong>连通率 99% 不等于你能稳定用</strong>。生产环境断一次线损失几百单，Claude Code 写代码写一半 stream 断流要从头复盘，比单价贵几毛重要 10 倍。</p>
+
+<p>这篇按 <strong>4 个评测维度</strong>把「Claude API 中转站稳定性」拆开来讲，给 Claude Code 用户列了一份专属适配清单，并解释了一个绝大多数评测文章忽略的「<strong>大陆网络链路的隐形断流</strong>」问题——它是很多人「连通率高但实际频繁掉」的根本原因。</p>
+
+<hr>
+
+<h2>「稳定」不是一个指标，是 5 个口径</h2>
+
+<p>「哪家稳定」这种问题，第一步不是去找答案，而是先搞清楚<strong>你说的稳定到底指什么</strong>。买 Claude API 真正影响你日常使用的，至少有 5 个独立维度：</p>
+
+<table>
+  <thead>
+    <tr><th>维度</th><th>定义</th><th>怎么测</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>模型真假</td><td>买的是不是真 Sonnet/Opus，有没有被换成 Haiku 或开源模型</td><td><a href="../../verify-yourself/index.html">/verify-yourself</a> 跑逻辑指纹</td></tr>
+    <tr><td>有没有降智</td><td>模型没换，但推理档位被调低，回答变快变浅</td><td><a href="../../jiangzhi-test/index.html">鹈鹕测试</a> 对照官方参考图</td></tr>
+    <tr><td>上游连通率</td><td>30 天 uptime，请求成功率</td><td>看排行榜 30 天数据</td></tr>
+    <tr><td>首 token 延迟 + stream 中断率</td><td>请求发出到第一个 token 返回的时间、stream 中途断的频率</td><td>自己 base url 跑 10 次取分布</td></tr>
+    <tr><td>渠道生命周期</td><td>站本身能活多久、上游通道封了之后多久恢复</td><td>看运营史 + status 页历史</td></tr>
+    <tr><td>异常应对</td><td>Anthropic 加固/上游封号后多久能切回可用状态</td><td>看历史故障：&lt;2h 一档 / &lt;12h 二档 / &gt;72h 危险</td></tr>
+  </tbody>
+</table>
+
+<p>这 5 个维度有<strong>明确优先级</strong>：模型真假 &gt; 连通率 &gt; 链路延迟 &gt; 渠道生命周期 &gt; 异常应对。前 3 个有任何一个不达标，便宜再多都没意义。</p>
+
+<hr>
+
+<h2>Claude Code 用户的 5 个特殊需求</h2>
+
+<p>如果你是 Claude Code（cc）重度用户，对中转站的要求比普通 API 用户高一档——以下 5 个维度任何一个不满足，cc 体验都会断崖式下跌。</p>
+
+<h3>1. Prompt Cache 必须打折（最容易被坑的点）</h3>
+
+<p>Anthropic 官方对命中缓存的 input token 收 <strong>10%</strong> 价格。Claude Code 工作时大部分 prompt 都是重复的代码上下文，cache 命中率经常超过 80%——也就是说，<strong>有没有 cache 折扣，账单能差 5–10 倍</strong>。</p>
+
+<p>很多劣质中转站系统不支持 cache 计费，或者按无 cache 全价扣。你买的标价看着便宜，实际跑 cc 一个月的账单可能比官方还贵。</p>
+
+<p>怎么测：发同一段超长 system prompt 两次，看第二次的 <code>cache_read_input_tokens</code> 字段是否非零、账单是否按 10% 扣。</p>
+
+<h3>2. 长 context 真支持（200K 不是写在文档上）</h3>
+
+<p>cc 经常要把整个项目目录或长文件塞进上下文，<strong>200K context 必须是真的</strong>，不是中转站文档上写的数字。</p>
+
+<p>常见坑：超过 32K 或 64K 后直接 400、或者偷偷截断。怎么测：构造一段 100K+ 的输入跑一次，看返回是否完整且不报错。</p>
+
+<h3>3. 高并发 + 429 池满识别</h3>
+
+<p>cc 经常 5–10 并发开干。如果中转站是「共享池」模式（多个用户共用一个上游 key），高峰期就会出现 <code>429 Too Many Requests</code>。</p>
+
+<p>注意区分三种 429：</p>
+
+<ul>
+  <li><strong>真上游 429</strong>：Anthropic 官方限速，等几秒重试就好</li>
+  <li><strong>中转站共享池满</strong>：高峰期高频出现，说明池子小、并发能力不够</li>
+  <li><strong>中转站封你号</strong>：被风控了，怎么重试都 429</li>
+</ul>
+
+<p>第二种是最隐蔽的稳定性杀手——uptime 是 99%（因为请求数有限），但你晚高峰 5 并发跑 cc 时一半请求都被 429。</p>
+
+<h3>4. Stream 不断线</h3>
+
+<p>cc 默认走 stream 模式，<strong>流式中途断一次 = 当前任务作废</strong>。重启重新跑，token 钱白扣。</p>
+
+<p>导致 stream 断的常见原因：</p>
+
+<ul>
+  <li>中转站节点和你之间的链路抖动（下一节细讲）</li>
+  <li>上游 timeout 阈值低于 cc 默认值</li>
+  <li>中转站做了响应缓冲，等完整响应才转发（破坏 stream 语义）</li>
+</ul>
+
+<h3>5. 客户端兼容矩阵</h3>
+
+<p>cc 不是只调 <code>/v1/messages</code>，还会用到：</p>
+
+<ul>
+  <li><code>anthropic-version</code> header</li>
+  <li><code>x-api-key</code> 或 <code>Authorization</code> 两种鉴权</li>
+  <li><code>tool_use</code> / <code>tool_result</code> 完整工具调用循环</li>
+  <li>自定义 <code>base_url</code> 路径处理</li>
+  <li>SSE 事件类型齐全（<code>message_start</code> / <code>content_block_delta</code> / <code>message_delta</code> / <code>message_stop</code>）</li>
+</ul>
+
+<p>很多小中转站只做 <code>/v1/messages</code> 裸转发，缺这些细节，cc 直接报错或工具调用断链。</p>
+
+<hr>
+
+<h2>大陆网络链路的隐形断流</h2>
+
+<p>这一节是<strong>绝大多数 Claude API 中转站评测都没讲</strong>的——但它是大陆开发者「站方 uptime 100% 我还是断流」的最常见原因。</p>
+
+<p>中转站的请求路径是：</p>
+
+<pre><code>你（大陆，电信/联通/移动）
+  → 中转站节点（可能在香港/日本/新加坡/欧洲/美国）
+  → Anthropic 上游（us-east）</code></pre>
+
+<p>两段链路都有抖动风险。中转站只能保证「自己节点 → 上游」这一段稳定，但「你 → 中转站节点」这一段它管不了。</p>
+
+<h3>大陆链路常见的 3 种坑</h3>
+
+<ul>
+  <li><strong>节点绕路</strong>：标着「日本节点」，实际路由经过美西再回亚洲，单程 300ms+，cc 的 stream 默认超时直接断</li>
+  <li><strong>运营商差异</strong>：同一中转站对电信延迟 80ms、对移动 400ms，移动用户体验差 5 倍</li>
+  <li><strong>晚高峰拥塞</strong>：北京时间 20–23 点出海带宽拥堵，部分中转站走的线路这时间段 packet loss 飙到 5–10%</li>
+</ul>
+
+<h3>怎么自测</h3>
+
+<p>不要只信中转站平台公告的 uptime，<strong>用你自己的网络环境实测</strong>：</p>
+
+<ol>
+  <li>同一段 prompt 在<strong>白天 10 点</strong>跑 10 次，记录首 token 延迟和成功率</li>
+  <li>同一段 prompt 在<strong>晚高峰 21 点</strong>跑 10 次，对比延迟和断流率</li>
+  <li>如果你团队同时用电信、移动、联通，让不同运营商的同事各跑一次对比</li>
+  <li>差异 &gt;30% 的中转站，不管它平台 uptime 多高，对你都是不稳定</li>
+</ol>
+
+<hr>
+
+<h2>3 类通道的稳定性对比</h2>
+
+<table>
+  <thead>
+    <tr><th>通道类型</th><th>价格</th><th>稳定性</th><th>主要风险</th><th>适合谁</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>官转（Anthropic 官方账单）</td>
+      <td>接近原价</td>
+      <td>★★★★★</td>
+      <td>价格不便宜；偶发上游问题</td>
+      <td>生产环境、SaaS 后端</td>
+    </tr>
+    <tr>
+      <td>Max 套餐分销</td>
+      <td>原价 30–50%</td>
+      <td>★★★</td>
+      <td>Anthropic 周期性加固，整批中转站宕机；ToS 风险</td>
+      <td>个人 Claude Code、轻量生产</td>
+    </tr>
+    <tr>
+      <td>逆向 / 网页协议</td>
+      <td>极低</td>
+      <td>★</td>
+      <td>生命周期最短，cookie/token 一变就全死；不可控</td>
+      <td>仅限玩具项目，生产勿用</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>具体每家中转站走的是哪种通道，看 <a href="../../guides/channel-groups/index.html">渠道分组指南</a>。</p>
+
+<hr>
+
+<h2>长命站 vs 短命站对照矩阵</h2>
+
+<p>用这张表对照你想买的站，绿灯越多越稳，红灯超过 3 个直接换：</p>
+
+<table>
+  <thead>
+    <tr><th>检测维度</th><th>🟢 长命站特征</th><th>🔴 短命站信号</th><th>怎么自查</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>渠道冗余</td><td>官转兜底 + 多通道</td><td>单一渠道（只有 Max 或只有逆向）</td><td>看站内文档/价格页</td></tr>
+    <tr><td>status 页</td><td>公开实时</td><td>没有 / 只在群里口头通报</td><td>站内搜 status</td></tr>
+    <tr><td>退款机制</td><td>明确条款写在充值页</td><td>群里口头承诺 / 客服扯皮</td><td>看充值页 + 用户协议</td></tr>
+    <tr><td>运营史</td><td>&gt;6 个月稳定服务</td><td>&lt;3 个月新站 / 频繁改名</td><td>看 whois / 群内最早消息</td></tr>
+    <tr><td>价格区间</td><td>站长推荐渠道档（Sonnet ¥3–7.5/M，参考 <a href="../../guides/why-relay-so-cheap/index.html">价格锚点</a>）</td><td>远低于推荐档（Sonnet &lt; ¥1/M）且无明确通道说明</td><td>对比官方价 + 站内推荐标签</td></tr>
+    <tr><td>支付方式</td><td>支付宝 / 微信 / 对公转账</td><td>只收 USDT / 加密货币</td><td>看支付选项</td></tr>
+    <tr><td>客服渠道</td><td>正式工单 + 群组</td><td>仅微信群 / 全员客服</td><td>看官网联系页</td></tr>
+    <tr><td>故障应对</td><td>&lt;12h 恢复 + 公开复盘</td><td>&gt;72h 宕机 / 不回应</td><td>翻群历史 / status 页历史</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>按场景选站：3 类用户分别该怎么挑</h2>
+
+<h3>场景 A：生产环境 / SaaS 后端</h3>
+
+<p>稳定性 &gt; 价格。优先选：</p>
+
+<ul>
+  <li><strong>主用</strong>：官转 / Max 站长推荐渠道（Sonnet ¥3–7.5/M ≈ $0.43–1.07）+ &gt;1 年运营史</li>
+  <li><strong>备用</strong>：再选 1 家不同通道的中转站，跑同样请求做兜底</li>
+  <li>预算上：把 30% 留给「贵但稳的」，70% 才考虑 Max 套餐分销降本</li>
+</ul>
+
+<h3>场景 B：Claude Code 重度用户</h3>
+
+<p>cache 命中率和长 context 是命脉。优先选：</p>
+
+<ul>
+  <li>明确支持 cache 计费（cache_read 按 10% 扣）</li>
+  <li>200K context 真可用（自己测过）</li>
+  <li>客户端兼容矩阵完整（tool_use 循环、SSE 事件齐全）</li>
+  <li>你所在城市/运营商晚高峰延迟 &lt; 300ms 且不断流</li>
+  <li>价格可以是 Max 套餐档，但必须有官转备用</li>
+</ul>
+
+<h3>场景 C：个人玩具 / 试错项目</h3>
+
+<p>追便宜可以，但别绑死：</p>
+
+<ul>
+  <li>可以试逆向 / 羊毛通道，价格能压到 ¥0.3/M 以下（Kiro / AWS-Q 等 0.1x 倍率分组）</li>
+  <li>但务必准备 2–3 家备用，今天能跑明天 502</li>
+  <li>充值不要超过 1 周用量，避免突然跑路</li>
+  <li>不要把生产业务往上面挪——这是给玩具项目的，不是给客户的</li>
+</ul>
+
+<hr>
+
+<h2>选站 3 步流程 + 一周判定标准</h2>
+
+<ol>
+  <li><strong>看 <a href="../../rankings/claude-api/index.html">apiranking Claude 排行榜</a></strong>——按连通率排序，筛出 2–3 家候选</li>
+  <li><strong>用 <a href="../../verify-yourself/index.html">/verify-yourself</a> 自测真假</strong>——花 1 分钟跑模型指纹，假的直接淘汰</li>
+  <li><strong>小额充值（¥30–50）跑一周</strong>——按下面的 mini 判定标准决定留还是走</li>
+</ol>
+
+<h3>一周判定标准（哪条不达标就换）</h3>
+
+<ul>
+  <li>cache 命中率 &gt; 70%（cc 用户必查 <code>cache_read_input_tokens</code>）</li>
+  <li>晚高峰 21–23 点 429 比例 &lt; 5%</li>
+  <li>stream 断线次数 &lt; 1 次/100 请求</li>
+  <li>首 token 延迟标准差 &lt; 平均值的 50%</li>
+  <li>一周内中转站无未公告的宕机</li>
+</ul>
+
+<hr>
+
+<h2>总结</h2>
+
+<p>「Claude API 中转站哪家稳定」没有单一答案，因为<strong>稳定本身是 5 个维度的总和</strong>：模型真假、连通率、链路延迟、渠道生命周期、异常应对——你的使用场景决定哪几个维度权重最高。</p>
+
+<p>Claude Code 用户尤其要看：<strong>cache 计费、长 context、429 池满、stream 断线、客户端兼容</strong>。这 5 项里有任何一个不达标，价格再低都没意义。</p>
+
+<p>大陆开发者还要额外看「<strong>你自己网络环境</strong>到中转站的链路质量」——平台 uptime 100% 不代表你晚高峰能稳定用。</p>
+
+<hr>
+
+<h3>继续阅读</h3>
+
+<ul>
+  <li><a href="../../rankings/claude-api/index.html">Claude API 中转站排行榜</a> → 按连通率/价格/真假三维筛</li>
+  <li><a href="../../verify-yourself/index.html">免费做一次模型真假自测</a> → 用逻辑指纹判别 tokenizer 拟真</li>
+  <li><a href="../../guides/why-relay-so-cheap/index.html">为什么有些中转站便宜得离谱</a> → 价格锚点和 3 类低价来源</li>
+  <li><a href="../../guides/how-to-detect-fake-claude-api/index.html">Claude API 真假识别完全指南</a> → 5 步零成本手动自查</li>
+  <li><a href="../../guides/channel-groups/index.html">渠道分组指南</a> → 看懂「官转 / 逆向 / Max 套餐 / Vertex」标签</li>
+  <li><a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a> → Claude Code / Codex / Cursor 的地址和 Key 填在哪</li>
+  <li><a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a> → 官方账号被停后的申诉与替代用法</li>
+</ul>
+
+</div>
+
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9e8ff" />
+      <stop offset="1" stop-color="#f4fbff" />
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#d9e4eb" />
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc95c" />
+      <stop offset="1" stop-color="#e68a27" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky)" />
+  <path d="M0 475 Q150 440 300 470 T600 465 T800 450 L800 600 L0 600 Z" fill="#b9d987" />
+  <path d="M0 500 Q170 470 340 500 T800 485" fill="none" stroke="#82b65d" stroke-width="6" opacity=".65" />
+
+  <g opacity=".45" fill="#ffffff">
+    <ellipse cx="130" cy="105" rx="60" ry="20" />
+    <ellipse cx="178" cy="96" rx="42" ry="17" />
+    <ellipse cx="675" cy="130" rx="72" ry="22" />
+    <ellipse cx="730" cy="120" rx="40" ry="16" />
+  </g>
+
+  <g fill="none" stroke="#273746" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="225" cy="430" r="92" fill="#eef7fb" />
+    <circle cx="575" cy="430" r="92" fill="#eef7fb" />
+    <path d="M225 430 L345 320 L430 430 L225 430 M345 320 L575 430 L430 430 M345 320 L395 320" />
+    <path d="M575 430 L548 300 L620 275" />
+    <path d="M548 300 L525 280" />
+    <path d="M345 320 L325 294" />
+    <path d="M310 294 L342 294" />
+    <circle cx="430" cy="430" r="18" fill="#f6b73c" />
+    <path d="M430 430 l38 22 M430 430 l-34 -22" />
+    <path d="M468 452 l18 0 M396 408 l-18 0" />
+  </g>
+
+  <g fill="#ffffff" stroke="#273746" stroke-width="7">
+    <circle cx="225" cy="430" r="10" />
+    <circle cx="575" cy="430" r="10" />
+  </g>
+
+  <g>
+    <path d="M332 284 Q350 238 399 225 Q449 213 480 245 Q496 264 478 294 Q447 326 391 316 Q350 310 332 284 Z" fill="url(#feather)" stroke="#273746" stroke-width="7" />
+    <path d="M370 250 Q391 231 422 244 Q402 266 377 286 Q356 292 345 278 Z" fill="#c6d5df" stroke="#273746" stroke-width="6" />
+    <path d="M385 285 Q421 293 451 276" fill="none" stroke="#9fb2bf" stroke-width="5" />
+    <path d="M400 224 Q393 179 414 151 Q438 120 475 133 Q502 143 503 178 Q502 214 475 240" fill="url(#feather)" stroke="#273746" stroke-width="7" />
+    <ellipse cx="464" cy="144" rx="27" ry="25" fill="#f8fbfd" stroke="#273746" stroke-width="6" />
+    <circle cx="475" cy="140" r="6" fill="#273746" />
+    <path d="M489 157 Q548 164 635 190 Q652 197 632 207 Q555 225 486 193 Z" fill="url(#beak)" stroke="#273746" stroke-width="7" />
+    <path d="M491 177 Q553 190 633 198" fill="none" stroke="#c86f20" stroke-width="4" />
+    <path d="M425 148 Q439 119 468 116" fill="none" stroke="#f0a33a" stroke-width="8" stroke-linecap="round" />
+    <path d="M440 238 Q466 263 490 286 Q500 299 486 311 Q472 317 455 302 L414 267" fill="#e9f1f5" stroke="#273746" stroke-width="7" />
+    <path d="M455 302 Q468 321 488 332" fill="none" stroke="#273746" stroke-width="7" stroke-linecap="round" />
+  </g>
+
+  <g fill="none" stroke="#d9822b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M370 300 Q382 342 407 380 L430 430" />
+    <path d="M414 302 Q437 343 454 374 L430 430" />
+  </g>
+  <g fill="none" stroke="#273746" stroke-width="6" stroke-linecap="round">
+    <path d="M430 430 l-9 15 M430 430 l14 12" />
+    <path d="M430 430 l-14 -12 M430 430 l10 -15" />
+  </g>
+
+  <path d="M176 388 Q156 369 166 347" fill="none" stroke="#f4a62a" stroke-width="7" stroke-linecap="round" />
+  <path d="M170 350 q-12 -10 -22 0 M170 350 q-4 -16 10 -18" fill="none" stroke="#273746" stroke-width="5" stroke-linecap="round" />
+
+  <g fill="#6eaa55">
+    <path d="M80 475 q-20 -55 5 -82 q15 42 5 82 Z" />
+    <path d="M105 475 q5 -58 40 -72 q-5 47 -40 72 Z" />
+    <path d="M700 480 q-8 -60 24 -87 q10 48 -24 87 Z" />
+    <path d="M730 480 q15 -55 48 -66 q-12 43 -48 66 Z" />
+  </g>
+
+  <text x="770" y="570" text-anchor="end" font-family="sans-serif" font-size="24" font-weight="700" fill="#273746">校验码：280841</text>
+</svg>

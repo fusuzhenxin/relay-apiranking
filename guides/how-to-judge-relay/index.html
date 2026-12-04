@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>API 中转站靠不靠谱怎么判断 · 5 红灯 + 4 绿灯 + 自测方法 | API Ranking</title>
+<meta name="description" content="先看结论：独立第三方给出 5 个红灯信号（价格离谱低/起充诡异/无母公司/长期无更新/不退款）+ 4 个绿灯信号（公开渠道/合理价格/可验真/6 月+运营）+ 1 分钟自测方法，不点名任何具体中转站，只讲客观判断方法。想买 API 中转站但不知道靠不靠谱、安全吗、可靠吗、会不会跑路、Claude 是不是真的？">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="API 中转站靠不靠谱怎么判断 · 5 红灯 + 4 绿灯 + 自测方法 | API Ranking">
+<meta property="og:description" content="先看结论：独立第三方给出 5 个红灯信号（价格离谱低/起充诡异/无母公司/长期无更新/不退款）+ 4 个绿灯信号（公开渠道/合理价格/可验真/6 月+运营）+ 1 分钟自测方法，不点名任何具体中转站，只讲客观判断方法。想买 API 中转站但不知道靠不靠谱、安全吗、可靠吗、会不会跑路、Claude 是不是真的？">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API 中转站靠不靠谱怎么判断 · 5 红灯 + 4 绿灯 + 自测方法 | API Ranking">
+<meta name="twitter:description" content="先看结论：独立第三方给出 5 个红灯信号（价格离谱低/起充诡异/无母公司/长期无更新/不退款）+ 4 个绿灯信号（公开渠道/合理价格/可验真/6 月+运营）+ 1 分钟自测方法，不点名任何具体中转站，只讲客观判断方法。想买 API 中转站但不知道靠不靠谱、安全吗、可靠吗、会不会跑路、Claude 是不是真的？">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "API 中转站靠不靠谱怎么判断：5 红灯 + 4 绿灯 + 1 分钟自测",
+      "description": "独立第三方判断 API 中转站靠不靠谱的方法：5 个红灯信号 + 4 个绿灯信号 + 自测工具",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/how-to-judge-relay"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "中转站怎么判断", "item": "https://www.apiranking.top/guides/how-to-judge-relay"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"怎么判断一家 API 中转站靠不靠谱、会不会跑路？","acceptedAnswer":{"@type":"Answer","text":"看 5 个红灯：价格远低于官方却说不清楚通道来源、起充门槛极低（≤¥1）或极高、无明确母公司/运营主体信息、长期无更新公告、不提供退款机制。命中红灯越多越可疑。可靠的站点通常公开渠道分组、合理价格档（中等档）、运营时间 6 个月以上、有售后支持。"}},
+        {"@type":"Question","name":"中转站价格很便宜是不是就一定有问题？","acceptedAnswer":{"@type":"Answer","text":"不是。便宜的来源包括订阅切片（Claude Max 200美元/月切多人）、IDE 免费配额（Kiro、反重力）、Vertex/Bedrock 区域折扣、逆向网页协议——这些渠道本身就能让真实模型显著低于官方价，只是稳定性和生命周期各不相同。真正的风险信号不是「便宜」本身，而是「便宜又说不清楚通道来源」：能讲清楚成本来源的低价站，通常是真的。"}},
+        {"@type":"Question","name":"怎么判断买的 Claude/GPT/Gemini 是不是真的？","acceptedAnswer":{"@type":"Answer","text":"用自己的 base_url + 临时 key 在 www.apiranking.top/verify-yourself 当场跑多维度鉴真：Tokenizer 指纹、Metadata 行为、风格特征等。API key 不入库、跑完即弃。识别假 Claude、版本降级、上下文砍掉。"}},
+        {"@type":"Question","name":"我已经在某家充了钱，怎么知道还能不能继续用？","acceptedAnswer":{"@type":"Answer","text":"做两件事：用自测工具跑一次鉴真（看是不是真模型）+ 不要单家充太多（宁可分散到 2-3 家中等价格档站点）。任何站都可能跑路，分散是唯一靠谱的对冲。"}},
+        {"@type":"Question","name":"为什么这里不直接告诉我哪几家具体靠谱、哪几家是骗子？","acceptedAnswer":{"@type":"Answer","text":"我们是独立第三方评测站，不卖中转站、不接付费排名，对任何具体站点都不做品牌级「靠谱/不靠谱」贴标——一旦贴标就丧失中立性。我们给方法论 + 客观数据（探针/价格/真假），由你自己判断。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/how-to-judge-relay/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/how-to-judge-relay/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow">
+
+  <div class="page-title">
+    <h1>API 中转站靠不靠谱怎么判断</h1>
+    <p>5 个红灯 + 4 个绿灯 + 1 分钟自测——不点名任何站，只讲方法</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li><strong>便宜又说不清楚通道来源</strong>的中转站，掉包/降级/跑路概率显著更高（独立研究实测）——单纯"价格低"不等于假，能讲清楚成本来源的低价站通常是真的</li>
+      <li>判断"X 靠不靠谱"的最快路径：<strong>用自己的 key 跑一次鉴真</strong> → <a href="../../verify-yourself/index.html">中转站真假自测 →</a></li>
+      <li>真的但觉得变笨了：推理档位可能被调低 → <a href="../../verify-yourself/index.html?tab=3">在线测降智 →</a>（提示词和参考图见 <a href="../../jiangzhi-test/index.html">中转站降智检测</a>）</li>
+      <li>不要在<strong>单家</strong>充太多钱（任何站都可能跑路）——分散到 2-3 家中等价格档站点是唯一对冲</li>
+      <li>本页不点名任何具体中转站（独立第三方原则）；想看综合排名 → <a href="../../index.html">首页中转站排行</a></li>
+    </ul>
+  </details>
+
+  <h2 id="red-flags" style="margin-top:36px;">🚩 5 个红灯信号（命中越多越可疑）</h2>
+
+  <h3>红灯 1：价格很低，又说不清楚通道来源</h3>
+  <p style="color:var(--text-2);">官方 Claude Sonnet 4.6 输入大约 ¥21/百万 token、输出大约 ¥108/百万 token（按 USD→CNY ×7.2 换算）。中转站标价远低于官方本身<strong>不是</strong>问题——<strong>订阅切片 / Vertex/Bedrock 区域折扣 / IDE 免费配额</strong>等正规低成本渠道，本来就能把真实模型的价格压到官方一半以下。真正该警惕的是"低价 + 问不出/说不清楚通道来源"的组合：讲得清楚成本怎么来的站，大概率是真的；含糊其辞的，才有理由怀疑是**掉包到便宜模型**收 Claude 的钱。</p>
+
+  <h3>红灯 2：起充门槛诡异（极低或极高）</h3>
+  <p style="color:var(--text-2);">起充 ≤¥1 的站，**容易卷款跑路**（撸完薅羊毛立即关站，单笔损失小但累计可观）；起充 ≥¥100 一上来要求大额预存的站，**用户被绑定难退**。合理范围是 ¥5-50 之间的"试用 + 续费"逻辑——既能让你低成本验证，又证明站方不靠"小额跑路"做生意。</p>
+
+  <h3>红灯 3：无明确运营主体 / 母公司信息</h3>
+  <p style="color:var(--text-2);">看官网底部、关于页、用户协议——没有明确公司名、地区、联系方式的，**追责无门**。匿名运营本身不违法，但一旦发生掉包/跑路你**找不到任何申诉渠道**。可靠的站会写明运营主体（哪怕是个人工作室），并提供 24h 内可达的客服微信/邮箱/Telegram。</p>
+
+  <h3>红灯 4：长期无更新 / 公告半年以上停滞</h3>
+  <p style="color:var(--text-2);">中转站行业模型迭代快（Claude 4.5 → 4.6 → 4.7 几个月一代，GPT-5 → GPT-5.5 同步跟进）。**公告/价格表/支持模型列表超过 6 个月没动过**的站，大概率已经放弃运营、随时关站。即使现在还能调用，**也别充多**。</p>
+
+  <h3>红灯 5：不提供退款 / 退款条款极其苛刻</h3>
+  <p style="color:var(--text-2);">"充值后任何情况不退"或"扣 30% 手续费"这种条款，本身就是把信任风险**全部转嫁给用户**。可靠的站至少会写明"剩余余额可退"或"30 天内未消费可退"。条款里只字不提退款的，连出问题时的预案都没有，**风险全归你**。</p>
+
+  <h2 id="green-flags" style="margin-top:36px;">✅ 4 个绿灯信号（满足越多越靠谱）</h2>
+
+  <h3>绿灯 1：公开渠道分组与价格倍率</h3>
+  <p style="color:var(--text-2);">把"我用的是 Claude Max 拼车 / Kiro 逆向 / 官转直连 / 反重力 IDE 配额"明确告诉你的站，**说明对自己的成本来源有数、不藏掖**。看不懂渠道分组？这里有 <a href="../../guides/channel-groups/index.html">8 类渠道技术来源详解</a>。</p>
+
+  <h3>绿灯 2：合理价格档（中等档为主）</h3>
+  <p style="color:var(--text-2);">站点的主力价格档落在"全行业中等"区间（既不是最低也不是最高），通常说明它在"成本 + 合理毛利"经营。在 <a href="../../rankings/claude-api/index.html">Claude 排行</a>/<a href="../../rankings/gpt-api/index.html">GPT 排行</a>/<a href="../../rankings/gemini-api/index.html">Gemini 排行</a> 页可以看每家的价格档分布。</p>
+
+  <h3>绿灯 3：有真假检测/可被第三方验真</h3>
+  <p style="color:var(--text-2);">**接受用户自测、不屏蔽鉴真 API 调用**的站，对自己的模型真实性有信心。你可以在我们的 <a href="../../verify-yourself/index.html">中转站真假自测</a> 用临时 key 跑一遍——一分钟出结果，能识别假 Claude、版本降级、上下文砍掉。</p>
+
+  <h3>绿灯 4：运营时间 6 个月以上 + 持续更新</h3>
+  <p style="color:var(--text-2);">能持续运营 6 个月以上的站，已经过滤掉一部分"撸一波就跑"的；同时官网公告/价格/模型列表保持每月更新，证明还在认真做。新站不一定不靠谱，但**新站建议小额验证**（¥10-20 试用），别冲动充大额。</p>
+
+  <h2 id="self-check" style="margin-top:36px;">⏱️ 1 分钟自测方法</h2>
+  <ol style="line-height:1.95; color:var(--text-2); padding-left:20px;">
+    <li>打开 <a href="../../verify-yourself/index.html">中转站真假自测</a> 工具页</li>
+    <li>选模型族（Claude / GPT / Gemini）</li>
+    <li>填中转站的 <code>base_url</code> + 一个**临时** API key（测完可在中转站后台重置）</li>
+    <li>点开始——10 秒-3 分钟内得到结论：通过 / 存疑 / 未通过 / 未检测</li>
+    <li>结合"<strong>红灯信号 + 自测结果 + 价格档</strong>"综合判断</li>
+  </ol>
+  <p style="color:var(--text-3); font-size:13px;">API key <strong>绝不入库</strong>——后端只保留末 6 位指纹用于内部对账，无法被用来调用 API。</p>
+
+  <h2 id="cant-tell" style="margin-top:36px;">❓ 为什么这里不直接告诉我"哪家靠谱、哪家骗子"</h2>
+  <p style="color:var(--text-2);">我们是独立第三方评测站——<strong>不卖中转站、不接付费排名、不掺水排名</strong>。一旦对具体某家贴上"靠谱/不靠谱"的品牌标签，就丧失了中立性，下一次再说什么都没人信。所以我们只给：</p>
+  <ul style="line-height:1.95; color:var(--text-2); padding-left:20px;">
+    <li><strong>方法论</strong>（本页 5+4 信号）</li>
+    <li><strong>客观数据</strong>（探针实测可达性、价格、模型真假）</li>
+    <li><strong>自测工具</strong>（你拿自己的 key 跑）</li>
+  </ul>
+  <p style="color:var(--text-2);">最终结论由你自己结合方法 + 数据下——这才是"独立第三方"的真正含义。</p>
+
+  <section class="guide-cta-panel">
+    <div class="guide-cta-title">看完了，下一步</div>
+    <div class="guide-cta-grid">
+      <a href="../../verify-yourself/index.html" class="guide-cta-card guide-cta-primary">
+        <div class="guide-cta-card-title">立即自测我买的中转站</div>
+        <div class="guide-cta-card-desc">用自己的 key 当场跑 · 不存 key · 1 分钟出结果</div>
+      </a>
+      <a href="../../index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">看综合排名 + 价格</div>
+        <div class="guide-cta-card-desc">独立第三方探针 · 6h 更新 · 不接付费排名</div>
+      </a>
+      <a href="../../guides/channel-groups/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">看懂渠道分组</div>
+        <div class="guide-cta-card-desc">Max/逆向/Kiro/官转 8 类技术来源详解</div>
+      </a>
+      <a href="../../pitfalls/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">系统选站避雷</div>
+        <div class="guide-cta-card-desc">7 类常见坑 + 怎么避</div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

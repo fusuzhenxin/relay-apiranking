@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude 封号了怎么办？原因、申诉与替代方案 | API Ranking</title>
+<meta name="description" content="先看结论：也讲清网上的 Claude 防封教程为什么防不住。Claude封号后先分清是真被停用，还是地区限制、额度用完这类误会；想要回账号就走官方申诉。不想再维护个人官方账号，可以改用按量付费的 Claude API，Claude Code、Cursor 等客户端照样能用，附稳定站排行。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude 封号了怎么办？原因、申诉与替代方案 | API Ranking">
+<meta property="og:description" content="先看结论：也讲清网上的 Claude 防封教程为什么防不住。Claude封号后先分清是真被停用，还是地区限制、额度用完这类误会；想要回账号就走官方申诉。不想再维护个人官方账号，可以改用按量付费的 Claude API，Claude Code、Cursor 等客户端照样能用，附稳定站排行。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 封号了怎么办？原因、申诉与替代方案 | API Ranking">
+<meta name="twitter:description" content="先看结论：也讲清网上的 Claude 防封教程为什么防不住。Claude封号后先分清是真被停用，还是地区限制、额度用完这类误会；想要回账号就走官方申诉。不想再维护个人官方账号，可以改用按量付费的 Claude API，Claude Code、Cursor 等客户端照样能用，附稳定站排行。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude 封号了怎么办？原因、申诉与替代方案",
+      "description": "Claude 账号被封的官方原因、怎么确认是不是真被封、申诉入口，以及改用 Claude API 的替代用法",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-12",
+      "dateModified": "2026-10-17",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/claude-ban"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude 封号了怎么办", "item": "https://www.apiranking.top/guides/claude-ban"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Claude Code 封号和网页账号有关系吗？","acceptedAnswer":{"@type":"Answer","text":"看你用什么登录。用 Pro / Max 订阅账号登录，Claude Code 就跟着这个官方账号走，账号被封它也一起用不了。改用 API key 接入（包括中转站的 key），就不用登录你的个人 Claude 账号。"}},
+        {"@type":"Question","name":"用中转站还需要自己的 Claude 账号吗？会连累我吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。你拿到的是中转站发的 key，按量扣余额，不用提供或登录个人 Claude 账号。站方上游的账号也可能被停，表现是这家站一段时间不稳、报错，所以要挑连得稳的站，余额别一次充太多。"}},
+        {"@type":"Question","name":"API 中转能代替 Claude 网页版订阅吗？","acceptedAnswer":{"@type":"Answer","text":"写代码可以，网页功能不行。Claude Code、Cursor 这类支持填 API 地址和 key 的客户端都能接中转；网页版的 Projects、记忆这些是订阅产品自带的，API 里没有。"}},
+        {"@type":"Question","name":"Claude 怎么防封？","acceptedAnswer":{"@type":"Answer","text":"在国内用官方账号很难防住：中国大陆不在官方支持地区里，网上的住宅 IP、指纹浏览器、海外卡这类防封方法只能让你没那么容易被发现，被查到照样封。不想再担心个人账号，就改用 API key 的用法，不用登录自己的 Claude 账号。"}},
+        {"@type":"Question","name":"Claude 封号申诉成功率高吗？","acceptedAnswer":{"@type":"Answer","text":"不高。按 Anthropic 官方透明度报告，2026 年上半年封了 1140 万个账号，收到 39.8 万次申诉，最后改判 4.2 万次，大约十个申诉里成一个。"}},
+        {"@type":"Question","name":"提示「所在地区不支持」是被封了吗？","acceptedAnswer":{"@type":"Answer","text":"不是。这是地区限制，说明你当前所在地区不在官方支持名单里，和账号被停用是两回事。只有页面明确提示账号已停用，或收到官方停用通知，才算封号。"}},
+        {"@type":"Question","name":"Claude 封号会退款吗？","acceptedAnswer":{"@type":"Answer","text":"看付款渠道。网页上用银行卡订阅的，官方条款写明因违反条款被停用不退款，实际有人钱自动退回、也有人没退；iPhone 上 App 内订阅的找苹果申请退款；安卓 Google Play 订阅的联系官方客服核查。"}},
+        {"@type":"Question","name":"Claude 申诉怎么写？","acceptedAnswer":{"@type":"Answer","text":"几句话写清事实就够：账号邮箱、停用提示原文和出现时间、平时用它做什么、你认为是误判的理由。照实写，别编造所在地，也不用写长篇小作文；英文写得顺的话可以直接用英文。"}},
+        {"@type":"Question","name":"Claude 申诉多久有回复？","acceptedAnswer":{"@type":"Answer","text":"没有固定时间。官方帮助中心目前写着申诉回复比平时慢；社区里有等了几周才收到解封邮件的，也有一直没回音的。结果发到注册邮箱，记得看垃圾箱。"}},
+        {"@type":"Question","name":"解封后还会二次封号吗？","acceptedAnswer":{"@type":"Answer","text":"有可能。解封不保证以后不会再被停用，如果你还在官方不支持的地区使用，地区限制照样适用。网上卖的「解封号」也一样，而且转卖账号本身就违反服务条款。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-ban/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-ban/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Claude 封号了怎么办</h1>
+    <p>先分清是不是真封了，再选：申诉要回账号，或者换一种不靠个人账号的用法</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>Claude 官方只对支持的国家和地区开放，<strong>中国大陆、香港、澳门都不在名单里</strong>。在国内用官方账号，本来就随时可能被停。</li>
+      <li>先确认是不是<strong>真被封</strong>：页面提示账号已停用、或收到官方停用通知才算；「地区不支持」、单次报错、额度用完都不是封号。</li>
+      <li>想要回原账号：用被封的账号登录 claude.ai，在提示页面里填申诉表；能不能退款看当初怎么付的钱。</li>
+      <li>不想再折腾个人账号：改用<strong>按量付费的 Claude API</strong>，Claude Code、Cursor 照样能用——看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、为什么会被封</h2>
+
+  <p>官方<a href="https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals" rel="nofollow noopener" target="_blank">帮助中心</a>写明的停用原因有三条：</p>
+  <ul>
+    <li><strong>在不支持的地区注册和使用</strong>：Claude 网页版、Claude Code 和 API 共用一份<a href="https://www.anthropic.com/supported-countries" rel="nofollow noopener" target="_blank">支持地区名单</a>，中国大陆、香港、澳门不在里面。官方看的是你人在哪，挂代理也改变不了这一点；公司注册在这些地区、或被这些地区的公司控股，也算不支持。</li>
+    <li><strong>反复违反使用政策</strong>：比如让 Claude 生成违规内容，屡次警告后会停号。</li>
+    <li><strong>违反服务条款</strong>：比如转卖、共享账号。</li>
+  </ul>
+  <p>至于具体是哪个动作触发的，官方没有公开规则。常见说法包括登录 IP 和注册地对不上、付款卡的发卡地区、同一台设备登录多个账号等，都只是网友经验。</p>
+
+  <h2 style="margin-top:36px;">二、Claude 怎么防封</h2>
+
+  <p>在国内用官方账号，<strong>很难真正防住</strong>。网上的防封教程，无非是住宅 IP、指纹浏览器、海外手机号和银行卡这几样，作用只是让你没那么容易被发现——在不支持的地区使用这件事本身不变，被查到照样封，号越贵损失越大。官方现在还会在部分情况下要求上传政府签发的带照片证件、拍实时自拍做身份验证，这一关靠工具绕不过去。</p>
+  <p>不想再为个人账号提心吊胆，就别把活押在它上面：改用 API key 接入，不用登录自己的 Claude 账号，具体看下面第四节。</p>
+
+  <h2 style="margin-top:36px;">三、怎么确认是不是真被封了</h2>
+
+  <table>
+    <thead><tr><th>你看到的</th><th>是不是封号</th></tr></thead>
+    <tbody>
+      <tr><td>页面提示账号已停用 / 收到官方停用通知</td><td><strong>是</strong></td></tr>
+      <tr><td>提示所在地区或国家不支持</td><td>不是，是地区限制</td></tr>
+      <tr><td>偶尔报错、连不上、提示用量已达上限</td><td>不是，先等一等或看额度</td></tr>
+      <tr><td>账号能正常登录，但提示你所在的组织（团队）被暂停</td><td>这是组织被暂停，不等于你个人账号被封；在被暂停的组织上点「Request a review」申请复查</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:36px;">四、接下来怎么办</h2>
+
+  <h3>想要回原账号</h3>
+  <p>用被封的账号登录 claude.ai，停用提示页面上有申诉表，如实填写提交；不登录打不开这张表。被封后账号仍能登录，可以导出聊天记录或删除账号。退款另看下面「封号能退款吗」。</p>
+  <p>别抱太大希望：2026 年上半年官方改判的申诉大约只有十分之一（数据见下方常见问题）。</p>
+
+  <h3>申诉怎么写</h3>
+  <p>几句话写清事实就够：</p>
+  <ul>
+    <li>账号邮箱；</li>
+    <li>页面上的停用提示原文，以及大概什么时候出现的；</li>
+    <li>平时用它做什么（网页聊天、Claude Code 还是 API）；</li>
+    <li>你认为是误判的理由。</li>
+  </ul>
+  <p>照实写，别编造所在地，也不用写一大段猜测是 IP、设备还是付款卡惹的祸。附截图的话，先遮掉 API key 和银行卡号。英文示例，把方括号换成你自己的情况：</p>
+  <pre><code>Account email: [你的邮箱]. On [日期] I saw "[停用提示原文]". I use Claude for [用途，如 coding with Claude Code]. I believe this is a mistake because [你的理由]. I kindly request a review.</code></pre>
+
+  <h3>多久有结果</h3>
+  <p>没有固定时间。官方<a href="https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals" rel="nofollow noopener" target="_blank">帮助中心</a>目前写着申诉回复比平时慢；社区里有等了几周才收到解封邮件的，也有一直没回音的。结果发到注册邮箱，记得看垃圾箱。</p>
+
+  <h3>封号能退款吗</h3>
+  <p>看你当初怎么付的钱：</p>
+  <table>
+    <thead><tr><th>付款方式</th><th>退款情况</th></tr></thead>
+    <tbody>
+      <tr><td>网页上用银行卡订阅</td><td>官方<a href="https://www.anthropic.com/legal/consumer-terms" rel="nofollow noopener" target="_blank">条款</a>写明：因违反条款被停用的，订阅不退款；只是订阅被官方取消、账号没因违规被停的，按剩余时长折算退款。实际结果不一：有人被封后钱自动退回，也有人申诉了也没退。</td></tr>
+      <tr><td>iPhone 上 App 内订阅</td><td>钱是苹果收的，只能找苹果申请（reportaproblem.apple.com），退不退由苹果审核，官方客服处理不了这笔钱。社区反馈苹果这边一般处理得比较快。</td></tr>
+      <tr><td>安卓 Google Play 订阅</td><td>联系官方客服，由客服核查能不能退。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>解封以后还会再封吗</h3>
+  <p>有可能。解封只说明这次申诉被认可，不保证以后不会再被停用；如果你还在官方不支持的地区使用，地区限制照样适用。网上有人收、卖「解封号」，但转卖账号本身就违反服务条款，买来的号随时可能被停，钱也没有保障；买号前的其他坑见 <a href="../../guides/how-to-buy-claude/index.html">Claude 怎么买</a>。换个邮箱重新注册也一样，地区没变，新号照样可能被停。</p>
+
+  <h3>不想再维护个人账号：改用 Claude API</h3>
+  <p>API 中转站发给你一个 key，按实际用量扣余额，<strong>不用你自己的 Claude 账号</strong>，也就没有个人账号可封。写代码的场景基本不受影响：</p>
+  <ul>
+    <li>Claude Code、Cursor 这类客户端，把地址和 key 换成中转站的就能用，填法见 <a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a>。</li>
+    <li>站方上游的账号也会被停，表现是那家站一阵子不稳、报错——所以要挑连得稳的站，余额别一次充太多。各家对比看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</li>
+    <li>拿到 key 后，可以 <a href="../../verify-yourself/index.html">用自己的 API key 检测中转站</a>，确认给的是真 Claude。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>Claude Code 封号和网页账号有关系吗？</strong></p>
+  <p>看你用什么登录。用 Pro / Max 订阅账号登录，Claude Code 就跟着这个官方账号走，账号被封它也一起用不了。改用 API key 接入（包括中转站的 key），就不用登录你的个人 Claude 账号。</p>
+
+  <p><strong>用中转站还需要自己的 Claude 账号吗？会连累我吗？</strong></p>
+  <p>不需要。你拿到的是中转站发的 key，按量扣余额，不用提供或登录个人 Claude 账号。站方上游的账号也可能被停，表现是这家站一段时间不稳、报错，所以要挑连得稳的站，余额别一次充太多。</p>
+
+  <p><strong>API 中转能代替 Claude 网页版订阅吗？</strong></p>
+  <p>写代码可以，网页功能不行。Claude Code、Cursor 这类支持填 API 地址和 key 的客户端都能接中转；网页版的 Projects、记忆这些是订阅产品自带的，API 里没有。</p>
+
+  <p><strong>Claude 怎么防封？</strong></p>
+  <p>在国内用官方账号很难防住：中国大陆不在官方支持地区里，网上的住宅 IP、指纹浏览器、海外卡这类防封方法只能让你没那么容易被发现，被查到照样封。不想再担心个人账号，就改用 API key 的用法，不用登录自己的 Claude 账号。</p>
+
+  <p><strong>Claude 封号申诉成功率高吗？</strong></p>
+  <p>不高。按 Anthropic 官方<a href="https://www.anthropic.com/transparency/system-trust-reporting" rel="nofollow noopener" target="_blank">透明度报告</a>，2026 年上半年封了 1140 万个账号，收到 39.8 万次申诉，最后改判 4.2 万次，大约十个申诉里成一个。</p>
+
+  <p><strong>提示「所在地区不支持」是被封了吗？</strong></p>
+  <p>不是。这是地区限制，说明你当前所在地区不在官方支持名单里，和账号被停用是两回事。只有页面明确提示账号已停用，或收到官方停用通知，才算封号。</p>
+
+  <p><strong>Claude 封号会退款吗？</strong></p>
+  <p>看付款渠道。网页上用银行卡订阅的，官方条款写明因违反条款被停用不退款，实际有人钱自动退回、也有人没退；iPhone 上 App 内订阅的找苹果申请退款；安卓 Google Play 订阅的联系官方客服核查。</p>
+
+  <p><strong>Claude 申诉怎么写？</strong></p>
+  <p>几句话写清事实就够：账号邮箱、停用提示原文和出现时间、平时用它做什么、你认为是误判的理由。照实写，别编造所在地，也不用写长篇小作文；英文写得顺的话可以直接用英文。</p>
+
+  <p><strong>Claude 申诉多久有回复？</strong></p>
+  <p>没有固定时间。官方帮助中心目前写着申诉回复比平时慢；社区里有等了几周才收到解封邮件的，也有一直没回音的。结果发到注册邮箱，记得看垃圾箱。</p>
+
+  <p><strong>解封后还会二次封号吗？</strong></p>
+  <p>有可能。解封不保证以后不会再被停用，如果你还在官方不支持的地区使用，地区限制照样适用。网上卖的「解封号」也一样，而且转卖账号本身就违反服务条款。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../guides/claude-api-stable/index.html">Claude API 中转站哪家稳定</a> → 怎么挑连得稳的站</li>
+    <li><a href="../../guides/how-to-detect-fake-claude-api/index.html">怎么判断买的 Claude API 是不是真的</a> → 掉包/降级识别</li>
+    <li><a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a> → 订阅额度规则与几条出路</li>
+    <li><a href="../../guides/claude-desktop-relay/index.html">Claude 桌面端怎么接中转站</a> → 不登录官方账号用桌面端</li>
+    <li><a href="../../guides/claude-desktop-download/index.html">Claude 桌面端怎么下载安装</a> → 官方下载入口与系统要求</li>
+    <li><a href="../../guides/claude-ip-check/index.html">Claude 检测中国用户怎么回事</a> → Claude Code 隐藏标记与 IP 检测能查什么</li>
+    <li><a href="../../guides/how-to-buy-claude/index.html">Claude 怎么买</a> → 订阅和 API 怎么选，买号前先看的坑</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

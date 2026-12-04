@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>AI API 中转站为什么这么便宜？3 类来源 + 4 个自查方法 | API Ranking</title>
+<meta name="description" content="先看结论：这篇按技术口径把「低价来源」拆成 3 类，讲清哪种便宜能放心用、哪种便宜背后藏着掉包降级的坑，并给出 4 个不依赖任何工具、5 分钟就能跑完的自查方法，让你充值前先分清真低价和假便宜，别贪便宜买到假货。OpenAI / Claude API 中转站价格能差 10 倍——便宜是真便宜，还是模型掉包、计费倍率、羊毛通道在作怪？">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="AI API 中转站为什么这么便宜？3 类来源 + 4 个自查方法 | API Ranking">
+<meta property="og:description" content="先看结论：这篇按技术口径把「低价来源」拆成 3 类，讲清哪种便宜能放心用、哪种便宜背后藏着掉包降级的坑，并给出 4 个不依赖任何工具、5 分钟就能跑完的自查方法，让你充值前先分清真低价和假便宜，别贪便宜买到假货。OpenAI / Claude API 中转站价格能差 10 倍——便宜是真便宜，还是模型掉包、计费倍率、羊毛通道在作怪？">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API 中转站为什么这么便宜？3 类来源 + 4 个自查方法 | API Ranking">
+<meta name="twitter:description" content="先看结论：这篇按技术口径把「低价来源」拆成 3 类，讲清哪种便宜能放心用、哪种便宜背后藏着掉包降级的坑，并给出 4 个不依赖任何工具、5 分钟就能跑完的自查方法，让你充值前先分清真低价和假便宜，别贪便宜买到假货。OpenAI / Claude API 中转站价格能差 10 倍——便宜是真便宜，还是模型掉包、计费倍率、羊毛通道在作怪？">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "AI API 中转站为什么能这么便宜？3 类来源 + 你能立刻自查的 4 个方法",
+      "description": "把 OpenAI / Claude 中转站的低价拆成 3 类技术来源（模型掉包、计费倍率、羊毛通道），并给出 4 个不依赖工具的手动自查方法",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/why-relay-so-cheap"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"API 中转站为什么比官方便宜？","acceptedAnswer":{"@type":"Answer","text":"三层原因：一是大陆中转站普遍按「官方美元数字换人民币」定价（官方 $3/M 中转标 ¥3/M），天然约为官方价 1/7；二是规模采购折扣、云区域差价、特殊通道（Kiro、AWS-Q 等低倍率分组）能再往下压——价格真、模型真，但通道生命周期短；三是最危险的：用便宜模型冒充贵模型（掉包/降级），这种便宜是假的。"}},
+        {"@type":"Question","name":"中转站价格低到什么程度就有问题？","acceptedAnswer":{"@type":"Answer","text":"价格本身的高低不是判断标准——Kiro/AWS-Q 等通道能做到官方价 1 折左右依然是真模型。真正的风险信号是「低价 + 说不清楚通道来源」：说得清是订阅切片/云区域折扣/IDE 配额等具体来源的，大概率是真的；含糊其辞、问不出所以然的，才该怀疑是换了便宜后端模型顶包。确认最直接的办法是用自己的 key 跑一次真假检测。"}},
+        {"@type":"Question","name":"为什么部署本地模型，仍然需要中转站？","acceptedAnswer":{"@type":"Answer","text":"本地模型（Llama、Qwen、DeepSeek 开源版等）和中转站解决的不是同一个问题。本地部署让你更直接地控制运行环境和数据流向，但它不等于 Claude 或 GPT-4o 的官方版本——即使当前开源模型在通用任务上已经很强，在复杂推理、长上下文稳定性、工具调用行为，以及特定模型的行为特征（本站称为「模型指纹」）上，仍可能与你工作流依赖的闭源模型存在差异，是否能替代要以实际任务测试为准。中转站提供的是访问闭源模型的 API 入口；Claude、GPT、Gemini 的官方权重无法通过本地部署获得。如果数据必须留在本地或网络隔离，本地模型更合适；如果工作流依赖特定闭源模型的能力，需要通过官方 API 或中转站等渠道访问。"}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "为什么中转站便宜", "item": "https://www.apiranking.top/guides/why-relay-so-cheap"}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/why-relay-so-cheap/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/why-relay-so-cheap/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+
+<div class="cnt-narrow cms-content">
+
+<h1>AI API 中转站为什么能这么便宜？3 类来源 + 你能立刻自查的 4 个方法</h1>
+
+
+<details class="trust-tldr" open>
+  <summary><strong>30 秒结论</strong></summary>
+  <ul>
+    <li>中转站便宜的第一层原因：大陆中转站普遍<strong>「官方美元数字换人民币」定价</strong>（官方 $3/M → 中转 ¥3/M），天然就是官方价的 1/7 左右——这层便宜是合理的。</li>
+    <li>比这更便宜还能是真模型的，靠的是规模采购折扣、云区域差价、特殊通道（Kiro / AWS-Q 等 0.05x–0.3x 倍率，相当于官方价 1 折左右）——<strong>价格真、模型真，但通道短命，不适合关键业务</strong>。</li>
+    <li><strong>价格本身不是判断依据，「说不清楚通道来源」才是</strong>——能讲清楚是订阅切片/区域折扣/IDE 配额等具体来源的低价站通常是真的；含糊其辞的，才该怀疑付 Claude 的钱拿到的是便宜模型。</li>
+    <li>判断真假最直接的办法：<a href="../../verify-yourself/index.html">用自己的 key 跑一次真假检测</a>；比价看 <a href="../../index.html">中转站排行榜</a>。</li>
+  </ul>
+</details>
+
+<p>Anthropic 官方 Claude Sonnet 4.6 输入价是 <strong>$3 / 1M tokens</strong>。中国大陆所有中转站定价都是按<strong>「数字相同但单位换成人民币」</strong>来定的——也就是说官方 $3 / M tokens，中转站标 ¥3 / M tokens，按 1 美元 ≈ 7 人民币换算，<strong>等于已经打了 1/7 ≈ 14% 的折扣</strong>。这是大陆中转站"看起来便宜"的最基础机制。</p>
+
+<p>所以当你看到一家中转站把 Sonnet 4.6 标到 <strong>¥3 / M</strong>，等同美元 $0.43 / M，是官方价的 14%——这已经是大陆推荐档的合理价格。再往下走还有 0.5x、0.3x、0.1x 倍率的低价分组——这些就是要逐层警惕的「成本转嫁」。</p>
+
+<p>apiranking 实测数据：站长亲自标「推荐」的 9 个 Claude Sonnet 渠道，价格区间是 <strong>¥3–7.5 / M（≈ $0.43–1.07 / M）</strong>，基本就是接近官方价的本位价。而全站<strong>有标价的</strong>渠道里 Sonnet 最低能挂到 <strong>¥0.30 / M（≈ $0.04 / M）</strong>，走的是 Kiro / AWS-Q / Codex 等 0.05x–0.1x 倍率特殊通道——<strong>没有一个被站长标为推荐</strong>。这是关键信号：站长心里清楚，这些超低价通道虽然价格真、模型真，但通道生命周期短或 ToS 风险高，不放心推给正经用户。</p>
+
+<p>这篇文章基于 apiranking 持续抓取的真实价格数据，把「低价」拆成 3 种来源，并给出 4 个不依赖任何工具、5 分钟就能跑完的自查方法。看完你能判断：你正考虑的那家，便宜得合理，还是便宜得有问题。</p>
+
+<hr>
+
+<h2>价格锚点：apiranking 真实数据 4 档对照表</h2>
+
+<p>下表基于 apiranking 持续抓取的真实价格数据。<strong>「站长推荐渠道」</strong>是中转站老板自己挑出来标「这条值得放在首页推」的通道——基本接近官方价或本位价；<strong>「特价分组」</strong>是同一家站点公开列出但<strong>没标推荐</strong>的低价分组（通常按 0.05x–0.3x 倍率走 Kiro / AWS-Q / Anthropic Max / Codex 等特殊通道）。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2">模型</th>
+      <th rowspan="2">官方原价<br>（输入）</th>
+      <th colspan="2">站长推荐渠道（人民币 ¥）</th>
+      <th colspan="2">特价分组最低（人民币 ¥）</th>
+    </tr>
+    <tr>
+      <th>¥ 区间</th>
+      <th>≈ 同等美元</th>
+      <th>¥</th>
+      <th>≈ 同等美元</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Claude Sonnet 4.6</td><td>$3 / M</td><td>¥3 – 7.5</td><td>≈ $0.43 – 1.07</td><td>¥0.30</td><td>≈ $0.04</td></tr>
+    <tr><td>Claude Opus 4.7</td><td>$5 / M</td><td>¥5 – 12.5</td><td>≈ $0.71 – 1.79</td><td>¥0.50</td><td>≈ $0.07</td></tr>
+    <tr><td>GPT-5.5</td><td>$3 / M</td><td>¥1 – 7.5</td><td>≈ $0.14 – 1.07</td><td>¥0.25</td><td>≈ $0.04</td></tr>
+    <tr><td>Gemini 3.1 Pro</td><td>$2 / M</td><td>¥1.25 – 14</td><td>≈ $0.18 – 2.0</td><td>¥0.625</td><td>≈ $0.09</td></tr>
+  </tbody>
+</table>
+
+<p><small>数据来源：apiranking 实时抓取的 70 个活站、9 个 Sonnet 推荐渠道 / 9 个 Opus 推荐渠道 / 10 个 GPT-5.5 推荐渠道 / 6 个 Gemini Pro 推荐渠道；汇率按 1 USD = 7 CNY。截止 2026-05。</small></p>
+
+<blockquote>
+  <p><strong>选型建议</strong>：日常生产业务优先选「站长推荐渠道」档位——这是站长本人愿意把名声押上的通道。「特价分组」价格真、模型真但通道短命（Kiro / AWS-Q / Codex / Anthropic Max 都有自己的故障模式），适合个人玩具项目，<strong>不适合关键业务</strong>。各类通道的技术来源与故障特征见 <a href="../../guides/channel-groups/index.html">渠道分组指南</a>。</p>
+</blockquote>
+
+<h3>「合理低价」的来源</h3>
+
+<p>站长推荐渠道为什么能在<strong>真模型 + 真计费</strong>的前提下卖到官方价 15–30%？合理来源有这些——</p>
+
+<ul>
+  <li><strong>「数字相同换单位」基础折扣</strong>：所有中转站默认按 ¥ 替代 $，直接相当于 ≈ 1/7 折扣</li>
+  <li><strong>规模采购折扣</strong>：上量大的中转站从上游拿到企业级或预付折扣，再让出 10–30%</li>
+  <li><strong>Anthropic Max 套餐流量分销</strong>：站长用 $100/月 / $200/月 的 Max 套餐跑共享流量（注意：ToS 灰色地带）</li>
+  <li><strong>Vertex AI / AWS Bedrock 区域差价</strong>：同款 Claude 模型在不同云区域、不同结算货币下，原始单价就有差异</li>
+  <li><strong>不开发票</strong>：境外结算 + 不开票，结构性少 6–13%</li>
+</ul>
+
+<p>这些来源叠加后，<strong>Sonnet 4.6 推荐档的下边界就是 ¥3 / M（≈ $0.43）</strong>——低于这个数还能挂出推荐标签的渠道，apiranking 数据里一个都没有。</p>
+
+<p>很多开发者在贴吧、群里反复问「XX 站这个价格能用吗」，其实<strong>不是贪小便宜，只是没找到一把可信的对比标尺</strong>。这篇文章就是给你这把尺。</p>
+
+<hr>
+
+<h2>来源 1：模型掉包 / 降级（最常见的「便宜陷阱」）</h2>
+
+<p>最常见的低价手段：<strong>接口写着 <code>claude-sonnet-4</code>，后端实际跑的是 <code>claude-3-haiku</code>，甚至开源模型的套壳。</strong></p>
+
+<p>为什么能瞒住？因为：</p>
+
+<ul>
+  <li><strong>Response 结构完全一致</strong>：返回的 JSON 字段一模一样，普通用户看不出区别</li>
+  <li><strong><code>response.model</code> 字段可以伪造</strong>：中转站完全可以在 response 里写任何模型名</li>
+  <li><strong>短回答看不出智力差</strong>：一句「Hello, how can I help」你分辨不出是 Sonnet 还是 Haiku</li>
+  <li><strong>token 计费也可以伪造</strong>：这是下面要讲的高阶坑</li>
+</ul>
+
+<p>成本差有多大？Anthropic 官方 Sonnet 4.6 输入 $3 / M，Haiku 输入 $0.25 / M——<strong>毛利空间 12 倍</strong>。在大陆中转站「¥ 代 $」机制下，¥0.25 ≈ $0.04 才接近 Haiku 真实成本——所以如果你看到一家中转站把"Sonnet 4.6"标到 ¥0.30 / M 以下还能赚钱，<strong>它跑的几乎不可能是真 Sonnet</strong>。</p>
+
+<h3>进阶陷阱：Tokenizer 拟真</h3>
+
+<p>现在中高阶的中转站已经不止「换模型」那么简单。他们的玩法是：</p>
+
+<ol>
+  <li>收到你的 <code>claude-sonnet-4</code> 请求</li>
+  <li><strong>用官方 tokenizer 精确算 token 数，按 Sonnet 价格扣你的费</strong></li>
+  <li>同时把真实请求转给 Haiku（或别的便宜模型）回答</li>
+  <li>把回答原样返回给你</li>
+</ol>
+
+<p>这种情况下：</p>
+
+<ul>
+  <li>你的账单里 token 数完全对得上</li>
+  <li>计费金额也「合理」</li>
+  <li><strong>但你实际拿到的智力是 Haiku 的</strong></li>
+</ul>
+
+<p>所以单看账单已经无法防伪，必须靠「逻辑指纹」——下一节会讲手动方法，最后一节会讲为什么我们做了 <a href="../../verify-yourself/index.html">/verify-yourself</a>。</p>
+
+<hr>
+
+<h2>来源 2：计费倍率 / 隐性扣量</h2>
+
+<p>第二类常见手段：<strong>模型是真的，但计费方式不老实</strong>。</p>
+
+<p>具体玩法：</p>
+
+<ul>
+  <li><strong>倍率计费</strong>：标价 ¥1/M，但内部按 2x、3x 倍率扣费——同一段 prompt 在不同中转站消耗的钱差几倍</li>
+  <li><strong>cache 不打折 / 缓存命中率上不去</strong>：Anthropic 官方对命中缓存的 token 收 10% 价格，但很多中转站对 cache 部分按全价扣，或者缓存根本没生效——缓存命中率一低，Claude Code 这类长上下文工具的实际花费能差好几倍</li>
+  <li><strong>reasoning token 单独计费</strong>：Claude / GPT-5 的思考 token 在官方账单里属于输出，但中转站可能给你单列一档更贵的计费</li>
+  <li><strong>failed request 也扣费</strong>：上游报错或网络中断，你的请求没拿到完整结果，但 token 已经扣了</li>
+  <li><strong>上下文虚标</strong>：标 200K context，实际超过 32K 后偷偷截断或拒绝</li>
+</ul>
+
+<p>这类「低价」看着便宜，实际使用成本可能比贵的中转站还高。</p>
+
+<hr>
+
+<h2>来源 3：羊毛 / 通道型低价（短命的真便宜）</h2>
+
+<p>第三类是<strong>真模型 + 真计费，但通道本身是「短命」的</strong>：</p>
+
+<ul>
+  <li><strong>Anthropic Max $100/$200 套餐流量分销</strong>：套餐流量本是给 Claude.ai 网页和 Claude Code 单人使用的，分享给上百用户跑 API 是 ToS 违规</li>
+  <li><strong>Vertex AI / AWS Bedrock 赠送额度</strong>：白嫖大厂新户赠金</li>
+  <li><strong>第三方「羊毛」通道</strong>：批量注册账号、薅活动赠金</li>
+  <li><strong>逆向 / 网页协议</strong>：模拟 Claude.ai 或 ChatGPT 网页 API</li>
+  <li><strong>Kiro / Antigravity / Codex 等 IDE 工具内部接口</strong>：这些工具自带的模型调用额度被反向挖出来卖</li>
+</ul>
+
+<p>这类站的特点是<strong>价格真实、模型真实，但生命周期极短</strong>——上游一旦封号或加固协议，整站宕机。今天能跑 1000 万 token，明天可能直接 502。</p>
+
+<p>公允地说，这类通道<strong>适合个人玩具项目和试错场景</strong>：成本极低、可用就用、坏了换一家。但如果你在做需要 SLA 的生产业务，绑死任何一个「短命通道」都是定时炸弹。</p>
+
+<p>具体每家中转站走的是哪种通道，可以参考 <a href="../../guides/channel-groups/index.html">渠道分组指南</a>——上面把 8 类渠道（官转 / Max / Vertex / 逆向 / Kiro / 反重力 / 按次 / Code 专用）的技术来源讲清楚了。</p>
+
+<hr>
+
+<h2>4 个不依赖任何工具的自查方法</h2>
+
+<p>把「识破」全留给工具是偷懒。这里给你 4 个<strong>不用下载任何脚本、不用注册任何网站、5 分钟跑完</strong>的硬核自查法——直接打开任意 Playground 或自己代码就能做。</p>
+
+<h3>方法 1：知识截止时间题</h3>
+
+<p>不同代际的 Claude / GPT 知识截止时间不同。问一个<strong>在新模型知识截止时间内、但旧模型截止时间外</strong>的具体事件：</p>
+
+<blockquote>
+  <p>"What was the result of the 2025 G7 summit on AI governance?"</p>
+</blockquote>
+
+<ul>
+  <li><strong>真 Sonnet 4 / GPT-4o / GPT-5</strong>：会给出基于训练数据的具体回答，或明确说明知识截止时间</li>
+  <li><strong>Haiku 3 / 老 GPT-3.5 套壳</strong>：编造、含糊带过、或拒绝回答的方式明显不同</li>
+</ul>
+
+<h3>方法 2：复杂推理题对比</h3>
+
+<p>Sonnet 和 Haiku 的智力差在<strong>多步推理</strong>和<strong>长上下文一致性</strong>上最明显。给一道需要 4–5 步推理的题：</p>
+
+<blockquote>
+  <p>"If A is taller than B, B is shorter than C, C is taller than D, and D is the same height as B, rank A/B/C/D from tallest to shortest. Show your reasoning step by step."</p>
+</blockquote>
+
+<ul>
+  <li><strong>真 Sonnet</strong>：步骤清晰、结论一致、能识别矛盾</li>
+  <li><strong>Haiku 套壳</strong>：步骤跳跃、可能直接给错结论、或前后矛盾</li>
+</ul>
+
+<h3>方法 3：响应速度异常波动</h3>
+
+<p>记录同一段 prompt 在不同站的响应时间，跑 10 次取分布：</p>
+
+<ul>
+  <li><strong>真模型 + 直连官方</strong>：响应时间稳定，标准差小</li>
+  <li><strong>代理转发 + 限流</strong>：响应时间方差大，偶尔出现 10s+ 抖动</li>
+  <li><strong>逆向 / 羊毛通道</strong>：高峰期（北京时间晚 8–11 点）明显变慢甚至 502</li>
+</ul>
+
+<h3>方法 4：返回字段比对</h3>
+
+<p>看 <code>response</code> 的 raw header 和 body：</p>
+
+<ul>
+  <li><code>response.model</code> 字段应该是 <code>claude-sonnet-4-5-20250929</code> 这样<strong>带具体日期</strong>的版本号，不是简写 <code>claude-sonnet-4</code></li>
+  <li>检查 <code>response.usage.cache_read_input_tokens</code> 字段是否被返回（新模型才有）</li>
+  <li>检查 stream 模式下的 SSE 事件类型是否齐全</li>
+</ul>
+
+<p>把这 4 个方法做成 checklist，每试一家新中转站跑一遍，能筛掉 90% 的明显掉包站。剩下的 10%（比如 tokenizer 拟真那种），就需要更专业的「逻辑指纹」测试——这是 <a href="../../verify-yourself/index.html">/verify-yourself</a> 在做的事。</p>
+
+<hr>
+
+<h2>「有效成本」 &gt; 「单价」</h2>
+
+<p>讲完识别方法，最后讲一个<strong>绝大多数开发者没建立的概念</strong>：买中转站不应该比「单价」，而应该比「有效成本」。</p>
+
+<p>什么是有效成本？</p>
+
+<blockquote>
+  <p><strong>有效成本 = 单价 × 失败率系数 × 模型质量系数 × 重试次数</strong></p>
+</blockquote>
+
+<p>举两个例子——</p>
+
+<p><strong>A 站</strong>：声称 Claude Sonnet 4.6，¥0.5 / M（≈ $0.07，特价分组档）</p>
+
+<ul>
+  <li>实际可能是 Haiku 套壳 → 完成同样任务你要 prompt 多 3–5 次才能达到 Sonnet 的效果</li>
+  <li>偶尔 502 重试 1–2 次</li>
+  <li><strong>有效成本</strong> ≈ ¥0.5 × 1.3（重试）× 4（模型差）= <strong>¥2.6 / M 等效</strong></li>
+</ul>
+
+<p><strong>B 站</strong>：站长推荐渠道 Claude Sonnet 4.6，¥6 / M（≈ $0.86，apiranking 推荐中位）</p>
+
+<ul>
+  <li>真模型，无质量损失</li>
+  <li>几乎不报错</li>
+  <li><strong>有效成本</strong> ≈ ¥6 × 1.0 × 1.0 = <strong>¥6 / M</strong></li>
+</ul>
+
+<p><strong>结果</strong>：A 站标价是 B 站的 ~8%，实际有效成本却接近 B 站的一半——但 B 站的回答<strong>质量稳定可商用</strong>，A 站经常翻车要重写。如果你的业务对错误率敏感，B 站才是真省钱。</p>
+
+<p>这就是为什么 apiranking 在排行榜里不光看价格，还看<strong>连通率、模型真假、计费透明度</strong>——单价低没意义，能稳定输出正确结果的「等效单价」才有意义。</p>
+
+<hr>
+
+<h2>怎么挑：3 步上车法</h2>
+
+<p>把上面所有内容浓缩成一个可执行流程：</p>
+
+<ol>
+  <li><strong>先看 <a href="../../index.html">apiranking 最新排行榜</a></strong> —— 按你要的模型筛，看价格 × 连通率 × 模型真假三个维度，初步圈出 2–3 家候选</li>
+  <li><strong>用 4 个手动自查法快速测</strong> —— 花 5 分钟跑一遍上面 4 个方法；想要更权威的「逻辑指纹」测试可以用 <a href="../../verify-yourself/index.html">/verify-yourself</a></li>
+  <li><strong>小额充值跑一周再 scale</strong> —— 任何中转站第一周都可能「试用期表现」，跑 7 天后看连通率和账单是否稳定，再上量</li>
+</ol>
+
+<hr>
+
+<h2 id="local-model">为什么部署本地模型，仍然需要中转站？</h2>
+
+<p>本地模型（Llama、Qwen、DeepSeek 开源版等）和中转站解决的不是同一个问题。本地部署让你更直接地控制运行环境和数据流向，但它不等于 Claude 或 GPT-4o 的官方版本——即使当前开源模型在通用任务上已经很强，在复杂推理、长上下文稳定性、工具调用行为，以及特定模型的行为特征（本站称为「模型指纹」）上，仍可能与你工作流依赖的闭源模型存在差异，是否能替代要以实际任务测试为准。</p>
+
+<p>中转站提供的是访问<strong>闭源模型</strong>的 API 入口；Claude、GPT、Gemini 的官方权重无法通过本地部署获得。如果数据必须留在本地或网络隔离，本地模型更合适；如果工作流依赖特定闭源模型的能力，需要通过官方 API 或中转站等渠道访问。</p>
+
+<hr>
+
+<h2>总结</h2>
+
+<p>回到一开始的问题：<strong>为什么有些 AI API 中转站便宜得离谱？</strong></p>
+
+<ul>
+  <li>有些是真便宜——规模采购、区域差价、Max 套餐、汇率</li>
+  <li>有些是模型掉包，把 Sonnet 偷换成 Haiku</li>
+  <li>有些是计费倍率 / 隐性扣量，单价低但实际消耗高</li>
+  <li>有些是羊毛 / 通道型，价格真但通道短命</li>
+</ul>
+
+<p>判断「便宜」是不是「靠谱」，记住三件事：</p>
+
+<ol>
+  <li><strong>建立价格锚点</strong> —— 低于哪条线一定有成本转嫁</li>
+  <li><strong>比有效成本，不比单价</strong> —— 失败率、模型质量、重试次数都要算进去</li>
+  <li><strong>能自查就自查</strong> —— 4 个 5 分钟方法 + apiranking 的逻辑指纹测试</li>
+</ol>
+
+<hr>
+
+<h3>继续阅读</h3>
+
+<ul>
+  <li>查看最新 <a href="../../rankings/claude-api/index.html">Claude 中转站排行榜</a> / <a href="../../rankings/gpt-api/index.html">OpenAI 中转站排行榜</a> → 三维筛选直接选站</li>
+  <li><a href="../../verify-yourself/index.html">免费做一次模型真假自测</a> → 用逻辑指纹判别 tokenizer 拟真</li>
+  <li><a href="../../guides/channel-groups/index.html">搞懂中转站的「渠道」是什么</a> → 看懂「官转 / 逆向 / Max 套餐 / Vertex」标签</li>
+  <li><a href="../../guides/how-to-detect-fake-claude-api/index.html">Claude API 真假识别完全指南</a> → 5 步零成本手动自查</li>
+</ul>
+
+</div>
+
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

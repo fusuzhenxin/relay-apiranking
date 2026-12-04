@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Codex 雷达 / GPT 雷达：GPT 智商指数、Codex 额度与重置记录 | API Ranking</title>
+<meta name="description" content="先看结论：Codex Pro 额度和每日重置记录；另有 GPT-6 Astra、GPT-6 Sol、GPT-6 Luna 等模型在 ultra / max / xhigh / high / medium / low 各推理档位的雷达分（智商指数）、费用和耗时对比，以及 Fast 加速档快多少。Codex 今天重置了吗、一般几点重置、每月重置几次。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Codex 雷达 / GPT 雷达：GPT 智商指数、Codex 额度与重置记录 | API Ranking">
+<meta property="og:description" content="先看结论：Codex Pro 额度和每日重置记录；另有 GPT-6 Astra、GPT-6 Sol、GPT-6 Luna 等模型在 ultra / max / xhigh / high / medium / low 各推理档位的雷达分（智商指数）、费用和耗时对比，以及 Fast 加速档快多少。Codex 今天重置了吗、一般几点重置、每月重置几次。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Codex 雷达 / GPT 雷达：GPT 智商指数、Codex 额度与重置记录 | API Ranking">
+<meta name="twitter:description" content="先看结论：Codex Pro 额度和每日重置记录；另有 GPT-6 Astra、GPT-6 Sol、GPT-6 Luna 等模型在 ultra / max / xhigh / high / medium / low 各推理档位的雷达分（智商指数）、费用和耗时对比，以及 Fast 加速档快多少。Codex 今天重置了吗、一般几点重置、每月重置几次。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Codex 雷达 / GPT 雷达：GPT 智商指数、Codex 额度与重置记录",
+  "inLanguage": "zh-CN",
+  "url": "https://www.apiranking.top/codex-radar"
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<style>
+.cr-now{border:1px solid var(--border,#e3e6ea);border-radius:12px;padding:16px 18px;margin:12px 0 8px;background:var(--bg-2,#f8f9fb)}
+.cr-now h2{margin:0 0 6px;font-size:18px}
+.cr-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cr-tag{font-size:12px;padding:2px 9px;border-radius:10px;background:#eef0f3;color:#4b525c}
+.cr-tag.reset{background:#e7f5ec;color:#1f7a45}
+.cr-day{padding:12px 0;border-bottom:1px solid var(--border,#eceef1)}
+.cr-day-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.cr-day-head strong{font-size:15px}
+.cr-muted{color:var(--text-3,#8a9099);font-size:13px}
+.cr-table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+.cr-table th,.cr-table td{padding:7px 10px;border-bottom:1px solid var(--border,#eceef1);text-align:left}
+.cr-bench{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 14px}
+.cr-bench th,.cr-bench td{padding:6px 10px;border-bottom:1px solid var(--border,#eceef1);text-align:left}
+.cr-bench td.num{font-variant-numeric:tabular-nums}
+.cr-bench .cr-model td{background:var(--bg-2,#f6f7f9);font-weight:700}
+.cr-bar{display:inline-block;height:6px;border-radius:3px;background:#3b82f6;vertical-align:middle;margin-left:8px;opacity:.75}
+.cr-quota{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:8px 0}
+.cr-quota div{border:1px solid var(--border,#e3e6ea);border-radius:10px;padding:12px 14px}
+.cr-quota strong{display:block;font-size:22px;margin-top:4px}
+.cr-fast td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cr-fast .worse{color:#c2410c}
+.cr-reset{border:1px solid var(--border,#e3e6ea);border-radius:12px;padding:14px 16px;margin:8px 0}
+.cr-reset strong.big{font-size:22px}
+.cr-recs{list-style:none;padding:0;margin:8px 0}
+.cr-recs li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--border,#eceef1)}
+</style>
+
+<link rel="stylesheet" href="../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/codex-radar/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/codex-radar/">
+</head>
+
+<body class="home-light-body" data-root="../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link ">首页</a>
+      
+      <a href="../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../price/gpt-image-2/index.html">GPT Image 2</a><a href="../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../partner/index.html" class="nav-link ">合作</a>
+      <a href="../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Codex 雷达 · GPT 智商指数</h1>
+    <p>AI 雷达：GPT 各模型、各推理档位的雷达分，Codex 额度和 Codex 重置记录</p>
+  </div>
+
+  
+  <div class="cr-now">
+    
+    <h2>Day 28 · 第二张重置卡已公布</h2>
+    <p class="cr-muted" style="margin:0;">最新进展</p>
+    
+    <div class="cr-tags"><span class="cr-tag">产品改进 21</span><span class="cr-tag">已发重置卡 3</span><span class="cr-tag">硬重置 11</span></div>
+    <p class="cr-muted" style="margin:4px 0 0;">Tibo 28 天挑战进行到第 28 / 28 天</p>
+  </div>
+  <p class="cr-muted">数据同步自 codexradar</p>
+
+  
+  <h2 id="iq" style="margin-top:28px;">GPT 智商指数（雷达分）</h2>
+  <p class="cr-muted">满分 150，跑 64 道编程、推理、终端操作题。费用是按 API 价折算的跑完一套题的花费。</p>
+  <table class="cr-bench">
+    <thead><tr><th>推理档位</th><th>雷达分</th><th>一套题费用</th><th>耗时</th></tr></thead>
+    <tbody>
+      
+      <tr class="cr-model"><td colspan="4">GPT-6 Astra</td></tr>
+      
+      <tr><td>ultra</td><td class="num">110.2<span class="cr-bar" style="width:66px"></span></td><td class="num">$8.75</td><td class="num">15.1 分钟</td></tr>
+      
+      <tr><td>max</td><td class="num">108.0<span class="cr-bar" style="width:65px"></span></td><td class="num">$4.64</td><td class="num">23.3 分钟</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">105.3<span class="cr-bar" style="width:63px"></span></td><td class="num">$3.60</td><td class="num">17.9 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">110.4<span class="cr-bar" style="width:66px"></span></td><td class="num">$2.81</td><td class="num">13.8 分钟</td></tr>
+      
+      <tr><td>medium</td><td class="num">107.5<span class="cr-bar" style="width:64px"></span></td><td class="num">$1.83</td><td class="num">9.0 分钟</td></tr>
+      
+      <tr><td>low</td><td class="num">98.4<span class="cr-bar" style="width:59px"></span></td><td class="num">$1.53</td><td class="num">8.6 分钟</td></tr>
+      
+      
+      <tr class="cr-model"><td colspan="4">GPT-5.6 Sol</td></tr>
+      
+      <tr><td>ultra</td><td class="num">100.5<span class="cr-bar" style="width:60px"></span></td><td class="num">$18.08</td><td class="num">51.9 分钟</td></tr>
+      
+      <tr><td>max</td><td class="num">108.5<span class="cr-bar" style="width:65px"></span></td><td class="num">$6.34</td><td class="num">33.9 分钟</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">98.2<span class="cr-bar" style="width:59px"></span></td><td class="num">$4.09</td><td class="num">24.4 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">96.4<span class="cr-bar" style="width:58px"></span></td><td class="num">$3.31</td><td class="num">19.9 分钟</td></tr>
+      
+      <tr><td>medium</td><td class="num">95.5<span class="cr-bar" style="width:57px"></span></td><td class="num">$2.26</td><td class="num">16.0 分钟</td></tr>
+      
+      <tr><td>low</td><td class="num">81.2<span class="cr-bar" style="width:49px"></span></td><td class="num">$1.16</td><td class="num">10.4 分钟</td></tr>
+      
+      
+      <tr class="cr-model"><td colspan="4">GPT-5.6 Luna</td></tr>
+      
+      <tr><td>max</td><td class="num">102.2<span class="cr-bar" style="width:61px"></span></td><td class="num">$0.43</td><td class="num">37.6 分钟</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">86.2<span class="cr-bar" style="width:52px"></span></td><td class="num">$0.26</td><td class="num">24.6 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">76.3<span class="cr-bar" style="width:46px"></span></td><td class="num">$0.16</td><td class="num">17.3 分钟</td></tr>
+      
+      <tr><td>medium</td><td class="num">32.6<span class="cr-bar" style="width:20px"></span></td><td class="num">$0.07</td><td class="num">10.7 分钟</td></tr>
+      
+      <tr><td>low</td><td class="num">7.1<span class="cr-bar" style="width:4px"></span></td><td class="num">$0.03</td><td class="num">7.1 分钟</td></tr>
+      
+      
+      <tr class="cr-model"><td colspan="4">GPT-5.6 Terra</td></tr>
+      
+      <tr><td>ultra</td><td class="num">99.1<span class="cr-bar" style="width:59px"></span></td><td class="num">$7.65</td><td class="num">41.9 分钟</td></tr>
+      
+      <tr><td>max</td><td class="num">100.9<span class="cr-bar" style="width:61px"></span></td><td class="num">$2.80</td><td class="num">30.9 分钟</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">88.0<span class="cr-bar" style="width:53px"></span></td><td class="num">$1.53</td><td class="num">19.3 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">77.2<span class="cr-bar" style="width:46px"></span></td><td class="num">$0.90</td><td class="num">13.6 分钟</td></tr>
+      
+      <tr><td>medium</td><td class="num">59.8<span class="cr-bar" style="width:36px"></span></td><td class="num">$0.55</td><td class="num">9.4 分钟</td></tr>
+      
+      <tr><td>low</td><td class="num">50.9<span class="cr-bar" style="width:31px"></span></td><td class="num">$0.44</td><td class="num">8.0 分钟</td></tr>
+      
+      
+      <tr class="cr-model"><td colspan="4">GPT-6 Sol</td></tr>
+      
+      <tr><td>ultra</td><td class="num">95.9<span class="cr-bar" style="width:58px"></span></td><td class="num">$2.52</td><td class="num">16.1 分钟</td></tr>
+      
+      <tr><td>max</td><td class="num">97.4<span class="cr-bar" style="width:58px"></span></td><td class="num">$1.27</td><td class="num">16.4 分钟</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">92.3<span class="cr-bar" style="width:55px"></span></td><td class="num">$0.94</td><td class="num">13.0 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">98.7<span class="cr-bar" style="width:59px"></span></td><td class="num">$0.76</td><td class="num">11.4 分钟</td></tr>
+      
+      <tr><td>medium</td><td class="num">86.3<span class="cr-bar" style="width:52px"></span></td><td class="num">$0.54</td><td class="num">9.2 分钟</td></tr>
+      
+      <tr><td>low</td><td class="num">80.3<span class="cr-bar" style="width:48px"></span></td><td class="num">$0.32</td><td class="num">5.8 分钟</td></tr>
+      
+      
+      <tr class="cr-model"><td colspan="4">GPT-5.5</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">96.9<span class="cr-bar" style="width:58px"></span></td><td class="num">$4.76</td><td class="num">22.5 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">89.7<span class="cr-bar" style="width:54px"></span></td><td class="num">$3.12</td><td class="num">16.2 分钟</td></tr>
+      
+      
+      <tr class="cr-model"><td colspan="4">GPT-6 Luna</td></tr>
+      
+      <tr><td>max</td><td class="num">80.0<span class="cr-bar" style="width:48px"></span></td><td class="num">$0.07</td><td class="num">22.5 分钟</td></tr>
+      
+      <tr><td>xhigh</td><td class="num">65.7<span class="cr-bar" style="width:39px"></span></td><td class="num">$0.07</td><td class="num">23.7 分钟</td></tr>
+      
+      <tr><td>high</td><td class="num">41.9<span class="cr-bar" style="width:25px"></span></td><td class="num">$0.02</td><td class="num">8.0 分钟</td></tr>
+      
+      <tr><td>medium</td><td class="num">22.4<span class="cr-bar" style="width:13px"></span></td><td class="num">$0.01</td><td class="num">6.6 分钟</td></tr>
+      
+      <tr><td>low</td><td class="num">8.5<span class="cr-bar" style="width:5px"></span></td><td class="num">$0.03</td><td class="num">12.0 分钟</td></tr>
+      
+      
+    </tbody>
+  </table>
+  <p class="cr-muted">雷达分数据截至 2026-10-01 23:00</p>
+  
+
+  
+  <h2 id="quota" style="margin-top:28px;">Codex 额度雷达</h2>
+  <p class="cr-muted">Pro 200 订阅一个额度周期只跑一个模型，大约能用掉多少美元的 API 等价额度。</p>
+  <div class="cr-quota">
+    <div><span class="cr-muted">Pro 200 · 只跑 GPT-6 Astra</span><strong>$1,463.00</strong></div><div><span class="cr-muted">Pro 200 · 只跑 GPT-6.1 Sol</span><strong>$1,014.00</strong></div><div><span class="cr-muted">Pro 200 · 只跑 GPT-5.6 Sol</span><strong>$1,919.83</strong></div><div><span class="cr-muted">Pro 200 · 只跑 GPT-5.6 Luna</span><strong>$1,145.10</strong></div>
+  </div>
+  
+
+  
+  
+  <h2 id="fast" style="margin-top:28px;">Fast 加速档快多少</h2>
+  <p class="cr-muted">同一道题，普通档和 Fast 加速档配对跑，左边普通、右边加速（Astra / GPT-6.1 Sol / Luna · medium）。</p>
+  <table class="cr-bench cr-fast">
+    <thead><tr><th>模型</th><th>总耗时（秒）</th><th>首字等待（秒）</th><th>输出速度（token/秒）</th></tr></thead>
+    <tbody>
+      
+      <tr><td>GPT-6 Astra medium</td><td class="num">43.23 → 28.72<br><span class="cr-muted">缩短 33.6%</span></td><td class="num">4.79 → 5.1<br><span class="cr-muted worse">变慢 6.5%</span></td><td class="num">53.9 → 87.84<br><span class="cr-muted">提升 63.0%</span></td></tr>
+      
+      <tr><td>GPT-6.1 Sol medium</td><td class="num">34.94 → 21.56<br><span class="cr-muted">缩短 38.3%</span></td><td class="num">4.64 → 3.81<br><span class="cr-muted">缩短 17.8%</span></td><td class="num">68.37 → 116.99<br><span class="cr-muted">提升 71.1%</span></td></tr>
+      
+      <tr><td>GPT-6 Luna medium</td><td class="num">15.75 → 14.04<br><span class="cr-muted">缩短 10.8%</span></td><td class="num">4.38 → 3.71<br><span class="cr-muted">缩短 15.3%</span></td><td class="num">183.89 → 203.11<br><span class="cr-muted">提升 10.5%</span></td></tr>
+      
+    </tbody>
+  </table>
+  <p class="cr-muted">测于 10月16日 09:18</p>
+  
+
+  
+  
+  <h2 id="reset-time" style="margin-top:28px;">Codex 一般几点重置</h2>
+  <div class="cr-reset">
+    <p style="margin:0 0 6px;">按北京时间，<strong class="big">62%</strong> 的重置发生在 <strong>00:00–08:59</strong>，其中 <strong>08:00</strong> 这个小时最多。</p>
+    <p class="cr-muted" style="margin:0;">有确切时间的 37 次重置里 23 次在这个时段，08:00 档有 7 次。手里有重置卡的话，别赶在这段之前用掉——刚用完就碰上全局重置等于白用。</p>
+  </div>
+  
+
+  <h2 style="margin-top:28px;">Codex 重置记录：每天的更新</h2>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 28 · 第二张重置卡已公布</strong>
+      <span class="cr-muted">11/01 · 周日</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 发布“Day 28/ Banked 2/2”，确认第二张可储存重置卡已发放。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2117035794678546764" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 27 · 第一张重置卡已公布 · Banked 1/2</strong>
+      <span class="cr-muted">10/31 · 周六</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 原帖为“Banked 1/2”；站长明确确认该首张重置卡归属 Day 27。原帖未写 Day 27 编号，08:43:20 为北京时间发帖时间，实际到账时分未知。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2116692529970311254" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 26 · 手机多账号切换；预告两张 banked 重置卡</strong>
+      <span class="cr-muted">10/30 · 周五</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">手机端已支持多账号快捷切换，桌面端随后推出。原帖预告随后两天的两张 banked 重置卡；首卡归属 Day 27，第二卡为 Day 28，分别独立展示。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2116405414921384099" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 25 · Pro 与 Business Premium 用量翻倍</strong>
+      <span class="cr-muted">10/29 · 周四</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Pro 100/200/500 与 Business Premium 的用量限额即日起翻倍。Pro 200 不再执行此前的减半计划，现有 Work 与 Codex 用量保持不变；dots 继续享有扩展额度，暂与默认用量分开计算。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2115850175868727621" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 24 · 给 Dot 发短信</strong>
+      <span class="cr-muted">10/28 · 周三</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 在 Day 24 介绍通过短信联系 Dot：可以分享或转发内容、留下语音，也可借助 Siri 发起短信请求。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2115622002581188681" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 23 · Day 23 重置完成 · 官方确认</strong>
+      <span class="cr-muted">10/27 · 周二</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 已在引用原 Day 23 时间回复的帖子中确认重置完成。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2115273064481218829" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 22 · GPT-6.1 Terra 回归</strong>
+      <span class="cr-muted">10/26 · 周一</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 宣布 Terra 回归，强调写作、细腻需求理解与计算机使用，并称 API/订阅用量较6.1 Sol可达2倍。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2114800277677092936" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 21 · Day 21 重置完成 · 站长确认</strong>
+      <span class="cr-muted">10/25 · 周日</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Day 21 重置已完成，来源为站长确认。官方原预告发表于北京时间10月26日13:21:22；实际到账日期与时分未单独提供，不把预告时间或参考时限当作到账时间。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2114588174249071102" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 20 · Day 20：重置完成 · 官方确认</strong>
+      <span class="cr-muted">10/24 · 周六</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 在完成说明中表示已全部传播，引用的时间回复关联原 Day 20 预告；</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2114200152701575656" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 19 · Day 19：通话连接、推理缓存与 CLI 改进</strong>
+      <span class="cr-muted">10/23 · 周五</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 表示 dots 通话连接更快；在 Codex 和 Work 会话中途调整推理档位不再使缓存失效，并更新了 Codex CLI。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2113770573994299544" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 18 · Day 18：重置完成 · 站长确认</strong>
+      <span class="cr-muted">10/22 · 周四</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">站长已确认 Day 18 重置完成。实际到账时分未知，尚未核实官方完成帖及逐账号到账情况。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2113492187770175603" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 17 · Day 17：重置完成 · 站长确认</strong>
+      <span class="cr-muted">10/21 · 周三</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">站长已确认 Day 17 重置落地，现将原预告更新为完成。此项已在重置完成记录和月度统计中计入，本次只同步日历状态，不新增重置次数。原预告发布时间保持不变；实际完成日期、到账时分及逐账号到账情况未知，尚未核实官方完成帖。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2113162277688070445" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 16 · Day 16：缓存与旧会话恢复改进</strong>
+      <span class="cr-muted">10/20 · 周二</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Day 16：Tibo 宣布 API 可缓存12小时，并称登录 Codex/Work 的用户可长期保留会话缓存，返回旧会话或隔几小时续聊仍保证命中；这是官方公告，非本轮实测。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2112712984644784534" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 15 · Day 15：COOKED 与 Codex 实践演示</strong>
+      <span class="cr-muted">10/19 · 周一</span>
+      <span class="cr-tag">产品改进</span><span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 用“我们煮好了”的双关语转引官方 Codex 烹饪主题节目，明确标注为 Day 15。原帖未宣布额度重置或量化性能提升。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2112268918681485431" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 14 · Day 14：桌面端可编辑会话中的历史消息</strong>
+      <span class="cr-muted">10/18 · 周日</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 宣布桌面应用现在支持编辑会话中较早的消息。这是一项长期收到用户请求的使用体验改进。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2111990254408434095" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 13 · Day 13 重置完成 · 社区反馈确认</strong>
+      <span class="cr-muted">10/17 · 周六</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">站长根据社区反馈确认本次额度重置已完成，当前没有开启的速蹬窗口；各账号具体到账时分未知。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2111492673890824348" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 12 · 上下文复用与缓存优化，提高有效用量</strong>
+      <span class="cr-muted">10/16 · 周五</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">第12天：Tibo 表示已改进 Codex 与 Work，通过子代理间复用上下文、延长上下文缓存保留时间和优化请求路由来提高缓存命中率，从而增加有效用量。官方没有公布具体提升比例。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2111244596131111253" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 11 · 减少模型满负载报错，改善自动继续</strong>
+      <span class="cr-muted">10/15 · 周四</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 表示已推出一系列改动并增加计算资源，以显著减少“所选模型已满负载，请换一个模型”的提示；仍遇到时，应能最终自动继续，而不是一直阻塞。官方邀请继续反馈残留问题。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2110750421367287996" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 10 · Day 10 重置完成 · 官方确认</strong>
+      <span class="cr-muted">10/14 · 周三</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 引用此前“两小时内落地”的预告，并明确确认 Day 10 重置已完成。14:28:13 是完成确认帖的北京时间，逐账号实际到账时分未知；沿用此前已计数的同一次重置，不再新增次数。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2110595484180214059" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 9 · 桌面 App 状态存储优化</strong>
+      <span class="cr-muted">10/13 · 周二</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Day 9：我们已为 ChatGPT 和 Codex 桌面 App 推出磁盘状态存储优化，预计可将存储量减少60%。这是一项小更新，但我们收到不少重度用户磁盘空间不足的反馈。 官方称优化已推出，60%指本地状态存储量的预计降幅，不是整台电脑、所有文件或内存占用的实测下降。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2110151780478927344" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 8 · Day 8 全局重置已完成 · 官方确认</strong>
+      <span class="cr-muted">10/12 · 周一</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo引用此前全局重置预告并明确表示已完成。13:06:06是确认帖的北京时间，逐账号实际到账时分未知；属于此前已计数的同一次重置，不再新增一次。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2109812216212099456" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 7 · Sol 默认上下文增至 500k</strong>
+      <span class="cr-muted">10/11 · 周日</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">GPT-6.1 Sol 在 Codex 与 Work 中的默认上下文从 272k 增至 500k，约提升 80%，以减少上下文压缩、保留任务细节；用户仍可调高或调低，最大为 1M。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2109430343346581527" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 6 · 全局重置已完成</strong>
+      <span class="cr-muted">10/10 · 周六</span>
+      <span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 已确认 Day 6 全局重置全部生效。2026-10-11 12:01:09（北京时间）是官方确认帖发布时间；各账号实际重置时分未知。 这是原 Day 6 预告的完成确认，只计一次直接重置。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2109045220411351517" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 5 · 桌面输入预测，Pro 不耗用量</strong>
+      <span class="cr-muted">10/09 · 周五</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 在 Day 5 宣布桌面 App 的 Composer 输入预测已上线，并表示预测内容很贴切。此功能包含在 Pro 套餐中，不消耗套餐用量；原帖未提供可量化的质量或速度测量。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2108645667451318747" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 4 · 即时 steering + Sol Ultrafast</strong>
+      <span class="cr-muted">10/08 · 周四</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 宣布 steering 已改进为即时响应：模型能更快响应用户的方向调整，让用户实时纠偏、减少无效工作。同时发布 GPT-6.1 Sol Ultrafast，并表示两者结合效果很好。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2108275041276420573" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 3 · GPT-6 进入 Chat，宣布发放重置卡</strong>
+      <span class="cr-muted">10/07 · 周三</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo在Day 3宣布GPT-6进入Chat，Codex与ChatGPT Work合计活跃用户达到4000万，并向付费账号发放一张可留存的重置卡。北京时间10月8日11:44:55，Tibo引用原帖确认已到所有账号；逐户到账时分未知。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2107913674593644711" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 2 · Auto-review 免费开放</strong>
+      <span class="cr-muted">10/06 · 周二</span>
+      <span class="cr-tag">产品改进</span><span class="cr-tag reset">额度重置</span>
+    </div>
+    <p style="margin:6px 0 2px;">所有通过 ChatGPT 账户登录的用户均可免费使用 Auto-review，且不消耗套餐用量。Tibo 称可在设置 → 权限 → Auto-review 启用，由第二个 Agent 审查长任务中的操作，防止高风险或偏离用户意图的操作。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2107368734981517634" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+  <div class="cr-day">
+    <div class="cr-day-head">
+      <strong>Day 1 · 默认速度提升约 50%</strong>
+      <span class="cr-muted">10/05 · 周一</span>
+      <span class="cr-tag">产品改进</span>
+    </div>
+    <p style="margin:6px 0 2px;">Tibo 宣布 GPT-6 Astra 与 GPT-6.1 Sol 订阅默认速度优化，覆盖各产品及使用 ChatGPT 登录的合作伙伴；用户无需操作，预计两小时内逐步感受到变化。约 50% 为官方表述。</p>
+    <a class="cr-muted" href="https://x.com/thsottiaux/status/2107158998495748264" rel="nofollow noopener" target="_blank">看官方原帖</a>
+  </div>
+  
+
+  
+  <h2 style="margin-top:28px;">每月重置次数</h2>
+  <table class="cr-table">
+    <thead><tr><th>月份</th><th>直接重置</th><th>重置卡</th></tr></thead>
+    <tbody>
+      <tr><td>2026-11</td><td>0</td><td>2</td></tr><tr><td>2026-10</td><td>12</td><td>1</td></tr><tr><td>2026-09</td><td>2</td><td>4</td></tr><tr><td>2026-08</td><td>9</td><td>1</td></tr><tr><td>2026-07</td><td>11</td><td>3</td></tr><tr><td>2026-06</td><td>5</td><td>3</td></tr><tr><td>2026-05</td><td>4</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p class="cr-muted">更新至 2026-11-02 08:09</p>
+  
+  
+
+  
+  <h2 style="margin-top:32px;">订阅额度不够用？</h2>
+  <p>按量付费的中转站也能接 Codex，用多少扣多少，不用等重置。额度怎么算、撞上限的提示什么意思、还有哪几条路，见 <a href="../guides/codex-usage-limit/index.html">Codex 额度不够用怎么办</a>。</p>
+  
+  <ul class="cr-recs">
+    
+    <li><a href="../p/uuapi-net/index.html"><strong>UU API</strong></a><span class="cr-muted">gpt-6-1-sol · Codex-GPT Pro号池 · 倍率 ×0.4</span><a href="https://uuapi.io/register?aff=APIRANKING" rel="nofollow noopener" target="_blank">去官网 →</a></li>
+    
+    <li><a href="../p/h-api/index.html"><strong>H API</strong></a><span class="cr-muted">gpt-6-1-sol · GPT Pro max · 倍率 ×0.4</span><a href="https://hapiopen.cc/register?aff=APIRANKING" rel="nofollow noopener" target="_blank">去官网 →</a></li>
+    
+    <li><a href="../p/openox/index.html"><strong>OpenOx</strong></a><span class="cr-muted">gpt-6-1-sol · GPT Pro稳定（订阅） · 倍率 ×0.54</span><a href="https://openox.tech/r/95883" rel="nofollow noopener" target="_blank">去官网 →</a></li>
+    
+    <li><a href="../p/apinebula-com/index.html"><strong>APINebula</strong></a><span class="cr-muted">gpt-6-1-sol · CODEX · 倍率 ×0.39</span><a href="https://apinebula.ai/krlYW9" rel="nofollow noopener" target="_blank">去官网 →</a></li>
+    
+    <li><a href="../p/linkai/index.html"><strong>LinkAI</strong></a><span class="cr-muted">gpt-6-1-sol · GPT pro · 倍率 ×0.4</span><a href="https://linkai.pics/register?aff=XEPYH2NMF622&promo=APIRANKING" rel="nofollow noopener" target="_blank">去官网 →</a></li>
+    
+  </ul>
+  <p class="cr-muted">以上站点我们用 Codex 实测过扣费和缓存，含推广链接。<a href="../rankings/codex-api/index.html">Codex 中转站排行 →</a></p>
+  
+  <p>接入方法看 <a href="../guides/relay-client-setup/index.html">客户端配置教程</a>；买之前可以 <a href="../verify-yourself/index.html">用自己的 key 测真假</a>；Codex 降智了？<a href="../verify-yourself/index.html?tab=3">用自己的 key 在线测降智</a>，或用 <a href="../jiangzhi-test/index.html">鹈鹕测试</a> 对照官方参考图。</p>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

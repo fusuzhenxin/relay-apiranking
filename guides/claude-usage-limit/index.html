@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude 额度不够用怎么办？限额规则、重置时间与订阅价格 | API Ranking</title>
+<meta name="description" content="先看结论：讲清怎么看剩余额度和重置时间、撞上限提示的意思、Pro 与 Max 各多少钱、省额度技巧，以及额度不够时的几条出路：等重置、升级、按量加购，或改用按量付费的 Claude API。Claude 额度按 5 小时窗口加每周上限计算，网页、桌面端和订阅登录的 Claude Code 共用一份。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude 额度不够用怎么办？限额规则、重置时间与订阅价格 | API Ranking">
+<meta property="og:description" content="先看结论：讲清怎么看剩余额度和重置时间、撞上限提示的意思、Pro 与 Max 各多少钱、省额度技巧，以及额度不够时的几条出路：等重置、升级、按量加购，或改用按量付费的 Claude API。Claude 额度按 5 小时窗口加每周上限计算，网页、桌面端和订阅登录的 Claude Code 共用一份。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 额度不够用怎么办？限额规则、重置时间与订阅价格 | API Ranking">
+<meta name="twitter:description" content="先看结论：讲清怎么看剩余额度和重置时间、撞上限提示的意思、Pro 与 Max 各多少钱、省额度技巧，以及额度不够时的几条出路：等重置、升级、按量加购，或改用按量付费的 Claude API。Claude 额度按 5 小时窗口加每周上限计算，网页、桌面端和订阅登录的 Claude Code 共用一份。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude 额度不够用怎么办？限额规则、重置时间与订阅价格",
+      "description": "Claude 订阅的 5 小时与每周额度规则、查看与重置方法、各档订阅价格，以及额度用完后的几种选择",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-13",
+      "dateModified": "2026-10-15",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/claude-usage-limit"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude 额度不够用怎么办", "item": "https://www.apiranking.top/guides/claude-usage-limit"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Claude 额度多久重置一次？","acceptedAnswer":{"@type":"Answer","text":"有两道：会话额度每 5 小时重置一次，不是每天固定几点，常见情况是从你开始用的那一刻起算；付费档另有每周上限，每周的重置时间是官方固定分给你账号的，不是统一周一。具体时间在 Settings → Usage 里看，Claude Code 里输入 /usage。周上限用完了，等 5 小时重置也没用，要等周重置。"}},
+        {"@type":"Question","name":"Claude 额度是不是被降了？","acceptedAnswer":{"@type":"Answer","text":"官方近期是往上调的：2026 年 9 月 22 日宣布提高付费档的 5 小时额度。体感变少的一个原因是 Claude Code 夏天的周额度临时多给 50%，9 月中旬活动结束，改为长期多给 25%。另外换用更贵的模型、对话变长，也会让额度用得更快。"}},
+        {"@type":"Question","name":"Claude 额度为什么消耗这么快？","acceptedAnswer":{"@type":"Answer","text":"后面的消息要带着前面的对话一起发给模型，所以聊得越久，每条扣得越多。Claude Code、agent 做一个任务会自己跑很多轮、读很多文件，往往比好几条普通聊天还耗。Opus 比 Sonnet 耗得快，思考强度开得高也更耗。用订阅账号登录的 Claude Code 和网页端扣的是同一份额度，代码跑得多，网页额度也会掉；附件太大、联网搜索、Research、连接器同样会加速消耗。省额度：换任务就开新对话，简单的活换 Sonnet。"}},
+        {"@type":"Question","name":"Claude 5 小时限制取消了吗？","acceptedAnswer":{"@type":"Answer","text":"没有。付费档仍是每 5 小时一个会话限额，外加每周限额。看着像取消了，可能只是 Usage 页没刷新，刷新后再看。官方近期是提高 5 小时额度，不是取消。"}},
+        {"@type":"Question","name":"Claude 5 小时能用多少 token？","acceptedAnswer":{"@type":"Answer","text":"官方不公布固定的 token 数或条数。用多少取决于模型、对话长度、附件、思考强度和工具调用，Usage 页只显示用掉的百分比。按 token 精确计费的是 API。"}},
+        {"@type":"Question","name":"Claude Code 有重置 5 小时额度的命令吗？","acceptedAnswer":{"@type":"Answer","text":"官方文档列出的是 /rate-limit-options，可选等重置后自动继续、用按量加购或升级，它不会立刻把额度回满。有人在 Claude Code 里见过 /limit-reset（立刻重置 5 小时额度）和 /low-priority（撞限后用周额度低速接着跑），官方文档没收录，不少账号输入后提示暂不可用，不能当成固定办法。网页版或桌面端如果出现 Reset for free 按钮，能立刻重置按钮上注明的那一种额度（5 小时或每周）。"}},
+        {"@type":"Question","name":"额度用完了，换个模型能接着用吗？","acceptedAnswer":{"@type":"Answer","text":"看提示。提示写的是 session limit 或 weekly limit，就是所有模型共用的额度用完了，换模型没用；写的是 Opus limit 或 Sonnet limit，只是这一个系列用完，换到别的系列就能继续。"}},
+        {"@type":"Question","name":"Max 每月送的 API 额度能抵订阅超额吗？","acceptedAnswer":{"@type":"Answer","text":"不能。这笔赠额只能用在 API（Console）调用上，不能用于交互式的 Claude Code，也不能抵订阅额度或 usage credits，当月没用完不结转。"}},
+        {"@type":"Question","name":"改用 API 后，原来的订阅额度会恢复吗？","acceptedAnswer":{"@type":"Answer","text":"不会，两边各算各的。API 按 token 从 API 余额扣，不增加订阅额度，也不解除订阅的限额；原来网页里的聊天记录也不会搬到 API 里。"}},
+        {"@type":"Question","name":"中国大陆能订阅 Claude 吗？","acceptedAnswer":{"@type":"Answer","text":"官方支持地区里没有中国大陆、香港、澳门，在不支持的地区注册和使用是官方列出的停号原因之一。国内用户更常见的做法是用 API key，不依赖个人官方账号。"}},
+        {"@type":"Question","name":"订阅和 API 哪个划算？","acceptedAnswer":{"@type":"Answer","text":"没有统一答案。要用网页、手机这些官方界面，而且多数时候够用，订阅省心；偶尔超一点，先比较按量加购和 API 的花费；也可以保留订阅，超出的部分用 API 补上，不必二选一。天天高强度写代码，按自己的实际用量把 Max 和 API 算一遍再定。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-usage-limit/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-usage-limit/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Claude 额度不够用怎么办</h1>
+    <p>先弄清额度怎么算、什么时候重置，再选：等、升级、加购，还是改用 API</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>付费订阅有两道限额：<strong>每 5 小时一个窗口</strong>，加一道<strong>每周上限</strong>，目前两道都还在。网页、桌面端、手机端和用订阅登录的 Claude Code <strong>共用一份</strong>。</li>
+      <li>剩多少、几点重置，在 <strong>Settings → Usage</strong> 里看；Claude Code 里输入 <code>/usage</code>。</li>
+      <li>偶尔不够：等重置，或开官方的按量加购（usage credits），按 API 原价扣。</li>
+      <li>经常不够、又主要用来写代码：改用<strong>按量付费的 Claude API</strong>，不受订阅窗口限制，中转站价格通常比官方低。看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、额度是怎么算的</h2>
+
+  <ul>
+    <li><strong>5 小时窗口</strong>：所有档位都有，每 5 小时重置一次。</li>
+    <li><strong>每周上限</strong>：Pro、Max 等付费档还有一道周额度。每周的重置时间是官方固定分给你账号的，不是统一周一。</li>
+    <li><strong>共用</strong>：网页、桌面端、手机端，以及用订阅账号登录的 Claude Code（含 IDE 插件），扣的都是同一份额度。</li>
+    <li><strong>没有固定条数</strong>：官方不公布能发多少条。对话越长、附件越大、模型越强、思考强度（effort）越高，额度用得越快；联网搜索、Research、连接器、工具调用和生成 Artifact 也都算在里面。Opus 比 Sonnet 耗得多，Sonnet 又比 Haiku 多。</li>
+    <li><strong>Fable 另算</strong>：Pro 用 Fable 不占套餐额度，从第一条起就按量另付费；Max 每周最多可以拿一半周额度用 Fable。</li>
+  </ul>
+
+  <h3>5 小时从什么时候开始算</h3>
+  <p>不是每天固定几点重置。常见情况是：上一个窗口结束后，从你再次开始用的那一刻起算 5 小时，窗口到期后、你下次开始用之前的空档不算。比如上一个窗口 12 点到期，你 18 点才接着用，下一次重置大约在 23 点。准确时间以 Settings → Usage 里 Current session 显示的剩余时间为准。</p>
+  <p>所以有人开工前先随手发一条消息，让窗口早点开始、早点重置。这只是挪了重置时间，总额度不变。</p>
+
+  <h2 style="margin-top:36px;">二、怎么看剩余额度和重置时间</h2>
+
+  <ul>
+    <li>网页版或桌面端：<strong>Settings → Usage</strong>，能看到当前 5 小时窗口用了多少、还有多久重置，以及周额度几点重置。</li>
+    <li>Claude Code：输入 <code>/usage</code>（<code>/status</code> 看的是版本、模型、账号和连接状态，不显示额度）。</li>
+  </ul>
+  <p>周上限用完了，等 5 小时重置也没用，要等周重置。</p>
+
+  <h3>5 小时限制取消了吗</h3>
+  <p>没有。官方帮助中心现在写的仍是：付费档有每 5 小时重置一次的会话限额，外加每周限额。偶尔有人说「5 小时限制取消了」，可能只是 Usage 页的进度条一时没刷新，刷新或过一会儿再看。官方近期的调整是提高 5 小时额度，不是取消。</p>
+
+  <h3>撞上限时的提示是什么意思</h3>
+  <table>
+    <thead><tr><th>提示</th><th>意思</th><th>换模型有没有用</th></tr></thead>
+    <tbody>
+      <tr><td>You've hit your session limit</td><td>5 小时窗口用完</td><td>没用，所有模型共用</td></tr>
+      <tr><td>You've hit your weekly limit</td><td>周上限用完</td><td>没用，要等周重置</td></tr>
+      <tr><td>You've hit your Opus limit / Sonnet limit</td><td>只是这一个系列的额度用完</td><td>有用，换到别的系列就能接着用</td></tr>
+    </tbody>
+  </table>
+  <p>提示里会写什么时候重置。</p>
+
+  <h3>官方偶尔送的「免费重置」</h3>
+  <p>有时 Settings → Usage 的 Resets 一栏会出现 <strong>Reset for free</strong> 按钮（撞上限的提示里也会有）。点了之后 5 小时额度或周额度立刻回满，看按钮写的是哪种。几点要知道：</p>
+  <ul>
+    <li>点了不能撤销，不用等撞上限才能用；没用的会按页面上写的时间过期。</li>
+    <li>只能在网页版或桌面端点，手机端和 Claude Code 里没有这个按钮。</li>
+    <li>降级或退订前没用掉的，就作废了。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">三、订阅价格</h2>
+
+  <table>
+    <thead><tr><th>档位</th><th>价格（美国，美元）</th><th>额度</th></tr></thead>
+    <tbody>
+      <tr><td>Free</td><td>0</td><td>最少，不含 Claude Code</td></tr>
+      <tr><td>Pro</td><td>20 / 月（年付折合 17 / 月）</td><td>至少是 Free 的 5 倍，含 Claude Code</td></tr>
+      <tr><td>Max 5x</td><td>100 / 月</td><td>Pro 的 5 倍</td></tr>
+      <tr><td>Max 20x</td><td>200 / 月</td><td>Pro 的 20 倍</td></tr>
+    </tbody>
+  </table>
+  <p style="color:var(--text-3); font-size:13px;">其他地区按当地币种收费，价格可能不同；手机应用商店里订阅的价格也可能不同。以官方 <a href="https://claude.com/pricing" rel="nofollow noopener" target="_blank">定价页</a> 为准。</p>
+
+  <h2 style="margin-top:36px;">四、额度不够用，有这几条路</h2>
+
+  <table>
+    <thead><tr><th>办法</th><th>扣的是什么</th><th>适合</th></tr></thead>
+    <tbody>
+      <tr><td>等重置</td><td>不花钱</td><td>不急，偶尔撞上限</td></tr>
+      <tr><td>升级（Pro → Max 5x → Max 20x）</td><td>每月订阅费</td><td>天天撞上限，又离不开官方网页和手机端</td></tr>
+      <tr><td>按量加购（usage credits）</td><td>先充值的余额，按 API 原价扣</td><td>只是偶尔差一点</td></tr>
+      <tr><td>改用 Claude API</td><td>API 余额，按 token 扣</td><td>主要用来写代码，经常不够用</td></tr>
+    </tbody>
+  </table>
+
+  <h3>按量加购</h3>
+  <p>在 Settings → Usage 里开启，需要先充值，可以设每月花费上限。额度用完后接着用，按标准 API 价格从余额里扣，不是包月不限量。在手机应用商店订阅的，也要到网页版开启。</p>
+
+  <h3>Claude Code 撞上限时</h3>
+  <p>Claude Code v2.1.234 及以上，撞上限后可以等额度重置再自动接着干，不用守着。输入 <code>/rate-limit-options</code> 可以选：等重置自动继续、用按量加购、或者升级。</p>
+  <p>撞上 5 小时上限时如果 Claude Code 正在回复，它可能会再跑一小会儿，把手头这一步做完再停，界面显示 <code>Usage limit reached · wrapping up</code>。这点收尾用量很少、有上限，算在周额度里；只对已经在跑的回复有效，撞限后再发新消息不算。Pro 每个周额度周期最多一次，Max 在周额度以内每次撞 5 小时上限都可以。这项功能在逐步推送，你的账号可能还没有。</p>
+
+  <h3>改用 Claude API</h3>
+  <p>API 按实际用的 token 计费，不受订阅的 5 小时窗口和周上限，Claude Code、Cursor 这类客户端都能接。几点要先知道：</p>
+  <ul>
+    <li>和订阅<strong>各算各的</strong>：API 不会增加订阅额度，订阅的限额也照旧；网页里原来的聊天记录不会搬过去。</li>
+    <li>命令行版 Claude Code 配上 API 地址和 Key 后就走 API 计费，不再扣订阅额度；接官方 API 扣官方余额，接中转站就按中转站扣。反过来，想用回订阅额度，要把 <code>ANTHROPIC_API_KEY</code> 这类环境变量和自定义地址清掉，不然一直按 API 扣钱。填法见 <a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a>；桌面端看 <a href="../../guides/claude-desktop-relay/index.html">Claude 桌面端怎么接中转站</a>。</li>
+    <li>Max 用户每月有一笔官方 API 赠额（Max 5x 100 美元、Max 20x 200 美元），可以先用在 API 调用上；它不能用于交互式的 Claude Code，也不抵订阅超额，当月不用就作废。</li>
+    <li>多数中转站按官方 API 价打折卖，不用你自己的 Claude 账号。比价时把模型、缓存价格一起看——各家对比见 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>，单个模型看 <a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5 价格对比</a>。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">五、怎么让额度更耐用</h2>
+  <p><strong>网页版和桌面端：</strong></p>
+  <ul>
+    <li>日常用 <strong>Sonnet</strong>，难题再切 Opus；简单问题把思考强度调低，用不着深度思考就关掉扩展思考。</li>
+    <li>不需要最新信息时，别让它联网搜索；用不到的连接器先关掉——工具和连接器都很吃额度。</li>
+    <li>反复要用的资料放进 <strong>Projects</strong>：项目里的内容会缓存，重复使用时扣得少。项目里不用的文件及时删掉。</li>
+    <li>几个相关问题合成一条发，别一来一回地挤牙膏。</li>
+    <li>换了话题就开新对话，只把必要的结论贴过去；把整段历史重新粘一遍并不省。大文件只传要用的部分。</li>
+  </ul>
+  <p><strong>Claude Code：</strong></p>
+  <ul>
+    <li>换任务就 <code>/clear</code> 开新会话，它本身不花额度。</li>
+    <li>同一任务对话太长，用 <code>/compact</code> 压缩；注意压缩本身也要读一遍整段对话，上下文很大时这一下不便宜。</li>
+    <li><code>/context</code> 看什么在占地方，<code>/mcp</code> 关掉用不上的 MCP 服务。</li>
+    <li>常规活用 <code>/effort</code> 把思考强度调低，或者 <code>/model</code> 换成 Sonnet。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>Claude 额度多久重置一次？</strong></p>
+  <p>有两道：会话额度每 5 小时重置一次，不是每天固定几点，常见情况是从你开始用的那一刻起算；付费档另有每周上限，每周的重置时间是官方固定分给你账号的，不是统一周一。具体时间在 Settings → Usage 里看，Claude Code 里输入 /usage。周上限用完了，等 5 小时重置也没用，要等周重置。</p>
+
+  <p><strong>Claude 额度是不是被降了？</strong></p>
+  <p>官方近期是往上调的：2026 年 9 月 22 日宣布提高付费档的 5 小时额度。体感变少的一个原因是 Claude Code 夏天的周额度临时多给 50%，9 月中旬活动结束，改为长期多给 25%。另外换用更贵的模型、对话变长，也会让额度用得更快。</p>
+
+  <p><strong>Claude 额度为什么消耗这么快？</strong></p>
+  <p>后面的消息要带着前面的对话一起发给模型，所以聊得越久，每条扣得越多。Claude Code、agent 做一个任务会自己跑很多轮、读很多文件，往往比好几条普通聊天还耗。Opus 比 Sonnet 耗得快，思考强度开得高也更耗。用订阅账号登录的 Claude Code 和网页端扣的是同一份额度，代码跑得多，网页额度也会掉；附件太大、联网搜索、Research、连接器同样会加速消耗。省额度的办法见上面第五节：换任务就开新对话，简单的活换 Sonnet。</p>
+
+  <p><strong>Claude 5 小时限制取消了吗？</strong></p>
+  <p>没有。付费档仍是每 5 小时一个会话限额，外加每周限额。看着像取消了，可能只是 Usage 页没刷新，刷新后再看。官方近期是提高 5 小时额度，不是取消。</p>
+
+  <p><strong>Claude 5 小时能用多少 token？</strong></p>
+  <p>官方不公布固定的 token 数或条数。用多少取决于模型、对话长度、附件、思考强度和工具调用，Usage 页只显示用掉的百分比。按 token 精确计费的是 API。</p>
+
+  <p><strong>Claude Code 有重置 5 小时额度的命令吗？</strong></p>
+  <p>官方文档列出的是 /rate-limit-options，可选等重置后自动继续、用按量加购或升级，它不会立刻把额度回满。有人在 Claude Code 里见过 /limit-reset（立刻重置 5 小时额度）和 /low-priority（撞限后用周额度低速接着跑），官方文档没收录，不少账号输入后提示暂不可用，不能当成固定办法。网页版或桌面端如果出现 Reset for free 按钮，能立刻重置按钮上注明的那一种额度（5 小时或每周）。</p>
+
+  <p><strong>额度用完了，换个模型能接着用吗？</strong></p>
+  <p>看提示。提示写的是 session limit 或 weekly limit，就是所有模型共用的额度用完了，换模型没用；写的是 Opus limit 或 Sonnet limit，只是这一个系列用完，换到别的系列就能继续。</p>
+
+  <p><strong>Max 每月送的 API 额度能抵订阅超额吗？</strong></p>
+  <p>不能。这笔赠额只能用在 API（Console）调用上，不能用于交互式的 Claude Code，也不能抵订阅额度或 usage credits，当月没用完不结转。</p>
+
+  <p><strong>改用 API 后，原来的订阅额度会恢复吗？</strong></p>
+  <p>不会，两边各算各的。API 按 token 从 API 余额扣，不增加订阅额度，也不解除订阅的限额；原来网页里的聊天记录也不会搬到 API 里。</p>
+
+  <p><strong>中国大陆能订阅 Claude 吗？</strong></p>
+  <p>官方支持地区里没有中国大陆、香港、澳门，在不支持的地区注册和使用是官方列出的停号原因之一，详见 <a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a>。国内用户更常见的做法是用 API key，不依赖个人官方账号。</p>
+
+  <p><strong>订阅和 API 哪个划算？</strong></p>
+  <p>没有统一答案。要用网页、手机这些官方界面，而且多数时候够用，订阅省心；偶尔超一点，先比较按量加购和 API 的花费；也可以保留订阅，超出的部分用 API 补上，不必二选一。天天高强度写代码，按自己的实际用量把 Max 和 API 算一遍再定。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../rankings/claude-api/index.html">Claude API 中转排行</a> → 哪家稳、哪家便宜</li>
+    <li><a href="../../official-plans/index.html">官方 Coding Plan 套餐对比</a> → 各家编程包月套餐</li>
+    <li><a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a> → 官方账号被停后的处理</li>
+    <li><a href="../../guides/how-to-buy-claude/index.html">Claude 怎么买</a> → 订阅和 API 怎么付款，买号前先看的坑</li>
+    <li><a href="../../guides/token-billing/index.html">1M token 是多少字</a> → 改用 API 后，百万 token 价格和缓存命中怎么算</li>
+    <li><a href="../../guides/codex-usage-limit/index.html">Codex 额度不够用怎么办</a> → 同时在用 Codex 的话看这篇</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

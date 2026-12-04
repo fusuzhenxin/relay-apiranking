@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>1M token 是多少字？百万 token 价格和缓存命中怎么算 | API Ranking</title>
+<meta name="description" content="先看结论：讲清百万 token 的输入、输出、缓存命中、缓存写入各怎么收费，1 亿 token 大概多少钱，以及为什么按输入输出各一半估会高估好几倍。1M token 在计费里就是 100 万个，不是 1024 进制；能装多少汉字看模型，DeepSeek 官方换算约 167 万字，GPT 的分词器实测约 120 万字。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="1M token 是多少字？百万 token 价格和缓存命中怎么算 | API Ranking">
+<meta property="og:description" content="先看结论：讲清百万 token 的输入、输出、缓存命中、缓存写入各怎么收费，1 亿 token 大概多少钱，以及为什么按输入输出各一半估会高估好几倍。1M token 在计费里就是 100 万个，不是 1024 进制；能装多少汉字看模型，DeepSeek 官方换算约 167 万字，GPT 的分词器实测约 120 万字。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="1M token 是多少字？百万 token 价格和缓存命中怎么算 | API Ranking">
+<meta name="twitter:description" content="先看结论：讲清百万 token 的输入、输出、缓存命中、缓存写入各怎么收费，1 亿 token 大概多少钱，以及为什么按输入输出各一半估会高估好几倍。1M token 在计费里就是 100 万个，不是 1024 进制；能装多少汉字看模型，DeepSeek 官方换算约 167 万字，GPT 的分词器实测约 120 万字。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "1M token 是多少字？百万 token 价格怎么算",
+      "description": "1M token 等于多少汉字、1K 是 1000 还是 1024、输入输出与缓存命中各怎么收费、1 亿 token 大概多少钱",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-18",
+      "dateModified": "2026-10-18",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/token-billing"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "1M token 是多少字", "item": "https://www.apiranking.top/guides/token-billing"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"1M tokens 是多少字？","acceptedAnswer":{"@type":"Answer","text":"1M 就是 100 万个 token，能装多少汉字看模型：按 DeepSeek 官方换算约 167 万字；用 GPT 的 o200k 分词器量普通中文约 120 万字，旧版 cl100k 分词器约 80 万字。Claude、Gemini 官方没给中文换算，最准的办法是用官方计数工具量你自己的文本。"}},
+        {"@type":"Question","name":"1K token 是 1000 还是 1024？","acceptedAnswer":{"@type":"Answer","text":"计费按 1000 算，1M 就是 1,000,000，几家官方定价页的计算示例都是除以 1,000,000。容易混的是上下文窗口：Gemini 写成 1,048,576，GPT-6.1 Sol 写成 1,050,000，Claude、DeepSeek 只写 1M。"}},
+        {"@type":"Question","name":"1M、100M 是多少 token？1 亿 token 是多少 M？","acceptedAnswer":{"@type":"Answer","text":"M 就是百万（million）：1M = 100 万个 token，10M = 1000 万，100M = 1 亿。反过来，1 亿 token 就是 100M，10 亿是 1B。计费一律按十进制算。换成汉字：1M token 大约 80 万–167 万字，看模型。"}},
+        {"@type":"Question","name":"百万 tokens 输入（缓存命中）是什么意思？","acceptedAnswer":{"@type":"Answer","text":"指这次请求开头和之前请求一模一样、模型直接复用的那部分输入，按每 100 万个收多少钱。命中的部分比正常输入便宜得多，通常只要输入价的一成甚至更低；没命中的部分按正常输入价收。"}},
+        {"@type":"Question","name":"输入 token 和输出 token 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"输入是你发给模型的全部内容，包括系统提示、历史对话和文件；输出是模型生成的内容，OpenAI、Claude、Gemini 开了思考的话，看不见的思考过程也按输出算。输出比输入贵，主流模型大多贵好几倍。"}},
+        {"@type":"Question","name":"1 亿 token 多少钱？","acceptedAnswer":{"@type":"Answer","text":"看用量结构，差距能到十倍。用 Claude Code、Codex、agent 写代码，大部分 token 是缓存命中，花费可能只有按输入输出各一半估算的十分之一左右。按你的模型代入输入价、输出价、缓存价算，各家价格见比价页。"}},
+        {"@type":"Question","name":"token 怎么算？有官方计算器吗？","acceptedAnswer":{"@type":"Answer","text":"有。OpenAI 有网页版 Tokenizer 和开源的 tiktoken，Claude 有免费的 token 计数接口，Gemini 也有计数接口。最准的是看每次请求返回的 usage 字段，用中转站就看站方后台的使用记录。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/token-billing/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/token-billing/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>1M token 是多少字？百万 token 价格怎么算</h1>
+    <p>1K 是不是 1024、1 个汉字算几个 token、账单上的输入、输出、缓存各是什么</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>计费里的 <strong>1M 就是 100 万个 token</strong>，1K 就是 1000，不按 1024 算。</li>
+      <li>1M token 能装多少汉字看模型：按 DeepSeek 官方换算约 <strong>167 万字</strong>，用 GPT 的分词器量普通中文约 <strong>120 万字</strong>。要准数就用官方计数工具量自己的文本。</li>
+      <li>价格分几栏：<strong>输入、输出、缓存命中</strong>，Claude 和新版 GPT 还有缓存写入。输出最贵，缓存命中最便宜。</li>
+      <li>用 Claude Code、Codex、agent 干活，大部分 token 是缓存命中。比价要几栏一起看，别只看输入价——各模型价格见 <a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5 价格对比</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、token 是什么，1K / 1M 是不是 1024</h2>
+
+  <p>token 是模型读写文字时的计数单位，不等于一个字，也不等于一个词：一个常用汉字可能是一个 token，也可能被拆开；一个英文单词常常是一个，长词会拆成几个。API 的价格、上下文长度、用量都按 token 算。</p>
+  <p><strong>计费是十进制。</strong>OpenAI、Claude、Gemini、DeepSeek 的定价页都按「每百万 token」标价，Claude 的计算示例写的是「× 单价 ÷ 1,000,000」，Gemini 的缓存存储费也写成「每 1,000,000 token 每小时」。所以 1K = 1000、1M = 1,000,000，网上「1K = 1024」的说法放到 API 计费上不成立。</p>
+  <p>容易混的是<strong>上下文窗口</strong>，几家写法不一样：</p>
+  <table>
+    <thead><tr><th>厂家</th><th>「1M 上下文」官方写法</th></tr></thead>
+    <tbody>
+      <tr><td>Gemini</td><td>1,048,576（正好是 1024 × 1024）</td></tr>
+      <tr><td>GPT-6.1 Sol</td><td>1,050,000</td></tr>
+      <tr><td>Claude、DeepSeek</td><td>只写 1M，没给精确数字</td></tr>
+    </tbody>
+  </table>
+  <p>所以「1M 上下文是多少 token」要看是哪家的模型；算钱的时候一律按 100 万。</p>
+
+  <h2 style="margin-top:36px;">二、1 个汉字等于多少 token</h2>
+
+  <p>没有统一答案，每家模型的分词器不一样，同一段中文切出来的 token 数能差一半。目前能拿到的硬数字：</p>
+  <table>
+    <thead><tr><th>模型 / 分词器</th><th>1 个汉字 ≈</th><th>1M token ≈</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek（官方换算）</td><td>0.6 token</td><td>约 167 万字</td></tr>
+      <tr><td>GPT-4o、GPT-5 系列用的 o200k 分词器（我们用官方 tiktoken 量普通中文）</td><td>0.8–0.9 token</td><td>约 120 万字</td></tr>
+      <tr><td>更早的 GPT-4 / 3.5 用的 cl100k 分词器（同上）</td><td>1.2–1.3 token</td><td>约 80 万字</td></tr>
+      <tr><td>Claude、Gemini</td><td colspan="2">官方没给中文换算，用下面的计数工具量</td></tr>
+    </tbody>
+  </table>
+  <p>英文的官方粗算：OpenAI 写 1 个 token 约 4 个字母、四分之三个单词；Gemini 写约 4 个字符，100 个 token 约 60–80 个单词；DeepSeek 写 1 个英文字符约 0.3 个 token。代码、数字、符号多的文本 token 会多一些。</p>
+  <p><strong>同一个厂家换代也会变</strong>。Claude 从 4.7 起换了新分词器，官方说同一段文字切出的 token 约多 30%，单价不变、账单照样变高。拿旧模型的 token 数去估新模型，会估少。</p>
+
+  <h3>常见数字对照</h3>
+  <p>按「1 个汉字约 0.6–1.3 个 token」粗估（不同模型取值不同）：</p>
+  <table>
+    <thead><tr><th>token 数</th><th>大概多少汉字</th></tr></thead>
+    <tbody>
+      <tr><td>1000（1K）</td><td>约 800–1700 字</td></tr>
+      <tr><td>6.4 万（64K）</td><td>约 5 万–11 万字</td></tr>
+      <tr><td>100 万（1M）</td><td>约 80 万–167 万字</td></tr>
+      <tr><td>1 亿（100M）</td><td>约 0.8 亿–1.7 亿字</td></tr>
+    </tbody>
+  </table>
+
+  <h3>怎么量准</h3>
+  <ul>
+    <li>OpenAI：网页版 <a href="https://platform.openai.com/tokenizer" rel="nofollow noopener" target="_blank">Tokenizer</a>，或开源的 tiktoken 库。</li>
+    <li>Claude：官方 <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting" rel="nofollow noopener" target="_blank">token 计数接口</a>，免费，结果是估计值。</li>
+    <li>Gemini：<a href="https://ai.google.dev/gemini-api/docs/tokens" rel="nofollow noopener" target="_blank">countTokens 接口</a>。</li>
+    <li>最准的是每次请求返回的 <code>usage</code> 字段。Claude 把普通输入、缓存读取、缓存写入、输出分成 <code>input_tokens</code>、<code>cache_read_input_tokens</code>、<code>cache_creation_input_tokens</code>、<code>output_tokens</code> 四项；OpenAI 的 <code>prompt_tokens</code> 已经包含命中缓存的 <code>cached_tokens</code>，算钱时别重复相加。在中转站用，实际扣了多少看站方后台的使用记录。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">三、百万 token 价格怎么看</h2>
+
+  <p>定价页上一个模型通常有好几栏价格，都是「每 100 万个 token 多少钱」：</p>
+  <table>
+    <thead><tr><th>那一栏</th><th>指什么</th><th>相对贵贱</th></tr></thead>
+    <tbody>
+      <tr><td>输入（缓存未命中）</td><td>你发过去的内容：系统提示、历史对话、文件、工具结果，去掉命中缓存和新写入缓存的部分</td><td>基准</td></tr>
+      <tr><td>输出</td><td>模型生成的内容；OpenAI、Claude、Gemini 开了思考的话，<strong>看不见的思考过程也算输出</strong></td><td>最贵，主流模型大多是输入的好几倍</td></tr>
+      <tr><td>缓存命中（缓存读取）</td><td>和之前请求开头一模一样、被直接复用的那段输入</td><td>最便宜，通常是输入价的一成甚至更低</td></tr>
+      <tr><td>缓存写入</td><td>第一次把一段内容存进缓存</td><td>Claude 和新版 GPT 收，比输入还贵：Claude 存 5 分钟是输入价的 1.25 倍、存 1 小时是 2 倍，新版 GPT 是 1.25 倍。DeepSeek 和 Gemini 默认的隐式缓存都不收写入费；Gemini 通过接口显式建缓存的，另按每百万 token 每小时收存储费</td></tr>
+    </tbody>
+  </table>
+  <p>DeepSeek 价格表上的「百万 tokens 输入（缓存命中）」「百万 tokens 输入（缓存未命中）」，说的就是上表前两种输入。</p>
+
+  <h3>一次请求的账单怎么算</h3>
+  <pre><code>费用 = 普通输入（不含缓存读取和写入）× 输入价 + 缓存命中 × 缓存读价 + 缓存写入 × 写入价 + 输出 × 输出价</code></pre>
+  <p>价格是每百万 token 的，token 数也要按百万算（比如 3 万 token 就是 0.03）。每个 token 只按其中一种价收。</p>
+  <p>「缓存命中率」是这次输入里命中缓存的 token 占全部输入的比例。常见的算错是把它乘到输入价上——命中的部分要单独按缓存价算，没命中的才按输入价。</p>
+  <p>在中转站买，各栏价格一般是<strong>官方价 × 倍率</strong>，公式不变，把官方价换成站方标价就行。</p>
+
+  <h3>几个容易多花钱的地方</h3>
+  <ul>
+    <li><strong>缓存只认从开头起一模一样的那一段</strong>。把时间戳、随机数放在提示最前面，开头就对不上，后面的固定内容这次也命中不了，只能按全价收。提示太短也不缓存，比如 OpenAI 要至少 1024 个 token。</li>
+    <li><strong>长上下文可能整次涨价</strong>：比如 GPT-6.1 Sol 一次输入超过 27.2 万 token，整次请求的输入按 2 倍、输出按 1.5 倍算。Claude 新模型 1M 上下文内不涨价，Haiku 5.5 例外，输入超过 10 万 token 会涨价。具体以官方定价页为准。</li>
+    <li><strong>思考越长，输出越多</strong>。推理强度开得高，看不见的思考 token 在 OpenAI、Claude、Gemini 上照样按输出价收。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">四、1 亿 token 多少钱、能用多久</h2>
+
+  <p>网上很多「1 亿 token 多少钱」是按输入、输出各一半估的，放到写代码的场景会高估很多。用 Claude Code、Codex、agent 干活，每一轮都会把前面的对话和文件重新发一遍，这部分大多命中缓存。<strong>长会话、多轮改代码时，常见情况是缓存命中占九成左右</strong>，输出只占很小一块；刚开新会话的头一两轮很少命中。</p>
+  <p>按倍数举个例子（设输入价为 1、输出价 5、缓存读 0.1、缓存写入 1.25；不少新模型的缓存读更便宜，只要 0.05）：</p>
+  <table>
+    <thead><tr><th>1 亿 token 怎么分</th><th>折合多少个「1 亿 × 输入价」</th></tr></thead>
+    <tbody>
+      <tr><td>输入、输出各一半</td><td>0.5 × 1 + 0.5 × 5 = <strong>3</strong></td></tr>
+      <tr><td>写代码常见：1 亿里缓存命中 9000 万、新写入缓存 800 万、输出 200 万</td><td>0.9 × 0.1 + 0.08 × 1.25 + 0.02 × 5 ≈ <strong>0.29</strong></td></tr>
+    </tbody>
+  </table>
+  <p>两种估法差了十倍左右。代入真实单价，比如输入价每百万 2 元，各半估是 600 元，按写代码的结构约 58 元。缓存命中率一掉，账单就往上走，所以同样的活，缓存生效的站和不生效的站，花费能差很多。</p>
+  <p>能用多久也一样没法一句话回答：日常聊天一次几百到几千 token，1M 能聊很久；agent 改一个稍大的项目，一轮就可能几万 token，1M 可能一会儿就用完。</p>
+
+  <h2 style="margin-top:36px;">五、比价时怎么用这些</h2>
+  <ul>
+    <li><strong>几栏一起看</strong>：写代码主要花在缓存命中和输出上，只比输入价容易挑错。比价页每个模型都列了输入、输出和缓存价，比如 <a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a>、<a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a>、<a href="../../price/deepseek-v4-pro/index.html">DeepSeek V4 Pro</a>。</li>
+    <li><strong>单价低不等于总价低</strong>：同一段文本在不同模型上的 token 数不一样，OpenAI 帮助中心也这么写。跨模型比，最好拿自己的真实任务各跑一次看账单。</li>
+    <li><strong>缓存有没有生效、扣得对不对</strong>：可以用 <a href="../../verify-yourself/index.html">自己的 API key 检测中转站</a>，里面能看缓存命中和扣费情况。</li>
+    <li>各家 Claude 中转站的综合对比看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>1M tokens 是多少字？</strong></p>
+  <p>1M 就是 100 万个 token，能装多少汉字看模型：按 DeepSeek 官方换算约 167 万字；用 GPT 的 o200k 分词器量普通中文约 120 万字，旧版 cl100k 分词器约 80 万字。Claude、Gemini 官方没给中文换算，最准的办法是用官方计数工具量你自己的文本。</p>
+
+  <p><strong>1K token 是 1000 还是 1024？</strong></p>
+  <p>计费按 1000 算，1M 就是 1,000,000，几家官方定价页的计算示例都是除以 1,000,000。容易混的是上下文窗口：Gemini 写成 1,048,576，GPT-6.1 Sol 写成 1,050,000，Claude、DeepSeek 只写 1M。</p>
+
+  <p><strong>1M、100M 是多少 token？1 亿 token 是多少 M？</strong></p>
+  <p>M 就是百万（million）：1M = 100 万个 token，10M = 1000 万，100M = 1 亿。反过来，1 亿 token 就是 100M，10 亿是 1B。计费一律按十进制算。想知道换成汉字大概多少，看上面「常见数字对照」那张表。</p>
+
+  <p><strong>百万 tokens 输入（缓存命中）是什么意思？</strong></p>
+  <p>指这次请求开头和之前请求一模一样、模型直接复用的那部分输入，按每 100 万个收多少钱。命中的部分比正常输入便宜得多，通常只要输入价的一成甚至更低；没命中的部分按正常输入价收。</p>
+
+  <p><strong>输入 token 和输出 token 有什么区别？</strong></p>
+  <p>输入是你发给模型的全部内容，包括系统提示、历史对话和文件；输出是模型生成的内容，OpenAI、Claude、Gemini 开了思考的话，看不见的思考过程也按输出算。输出比输入贵，主流模型大多贵好几倍。</p>
+
+  <p><strong>1 亿 token 多少钱？</strong></p>
+  <p>看用量结构，差距能到十倍。用 Claude Code、Codex、agent 写代码，大部分 token 是缓存命中，花费可能只有按输入输出各一半估算的十分之一左右。按你的模型代入输入价、输出价、缓存价算，各家价格见比价页。</p>
+
+  <p><strong>token 怎么算？有官方计算器吗？</strong></p>
+  <p>有。OpenAI 有网页版 Tokenizer 和开源的 tiktoken，Claude 有免费的 token 计数接口，Gemini 也有计数接口。最准的是看每次请求返回的 usage 字段，用中转站就看站方后台的使用记录。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../guides/api-price-compare/index.html">AI API 价格横评</a> → 按任务选模型，算有效成本</li>
+    <li><a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a> → 订阅额度规则与按量付费的出路</li>
+    <li><a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a> → Claude Code、Codex、Cursor 怎么填地址和 key</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

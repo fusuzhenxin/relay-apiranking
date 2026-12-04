@@ -1,0 +1,24 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="48"
+  height="48"
+  viewBox="0 0 24 24"
+  fill="none"
+  aria-hidden="true"
+  style="display: inline-block; vertical-align: middle;"
+>
+  <circle
+    cx="6.6"
+    cy="12"
+    r="5.1"
+    stroke="currentColor"
+    stroke-width="2.1"
+  />
+  <path
+    d="M17.2 6.9a5.1 5.1 0 1 0 0 10.2H21v-4h-3"
+    stroke="currentColor"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fusuzhenxin.github.io/relay-apiranking/sitemap.xml

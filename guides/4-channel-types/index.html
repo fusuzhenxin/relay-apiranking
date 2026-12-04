@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>揭秘中转站 4 类"特殊通道"：Kiro / AWS-Q / Anthropic Max / Codex 价格倍率、ToS 风险与能力阉割实录 | API Ranking</title>
+<meta name="description" content="先看结论：逐类拆解 Kiro、AWS-Q、Anthropic Max、Codex 的真实价格、倍率、推荐率、ToS 风险评级与能力阉割表——为什么 Max 套餐能卖到 0.1x 官方价、Codex 走的是不是真 GPT、AWS-Q 顶 1.9x 高倍率为什么还有人买。基于 apiranking 86 家活站 281 条特殊通道的实测数据。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="揭秘中转站 4 类"特殊通道"：Kiro / AWS-Q / Anthropic Max / Codex 价格倍率、ToS 风险与能力阉割实录 | API Ranking">
+<meta property="og:description" content="先看结论：逐类拆解 Kiro、AWS-Q、Anthropic Max、Codex 的真实价格、倍率、推荐率、ToS 风险评级与能力阉割表——为什么 Max 套餐能卖到 0.1x 官方价、Codex 走的是不是真 GPT、AWS-Q 顶 1.9x 高倍率为什么还有人买。基于 apiranking 86 家活站 281 条特殊通道的实测数据。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="揭秘中转站 4 类"特殊通道"：Kiro / AWS-Q / Anthropic Max / Codex 价格倍率、ToS 风险与能力阉割实录 | API Ranking">
+<meta name="twitter:description" content="先看结论：逐类拆解 Kiro、AWS-Q、Anthropic Max、Codex 的真实价格、倍率、推荐率、ToS 风险评级与能力阉割表——为什么 Max 套餐能卖到 0.1x 官方价、Codex 走的是不是真 GPT、AWS-Q 顶 1.9x 高倍率为什么还有人买。基于 apiranking 86 家活站 281 条特殊通道的实测数据。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "揭秘中转站 4 类「特殊通道」：Kiro / AWS-Q / Anthropic Max / Codex 价格倍率、ToS 风险与能力阉割实录",
+      "description": "apiranking 实测 4 类特殊通道全样本数据：价格、倍率、推荐率、合规风险评级、能力阉割说明",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/4-channel-types"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "4 类特殊通道揭秘", "item": "https://www.apiranking.top/guides/4-channel-types"}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/4-channel-types/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/4-channel-types/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+
+<div class="cnt-narrow cms-content">
+
+<h1>揭秘中转站 4 类"特殊通道"：Kiro / AWS-Q / Anthropic Max / Codex 价格倍率、ToS 风险与能力阉割实录</h1>
+
+<p>看任何一家大陆 AI API 中转站的定价页，都会看到一堆陌生的渠道名字：「Kiro 渠道 0.4x」「AWS-Q 套餐价」「Max 分组」「Codex 特价」——价格往往低到怀疑人生（¥0.25/M、¥0.60/M），比官方价低 5–20 倍。</p>
+
+<p>这些到底是什么？是真的便宜还是<strong>偷工减料</strong>？为什么有的站长会推荐、有的不推荐？用了会不会被封号？这篇文章基于 apiranking 抓取的 <strong>86 家活站 281 条特殊通道</strong>实测数据，把 4 类特殊通道讲清楚——价格分布、倍率经济学、ToS 风险评级、<strong>能力阉割</strong>，再给具体场景的选购建议。</p>
+
+<hr>
+
+<h2>数据样本与方法</h2>
+
+<ul>
+  <li><strong>数据源</strong>：apiranking 抓取的 86 家活站 <code>model_prices</code> JSON 字段</li>
+  <li><strong>样本范围</strong>：86 家 <code>is_active=true</code> 且 <code>ping_status != unreachable</code> 的活站，按渠道 name 关键词分类</li>
+  <li><strong>4 类特殊通道渠道总数</strong>：
+    <ul>
+      <li>Kiro：17 条（9 Sonnet + 8 Opus，跨 6 家站）</li>
+      <li>AWS-Q：20 条（10 Sonnet + 10 Opus，跨 7 家站）</li>
+      <li>Anthropic Max 套餐：18 条（9 Sonnet + 9 Opus，跨 7 家站）</li>
+      <li>Codex（GPT 系）：14 条（GPT-5.5 系列，跨 11 家站）</li>
+    </ul>
+  </li>
+  <li><strong>价格单位</strong>：人民币 ¥ / 1M 输入 tokens，倍率 = 中转站价 / Anthropic-OpenAI 官方报价</li>
+  <li><strong>推荐标记</strong>：渠道 JSON <code>channel.recommended=true</code>，站长亲笔背书</li>
+  <li><strong>统计时间</strong>：截止 2026-05</li>
+</ul>
+
+<hr>
+
+<h2>4 类特殊通道速查总表</h2>
+
+<table>
+  <thead>
+    <tr><th>通道</th><th>渠道数</th><th>价格区间 (¥/M Sonnet/Opus)</th><th>中位倍率</th><th>推荐率</th><th>ToS 风险</th><th>能力完整度</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Kiro</strong></td>
+      <td>17</td>
+      <td>0.60 – 12 / 1.00 – 20</td>
+      <td>0.13 – 0.40x</td>
+      <td>0%</td>
+      <td>🔴 高</td>
+      <td>function call / vision 偶丢字段</td>
+    </tr>
+    <tr>
+      <td><strong>AWS-Q</strong></td>
+      <td>20</td>
+      <td>0.90 – 24 / 1.50 – 40</td>
+      <td>0.63 – 1.90x</td>
+      <td>0%</td>
+      <td>🔴 高</td>
+      <td>账号波动大，断流频繁</td>
+    </tr>
+    <tr>
+      <td><strong>Anthropic Max 套餐</strong></td>
+      <td>18</td>
+      <td>0.66 – 30 / 1.10 – 50</td>
+      <td>0.60 – 1.80x</td>
+      <td>33%</td>
+      <td>🟡 中</td>
+      <td>基本完整，限速间歇</td>
+    </tr>
+    <tr>
+      <td><strong>Codex (GPT-5.5)</strong></td>
+      <td>14</td>
+      <td>0.25 – ¥? <em>（按各家自标）</em></td>
+      <td>0.25x</td>
+      <td>50%</td>
+      <td>🟡 中</td>
+      <td>"GPT-5.5" 是站长营销名，需识别</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>三句话快速判断</strong>：</p>
+
+<ul>
+  <li>看到 <strong>Kiro / AWS-Q</strong> + 低价倍率（≤ 0.4x）→ 多数情况是上游 IDE/Console 工具被反向利用，<strong>ToS 风险高</strong>，没有一家站长愿意打"recommended"</li>
+  <li>看到 <strong>Anthropic Max 套餐</strong> → 上游是 Anthropic 官方 $100/$200 套餐被多账户分销，站长背书率 33%（推/不推各半），稳定性比 Kiro 好但仍非完全合规</li>
+  <li>看到 <strong>Codex / GPT-5.5</strong> → 极有可能是 <strong>ChatGPT Plus 网页版逆向</strong>，不是真 GPT 官方 API；价格便宜但<strong>"GPT-5.5"是中转站营销命名</strong>，OpenAI 官方暂无此型号</li>
+</ul>
+
+<hr>
+
+<h2>通道 1：Kiro —— 来自 AWS Kiro IDE 的反向利用</h2>
+
+<h3>背景</h3>
+
+<p>Kiro 是 AWS 在 2025 年推出的 IDE（agentic coding 工具，类似 Cursor / Windsurf）。AWS Kiro 内置 Claude 模型调用——通过 IDE 集成的 Bedrock 接口直接走 Anthropic Claude，<strong>用户作为 IDE 的开发者按月订阅</strong>，AWS 不另收 token 费。</p>
+
+<p>中转站怎么"开发"出 Kiro 通道：</p>
+
+<ul>
+  <li>通过<strong>抓取 Kiro IDE 内置的会话凭证</strong>，把 IDE 的 Claude 接口包装成 OpenAI 兼容 API 对外卖</li>
+  <li>每个 AWS 账号（或 AWS Builder ID）作为一个"代理出口"，多账户拼接分销</li>
+</ul>
+
+<h3>实测数据（17 条渠道）</h3>
+
+<table>
+  <thead>
+    <tr><th>模型</th><th>渠道数</th><th>站数</th><th>最低 ¥/M</th><th>中位 ¥/M</th><th>中位倍率</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Claude Sonnet 4.6</td><td>9</td><td>6</td><td>0.600</td><td>1.200</td><td><strong>0.40x</strong></td></tr>
+    <tr><td>Claude Opus 4.7</td><td>8</td><td>6</td><td>1.000</td><td>2.500</td><td><strong>0.133x</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>关键观察</strong>：</p>
+
+<ul>
+  <li>Opus 4.7 倍率 0.133x = <strong>官方价的 1/7.5</strong>——这种程度的折扣不可能来自普通分销，只能来自非官方 API 通道</li>
+  <li><strong>17 条 Kiro 渠道里没有一条被站长标 recommended</strong>——站长心里清楚这是"挂着卖、出问题不负责"的通道</li>
+</ul>
+
+<h3>🔴 ToS 风险评级：高</h3>
+
+<ul>
+  <li>AWS Kiro 服务条款明确<strong>禁止</strong>把订阅服务转卖给第三方</li>
+  <li>AWS 检测多账户共享、异常 token 流量后会封禁 AWS Builder ID</li>
+  <li>2025-Q4 起 AWS 已封禁多批 Kiro 灰产账号，导致部分中转站短时大面积断流</li>
+</ul>
+
+<h3>能力阉割</h3>
+
+<ul>
+  <li><strong>tool use / function call</strong>：偶发丢字段，复杂 agent 工作流容易报"格式错误"</li>
+  <li><strong>vision (image input)</strong>：部分 Kiro 通道不支持，多模态请求会 400</li>
+  <li><strong>streaming</strong>：基本能用，但部分实现把 SSE 转成一次性返回，前端体验差</li>
+  <li><strong>长上下文</strong>：Kiro 内部对 IDE 场景做了 token 截断，<strong>实际可用上下文常 < 100K</strong>（即使标注 200K）</li>
+</ul>
+
+<p><strong>适合谁</strong>：纯文本对话玩具项目、Cursor/Windsurf 个人开发；<strong>不适合</strong>需要 vision 或精细 tool call 的 production agent。</p>
+
+<hr>
+
+<h2>通道 2：AWS-Q —— Amazon Q Developer 的衍生通道</h2>
+
+<h3>背景</h3>
+
+<p>Amazon Q 是 AWS 的 enterprise 助手产品，企业付月费即可使用 Claude / Bedrock 模型——和 Kiro 类似但产品定位是大企业 ChatOps，月费数十美元起。中转站把 AWS Q 的 API 包装外卖，类似 Kiro。</p>
+
+<h3>实测数据（20 条渠道）</h3>
+
+<table>
+  <thead>
+    <tr><th>模型</th><th>渠道数</th><th>站数</th><th>最低 ¥/M</th><th>中位 ¥/M</th><th>中位倍率</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Claude Sonnet 4.6</td><td>10</td><td>7</td><td>0.900</td><td>5.700</td><td><strong>1.90x</strong></td></tr>
+    <tr><td>Claude Opus 4.7</td><td>10</td><td>7</td><td>1.500</td><td>9.500</td><td><strong>0.633x</strong></td></tr>
+  </tbody>
+</table>
+
+<p><strong>反常现象</strong>：AWS-Q Sonnet 中位倍率 <strong>1.90x</strong>（比官方贵 90%）！按常识灰产通道应该便宜，为什么 AWS-Q 反而贵？</p>
+
+<p>原因是<strong>计费模型差异</strong>——AWS Q 上游按"对话轮次"或"用户席位"计费，不是按 token。中转站把它包装成按 token 卖时：</p>
+
+<ul>
+  <li>如果用户实际<strong>对话短、上下文少</strong>，AWS-Q 这种"按席位"上游的中转价可能反而贵</li>
+  <li>但如果用户跑<strong>超长对话、巨量上下文</strong>，AWS-Q 单席位能跑出非常便宜的实际单价</li>
+  <li>1.90x 是"短对话"场景的<strong>劣势倍率</strong>；0.63x 是 Opus 在"长对话+多轮"场景的<strong>优势倍率</strong></li>
+</ul>
+
+<h3>🔴 ToS 风险评级：高</h3>
+
+<ul>
+  <li>AWS Q 条款明确<strong>禁止</strong>把企业账号 API 转卖</li>
+  <li>AWS 对异常流量（多 IP、多用户的高频访问）会触发 risk monitor，<strong>账号封禁波动大</strong></li>
+  <li>2026-Q1 AWS 调整 Q 服务的 fingerprint 检测后，多家 AWS-Q 中转站出现 24-48h 断流——这是 Kiro/AWS-Q 类通道的<strong>系统性风险</strong></li>
+</ul>
+
+<h3>能力阉割</h3>
+
+<ul>
+  <li><strong>断流频繁</strong>：账号封禁波动大，<strong>不适合 production 业务</strong></li>
+  <li><strong>function call</strong>：基本支持但偶尔被 AWS Q 上游的"安全过滤"卡掉</li>
+  <li><strong>不稳定的 rate limit</strong>：上游对单账号有 QPS 限制，多用户共享时易触发 429</li>
+</ul>
+
+<p><strong>适合谁</strong>：超长上下文文档处理任务，按"包月配额"思路用；<strong>不适合</strong>实时服务、生产环境。</p>
+
+<hr>
+
+<h2>通道 3：Anthropic Max 套餐 —— Claude 官方订阅的多账户分销</h2>
+
+<h3>背景</h3>
+
+<p>Anthropic 2025 年推出 Claude Max 订阅：<strong>$100/月（Max 5x）</strong> 和 <strong>$200/月（Max 20x）</strong>，对应在网页/Claude Code 内的高频使用配额。这是 Anthropic 官方产品，<strong>不是灰产</strong>——但站长把 Max 账户的 API 通道（Claude Code SDK 等）多账户拼接分销，就形成了"Max 套餐渠道"。</p>
+
+<h3>实测数据（18 条渠道）</h3>
+
+<table>
+  <thead>
+    <tr><th>模型</th><th>渠道数</th><th>站数</th><th>最低 ¥/M</th><th>中位 ¥/M</th><th>中位倍率</th><th>站长推荐</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Claude Sonnet 4.6</td><td>9</td><td>7</td><td>0.660</td><td>6.000</td><td><strong>1.80x</strong></td><td>3 条（33%）</td></tr>
+    <tr><td>Claude Opus 4.7</td><td>9</td><td>7</td><td>1.100</td><td>10.000</td><td><strong>0.60x</strong></td><td>3 条（33%）</td></tr>
+  </tbody>
+</table>
+
+<p><strong>关键观察</strong>：</p>
+
+<ul>
+  <li>Anthropic Max 是<strong>唯一一类站长会推荐的"非官转"通道</strong>——18 条里 6 条 recommended（33%）</li>
+  <li>原因是它的<strong>上游是 Anthropic 官方</strong>（只是订阅方式），模型真、稳定性接近原生，仅在"账号共享"环节存在 ToS 灰色</li>
+  <li>价格区间宽：Sonnet ¥0.66–30/M，跨度 45 倍——便宜的是"分销级特价分组"，贵的是"主线主推渠道"</li>
+</ul>
+
+<h3>倍率经济学：Max $200/月怎么卖到 0.1x 官方价？</h3>
+
+<blockquote>
+  <p>Claude Max $200/月 ≈ <strong>¥1,400/月</strong>。如果中转站用这个账号卖 Sonnet 4.6（0.1x 倍率 ≈ ¥0.30/M），意味着每月要跑出 <strong>4,666M ≈ 4.6B input tokens</strong> 才能回本。</p>
+  <p>但 Anthropic Max 5x 的官方限速是<strong>每 5 小时窗口内有 messages 上限</strong>（非 token 上限），单账号实际跑不出 5B token。所以 0.1x–0.2x Max 价格通常靠：</p>
+  <ul>
+    <li><strong>多账号拼接</strong>（5–10 个 Max 账号并联，分摊每月成本）</li>
+    <li><strong>cache 利用</strong>（Anthropic prompt cache 命中后的 token 价是 0.1x 官方价 → 这部分是<strong>官方设计就便宜</strong>，不是灰产）</li>
+    <li><strong>短期亏本拉新</strong>（站长烧 1–2 个月低价吸引用户，后续切换上游）</li>
+  </ul>
+  <p>结论：<strong>Max 套餐 ¥0.30/M 这种极端低价不可持续</strong>——这也是为什么站长愿意推 ¥6/M（Sonnet 1.8x）的 Max 渠道，但<strong>极少推 ¥0.66/M（0.22x）的特价 Max 渠道</strong>——前者真能跑、后者一定会撑不住或被封。</p>
+</blockquote>
+
+<h3>🟡 ToS 风险评级：中</h3>
+
+<ul>
+  <li>Anthropic Max 服务条款<strong>禁止账号共享转卖</strong>，但<strong>不像 AWS Kiro / Q 那样有主动 fingerprint 检测</strong></li>
+  <li>Anthropic 通过<strong>IP/UA 异常 + 突增流量</strong>识别灰产账号，比 AWS 宽松</li>
+  <li>2025 年 12 月 Anthropic 加强了 ToS 执行，<strong>大批量低价 Max 渠道短时下线</strong>——但官方价 1.8x 左右的 Max 渠道目前仍能跑</li>
+</ul>
+
+<h3>能力完整度</h3>
+
+<ul>
+  <li><strong>function call / tool use</strong>：完整支持（直接走 Anthropic SDK）</li>
+  <li><strong>vision (image input)</strong>：完整支持</li>
+  <li><strong>streaming</strong>：完整支持</li>
+  <li><strong>长上下文</strong>：完整 200K（Sonnet）/ 200K（Opus）</li>
+  <li><strong>缺点</strong>：限速窗口（5 小时滚动）容易在批量任务时触发 429——需要做指数退避</li>
+</ul>
+
+<p><strong>适合谁</strong>：性价比中端用户（Claude Code 日常开发、低频生产服务）；<strong>不适合</strong>需要 7x24h 不间断高 QPS 的核心业务（要么自己买 Max、要么走官转）。</p>
+
+<hr>
+
+<h2>通道 4：Codex / "GPT-5.5" —— OpenAI 系的"特殊通道"，命名陷阱密集区</h2>
+
+<h3>背景</h3>
+
+<p>OpenAI 在 2026-Q1 推出了 <code>codex</code> 系列模型（专攻代码 agent，类似 Anthropic 的 Claude Code）。中转站迅速把 OpenAI 的 codex 接口包装成"GPT-5.5 Codex 通道"对外卖——但<strong>"GPT-5.5" 这个型号名 OpenAI 官方暂无对应公开 API</strong>，所以这里要小心 3 种情况：</p>
+
+<ol>
+  <li><strong>真 OpenAI codex API</strong>（少数家拿到了 enterprise 资格的 codex preview）——价格高、稳定</li>
+  <li><strong>ChatGPT Plus / Pro 订阅的网页版逆向</strong>——通过模拟 chatgpt.com 网页协议拿到 codex 模型输出，价格极低（¥0.25/M），<strong>但官方 ToS 明确禁止</strong></li>
+  <li><strong>命名套壳</strong>——把 GPT-4o-mini 或 o3-mini 改名"GPT-5.5"高价卖，<strong>模型本质和宣传不一致</strong></li>
+</ol>
+
+<h3>实测数据（14 条渠道）</h3>
+
+<table>
+  <thead>
+    <tr><th>项</th><th>数值</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>渠道数</td><td>14</td></tr>
+    <tr><td>覆盖站数</td><td>11</td></tr>
+    <tr><td>最低价 ¥/M（输入）</td><td>0.250</td></tr>
+    <tr><td>中位 ¥/M</td><td>2.000</td></tr>
+    <tr><td>中位倍率（vs 假设官方价）</td><td>0.254x</td></tr>
+    <tr><td>站长推荐数</td><td>7 条（50%）</td></tr>
+  </tbody>
+</table>
+
+<p><strong>关键观察</strong>：</p>
+
+<ul>
+  <li>Codex 通道的<strong>站长推荐率达 50%</strong>，是 4 类特殊通道里最高的——因为相比 Kiro/AWS-Q 的纯反向，Codex 至少有<strong>一部分真走 OpenAI 官方</strong></li>
+  <li>但价格跨度极大（¥0.25–¥? 中位 ¥2/M）——<strong>价格越低，越可能是 ChatGPT Plus 逆向；价格越高，越可能是真 codex API</strong></li>
+</ul>
+
+<h3>"GPT-5.5" 命名陷阱</h3>
+
+<blockquote>
+  <p>截至 2026-05，OpenAI 官方公开发布的 GPT 系列包括：GPT-4o / GPT-4-turbo / o1 / o3 / o4-mini / codex-mini。<strong>没有任何官方型号叫 "GPT-5.5"</strong>。</p>
+  <p>看到中转站标 "GPT-5.5" 的，要做 3 件事：</p>
+  <ul>
+    <li>问站长：上游是 OpenAI 哪个具体型号？是 codex-mini 还是 ChatGPT Plus 网页版？</li>
+    <li>用 apiranking <a href="../../verify-yourself/index.html">/verify-yourself</a> 工具实测 verdict（基于逻辑指纹）</li>
+    <li>对比 OpenAI 官方型号清单<a href="https://platform.openai.com/docs/models" target="_blank" rel="nofollow noopener">platform.openai.com/docs/models</a>，宣传里出现官方清单没有的型号 → 立刻警惕</li>
+  </ul>
+</blockquote>
+
+<h3>🟡 ToS 风险评级：中</h3>
+
+<ul>
+  <li><strong>真 codex API 通道</strong>：合规、稳定，ToS 风险低（约等于 OpenAI 官转）</li>
+  <li><strong>ChatGPT Plus 逆向通道</strong>：明确违反 OpenAI ToS，2026-Q1 OpenAI 加强 Cloudflare bot 检测后大批量短时下线</li>
+  <li><strong>套壳改名通道</strong>：不直接违反 ToS，但属于<strong>欺诈用户</strong>（apiranking 自有探针主动识别这类站，会在详情页打红色警告）</li>
+</ul>
+
+<h3>能力阉割</h3>
+
+<ul>
+  <li><strong>真 codex 通道</strong>：完整能力，但 codex-mini 上下文 128K，比 GPT-4-turbo 短</li>
+  <li><strong>ChatGPT Plus 逆向</strong>：不支持 function call / tool use（网页版没这个接口）、不支持 system message 精确控制、<strong>streaming 字段格式经常错乱</strong></li>
+  <li><strong>套壳改名</strong>：能力等于底层真模型（如 GPT-4o-mini），但价格按假宣传收</li>
+</ul>
+
+<p><strong>适合谁</strong>：Codex 真通道适合代码 agent 开发；ChatGPT 逆向通道仅适合纯文本聊天 demo，<strong>不能用于生产</strong>。</p>
+
+<hr>
+
+<h2>4 类通道全景对比：选错的代价</h2>
+
+<table>
+  <thead>
+    <tr><th>场景</th><th>推荐通道</th><th>避开通道</th><th>原因</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Claude Code 日常开发</td><td>CC (Claude Code) 通道 / Anthropic Max 主推渠道</td><td>Kiro / AWS-Q</td><td>能力完整、断流概率低</td></tr>
+    <tr><td>批量长文档处理</td><td>AWS-Q（长上下文场景的优势倍率）</td><td>逆向 / Kiro</td><td>逆向不支持长上下文；Kiro 内部 token 截断</td></tr>
+    <tr><td>代码 agent 生产服务</td><td>OpenAI 官转 codex / Anthropic 官转</td><td>"GPT-5.5" 低价、Kiro</td><td>生产环境不能有断流，ToS 不合规通道随时下</td></tr>
+    <tr><td>价格敏感型纯文本玩具</td><td>Anthropic Max 特价分组 / Codex 低价分组</td><td>逆向 / 套壳改名</td><td>能用、能跑、断了重选</td></tr>
+    <tr><td>企业合规、可开发票</td><td>纯官转通道</td><td>所有非官转</td><td>合规和审计是硬指标</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>3 条决策捷径</h2>
+
+<ol>
+  <li><strong>看到 0.1x–0.4x 倍率的 Claude 渠道，先看通道类型</strong>：Kiro / AWS-Q / 逆向 = ToS 高风险，做玩具用；Anthropic Max = ToS 中风险，能用但备份要有；CC (Claude Code) = ToS 低风险，可推到生产</li>
+  <li><strong>看到 "GPT-5.5" 这种官方没有的型号名，要追问上游</strong>：真 codex / Plus 逆向 / GPT-4o-mini 套壳，对应价格差能到 5–10 倍。<a href="../../verify-yourself/index.html">apiranking 验真工具</a>可以辅助判别</li>
+  <li><strong>看 channel 的 recommended 标记</strong>：apiranking 实测 4 类特殊通道里——
+    <ul>
+      <li>Kiro / AWS-Q：<strong>0% 推荐率</strong>（站长自己都不愿背书）</li>
+      <li>Anthropic Max：33% 推荐率（推/不推参半，靠价格档自选）</li>
+      <li>Codex：50% 推荐率（真 codex 多被推、逆向通道不被推）</li>
+    </ul>
+    站长不推的特价通道<strong>不是不能用</strong>，但要清楚自己在选什么。
+  </li>
+</ol>
+
+<hr>
+
+<h2>免责声明</h2>
+
+<p>本文所述风险评级基于 apiranking 持续观察的上游条款变化和市场反馈，<strong>不构成法律建议</strong>。中转站 ToS 合规性随上游政策变化（如 AWS、OpenAI、Anthropic 季度执法）会动态调整。涉及生产业务或商业合规场景的，建议直接走<strong>纯官转通道</strong>或<strong>厂商直供</strong>。</p>
+
+<hr>
+
+<h3>继续阅读</h3>
+
+<ul>
+  <li><a href="../../guides/claude-channel-price-analysis/index.html">Claude 267 条渠道全样本价格分析</a> → 同源数据更细价格分布</li>
+  <li><a href="../../guides/market-landscape-2026/index.html">2026 大陆 AI API 中转站全景报告</a> → 86 家活站完整生态扫描</li>
+  <li><a href="../../guides/channel-groups/index.html">渠道分组指南</a> → 8 类通道完整科普</li>
+  <li><a href="../../guides/why-relay-so-cheap/index.html">为什么有些中转站便宜得离谱</a> → 价格异常源头拆解</li>
+  <li><a href="../../verify-yourself/index.html">免费做一次模型真假自测</a> → 用逻辑指纹判别 tokenizer 拟真度</li>
+  <li><a href="../../methodology/index.html">apiranking 评分方法论</a> → S/A/B/C 档位评分逻辑</li>
+</ul>
+
+</div>
+
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

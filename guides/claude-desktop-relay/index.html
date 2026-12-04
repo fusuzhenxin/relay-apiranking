@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude 桌面端怎么接中转站？第三方 API 配置教程 | API Ranking</title>
+<meta name="description" content="先看结论：附找不到聊天、模型列不出来、401 / 404、长对话断开、启动失败怎么排查，以及为什么接不了 DeepSeek 等非 Claude 模型。Claude 桌面端不登录官方账号、不买订阅也能用：打开开发者模式，在「第三方推理」里填中转站的 Anthropic 格式地址和 Key 就能接，但不是每家中转站都支持。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude 桌面端怎么接中转站？第三方 API 配置教程 | API Ranking">
+<meta property="og:description" content="先看结论：附找不到聊天、模型列不出来、401 / 404、长对话断开、启动失败怎么排查，以及为什么接不了 DeepSeek 等非 Claude 模型。Claude 桌面端不登录官方账号、不买订阅也能用：打开开发者模式，在「第三方推理」里填中转站的 Anthropic 格式地址和 Key 就能接，但不是每家中转站都支持。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 桌面端怎么接中转站？第三方 API 配置教程 | API Ranking">
+<meta name="twitter:description" content="先看结论：附找不到聊天、模型列不出来、401 / 404、长对话断开、启动失败怎么排查，以及为什么接不了 DeepSeek 等非 Claude 模型。Claude 桌面端不登录官方账号、不买订阅也能用：打开开发者模式，在「第三方推理」里填中转站的 Anthropic 格式地址和 Key 就能接，但不是每家中转站都支持。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude 桌面端怎么接中转站？第三方 API 配置教程",
+      "description": "Claude 桌面端第三方推理（Gateway）模式接入 API 中转站的步骤、模型配置与常见报错排查",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-13",
+      "dateModified": "2026-10-13",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/claude-desktop-relay"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude 桌面端怎么接中转站", "item": "https://www.apiranking.top/guides/claude-desktop-relay"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Claude 桌面端能接 DeepSeek 等国产模型吗？","acceptedAnswer":{"@type":"Answer","text":"基本不能。桌面端的第三方推理入口是给 Claude 模型用的，填非 Claude 的模型名会被校验拦下，提示不是 Anthropic 模型。网上改名绕过的办法，桌面端一更新就可能失效。想用国产模型，换一个支持自定义模型的聊天客户端更省事。"}},
+        {"@type":"Question","name":"不登录 Anthropic 账号用桌面端，会被封号吗？","acceptedAnswer":{"@type":"Answer","text":"这种用法不登录你的个人 Claude 账号，所以没有个人账号可封。但中转站自己的上游也可能被停，表现是这家站一阵子报错、用不了，所以要挑连得稳的站，余额别一次充太多。"}},
+        {"@type":"Question","name":"Claude 桌面端怎么设置中文？","acceptedAnswer":{"@type":"Answer","text":"在设置里找 Language，列表里有简体或繁体中文就直接选。没有的话，先把桌面端升到最新版再看；官方帮助中心目前没有承诺中文界面一定会出现。"}},
+        {"@type":"Question","name":"配好了，为什么找不到聊天（Chat）？","acceptedAnswer":{"@type":"Answer","text":"第三方推理模式下聊天默认是关的，回配置窗口，在侧栏 Chat 那一组把 Allow Chat 打开就有。11 月 10 日起改成 Chat 和 Cowork 合一的界面后，就不再有单独的聊天标签。"}},
+        {"@type":"Question","name":"接中转之后，还需要买 Claude Pro 或 Max 订阅吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。第三方推理模式按 token 计费，钱由你接的中转站从余额里扣，和 Claude 官方订阅无关。不买订阅不等于免费，用多少扣多少。"}},
+        {"@type":"Question","name":"桌面端里的 Claude Code 怎么接中转？","acceptedAnswer":{"@type":"Answer","text":"跟着桌面端的第三方推理配置走，配好之后 Code 标签页一起生效。它不读命令行版用的 ANTHROPIC_BASE_URL 环境变量和 settings.json 里的地址，所以在那边改是没用的。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-desktop-relay/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-desktop-relay/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Claude 桌面端怎么接中转站</h1>
+    <p>不登录官方账号、不买订阅，填上中转站的地址和 Key 就能用</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li><strong>能接。</strong>Claude 桌面端自带「第三方推理」模式，填中转站的地址和 Key，不用登录 Anthropic 账号，也不用买 Pro / Max。</li>
+      <li>前提是中转站提供 <strong>Anthropic 格式</strong>的 Claude 接口（就是给 Claude Code 用的那个地址）。只有 OpenAI 格式地址的站，这里接不上。</li>
+      <li>只能用 <strong>Claude 模型</strong>，DeepSeek 这类国产模型会被桌面端拦下。</li>
+      <li>不买订阅不等于免费：按用量从中转站余额里扣。挑站看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>，接好后 <a href="../../verify-yourself/index.html">测一下是不是真 Claude</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、配置步骤</h2>
+
+  <p>先从中转站后台抄下两样东西：<strong>Anthropic 格式的 API 地址</strong>和 <strong>API Key</strong>。然后在桌面端里：</p>
+
+  <ol>
+    <li><strong>打开开发者模式</strong>：macOS 在顶部菜单栏，Windows 在登录页左上角的 ☰ 菜单，依次点 Help → Troubleshooting → Enable Developer Mode。</li>
+    <li><strong>打开配置窗口</strong>：菜单里多出一个 Developer，点 Developer → Configure Third-Party Inference…</li>
+    <li><strong>选网关</strong>：Inference provider 选 <strong>Gateway</strong>。</li>
+    <li><strong>填地址和 Key</strong>：
+      <ul>
+        <li>Gateway base URL：填中转站的 Anthropic 格式地址，<strong>原样照抄，别自己加 <code>/v1/messages</code></strong>。</li>
+        <li>Gateway API key：填中转站给的 API Key，完整复制，别多一个空格。</li>
+        <li>Gateway auth scheme：先用默认的 Bearer；中转站文档写明要 <code>x-api-key</code> 时再换。</li>
+      </ul>
+    </li>
+    <li><strong>先测再存</strong>：配置窗口能直接测连接，通了再点 Apply Changes，接着点 Save &amp; Restart，桌面端会自己重启。登录页会多出一个不登录 Anthropic、直接进入的选项，选它。</li>
+  </ol>
+
+  <p>配好后默认能用的是 <strong>Cowork 和 Code</strong>。<strong>聊天（Chat）默认是关的</strong>，配通了却找不到聊天标签很正常：回配置窗口，在侧栏 Chat 那一组把 Allow Chat 打开就有。另外，官方说 11 月 10 日起第三方推理模式会统一改成 Chat 和 Cowork 合在一起的界面，到时不再有单独的聊天标签。</p>
+  <p>想换回官方账号：退出登录回到登录页，选用 Anthropic 账号登录。</p>
+
+  <h2 style="margin-top:36px;">二、模型列表出不来怎么办</h2>
+
+  <p>中转站支持模型列表接口的话，桌面端会自动列出站里的模型，<strong>只显示名字一看就是 Claude 的那些</strong>。</p>
+  <p>一个都没列出来，不代表接不通：在配置窗口的模型列表里<strong>手动填模型名</strong>，名字照中转站给的抄，比如站里叫 <code>claude-sonnet-5-5</code> 就填这个，一个字都别改。列表里第一个是默认模型。</p>
+
+  <h2 style="margin-top:36px;">三、报错怎么排查</h2>
+
+  <p>先在配置窗口点测试连接：测不通，查地址、Key、认证方式和余额；测得通但 Cowork 起不来，看下面「打不开、启动失败」；长对话中途断开，看表里 504 那一行。</p>
+
+  <table>
+    <thead><tr><th>看到的</th><th>先查什么</th></tr></thead>
+    <tbody>
+      <tr><td>401 / 402 / 403</td><td>Key 抄错、过期，或者中转站余额用完；中转站要求 <code>x-api-key</code> 的话，auth scheme 换过来</td></tr>
+      <tr><td>提示地址必须是 https</td><td>远程地址只能用 <code>https://</code>，换成站方给的 https 地址</td></tr>
+      <tr><td>404</td><td>地址多了或少了一层 <code>/v1</code>：照后台原样填，别自己加；还是 404，问站方 Anthropic 格式地址要不要带 <code>/v1</code></td></tr>
+      <tr><td>提示不是 Anthropic 模型</td><td>填了非 Claude 的模型名，换成站里的 Claude 模型</td></tr>
+      <tr><td>余额不足 / 额度用完</td><td>去中转站后台充值或换分组</td></tr>
+      <tr><td>Code 或 Cowork 干活时报错、卡住</td><td>先记下报错原文。连接测试能通、简单对话也正常，多半是中转站对流式输出或工具调用支持不全，换一家试</td></tr>
+      <tr><td>长对话做到一半断掉，504 / 524 或超时</td><td>对话太长时桌面端会先让模型总结一遍再继续，这一下耗时长，中转站或它前面的代理等不及就断了。临时开新会话，把必要结论带过去；反复出现就请站方查超时设置，或换一家</td></tr>
+      <tr><td>Your context window is full / This conversation is too long to continue</td><td>多半也是总结那一步失败了，原因同上。临时开新会话，只带必要信息</td></tr>
+      <tr><td>Code 抓网页报 Unable to verify if domain … is safe to fetch</td><td>抓网页前要先连官方的 api.anthropic.com 核验域名，连不上就报这个。中转站能连通，不代表这一步也能通</td></tr>
+      <tr><td>改了配置没变化</td><td>没完全退出；或者公司电脑有管理员下发的配置，本机改的不生效</td></tr>
+    </tbody>
+  </table>
+
+  <p>中转站还要把缓存相关的字段原样转给上游，否则缓存可能不生效、多花钱。实际有没有命中，看中转站后台的使用记录。</p>
+  <p>要找站方排查，先导一份诊断报告给他们：Help → Troubleshooting → Generate Diagnostic Report，里面的密钥会自动打码。</p>
+
+  <h3>打不开、Cowork 启动失败</h3>
+  <ul>
+    <li><strong>Cowork 的系统要求</strong>：macOS 要 14（Sonoma）及以上；Windows 要 10 的 2004 版及以上，而且要用 .msix 安装包（旧的 .exe 安装包没有 Cowork），电脑要开硬件虚拟化，Windows 还要打开「虚拟机平台」这个系统功能。</li>
+    <li><strong>第一次启动要下载 1GB 以上的组件</strong>：从 downloads.claude.ai 下载，被网络拦截或下到一半断了，就会报 Failed to start Claude's workspace 或 Host Claude Code binary not available。重启桌面端会重新下载；要保证桌面端本身能连上这个地址，只有浏览器能连不算。杀毒软件把下载的文件隔离了，也会这样。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">四、桌面端里的 Claude Code 和命令行版不一样</h2>
+
+  <p>桌面端 Code 标签页<strong>只认桌面端自己这套配置</strong>，不读命令行版用的 <code>ANTHROPIC_BASE_URL</code> 环境变量，也不读 <code>~/.claude/settings.json</code> 里的地址。在那边改了不生效，是正常的。</p>
+  <p>终端里用的命令行版 Claude Code 怎么接中转，看 <a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a>。</p>
+
+  <h2 style="margin-top:36px;">五、为什么接不了 DeepSeek</h2>
+
+  <p>这个入口是给 Claude 模型准备的，不是通用模型客户端。填非 Claude 的模型名，桌面端会提示不是 Anthropic 模型并拒绝。网上有改名绕过的办法，但桌面端一更新就可能失效，不建议折腾。想用国产模型，换个支持自定义模型的聊天客户端更省事。</p>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>不登录 Anthropic 账号用桌面端，会被封号吗？</strong></p>
+  <p>这种用法不登录你的个人 Claude 账号，所以没有个人账号可封。但中转站自己的上游也可能被停，表现是这家站一阵子报错、用不了，所以要挑连得稳的站，余额别一次充太多。</p>
+
+  <p><strong>接中转之后，还需要买 Claude Pro 或 Max 订阅吗？</strong></p>
+  <p>不需要。第三方推理模式按 token 计费，钱由你接的中转站从余额里扣，和 Claude 官方订阅无关。不买订阅不等于免费，用多少扣多少。</p>
+
+  <p><strong>Claude 桌面端怎么设置中文？</strong></p>
+  <p>在设置里找 Language，列表里有简体或繁体中文就直接选。没有的话，先把桌面端升到最新版再看；官方帮助中心目前没有承诺中文界面一定会出现。</p>
+
+  <p><strong>配好了，为什么找不到聊天（Chat）？</strong></p>
+  <p>第三方推理模式下聊天默认是关的，回配置窗口，在侧栏 Chat 那一组把 Allow Chat 打开就有。11 月 10 日起改成 Chat 和 Cowork 合一的界面后，就不再有单独的聊天标签。</p>
+
+  <p><strong>桌面端里的 Claude Code 怎么接中转？</strong></p>
+  <p>跟着桌面端的第三方推理配置走，配好之后 Code 标签页一起生效。它不读命令行版用的 <code>ANTHROPIC_BASE_URL</code> 环境变量和 <code>settings.json</code> 里的地址，所以在那边改是没用的。</p>
+
+  <p><strong>Claude 桌面端能接 DeepSeek 等国产模型吗？</strong></p>
+  <p>基本不能，原因见上面第五节。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../rankings/claude-api/index.html">Claude API 中转排行</a> → 哪家稳、哪家便宜</li>
+    <li><a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a> → 订阅额度规则与几条出路</li>
+    <li><a href="../../guides/claude-desktop-download/index.html">Claude 桌面端怎么下载安装</a> → 还没装、系统要求与安装步骤</li>
+    <li><a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a> → 官方账号被停后的处理</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

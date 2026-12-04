@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>中转站真假鉴真方法 · API 中转站掉包/降级/掺水检测体系 | API Ranking</title>
+<meta name="description" content="先看结论：30 天滚动评级，榜单不出售，本站也不经营中转。API Ranking 中转站真假鉴真方法学：每 6 小时一轮、每天 4 轮、单家每月 120 次采样，30+ 出口节点随机轮询，6 大维度（Tokenizer/Metadata/缓存/风格/CLI/价格倒推）交叉验证识别 Claude/GPT/Gemini 被中转站掉包成便宜模型、版本降级、上下文砍掉、协议伪装。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="中转站真假鉴真方法 · API 中转站掉包/降级/掺水检测体系 | API Ranking">
+<meta property="og:description" content="先看结论：30 天滚动评级，榜单不出售，本站也不经营中转。API Ranking 中转站真假鉴真方法学：每 6 小时一轮、每天 4 轮、单家每月 120 次采样，30+ 出口节点随机轮询，6 大维度（Tokenizer/Metadata/缓存/风格/CLI/价格倒推）交叉验证识别 Claude/GPT/Gemini 被中转站掉包成便宜模型、版本降级、上下文砍掉、协议伪装。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中转站真假鉴真方法 · API 中转站掉包/降级/掺水检测体系 | API Ranking">
+<meta name="twitter:description" content="先看结论：30 天滚动评级，榜单不出售，本站也不经营中转。API Ranking 中转站真假鉴真方法学：每 6 小时一轮、每天 4 轮、单家每月 120 次采样，30+ 出口节点随机轮询，6 大维度（Tokenizer/Metadata/缓存/风格/CLI/价格倒推）交叉验证识别 Claude/GPT/Gemini 被中转站掉包成便宜模型、版本降级、上下文砍掉、协议伪装。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "API Ranking",
+  "alternateName": "AI API 中转站排行榜",
+  "url": "https://www.apiranking.top",
+  "description": "独立评测 AI API 中转站服务商，对比价格、稳定性、模型掉包/降级风险",
+  "inLanguage": "zh-CN"}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/methodology/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/methodology/">
+</head>
+
+<body class="home-light-body" data-root="../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link ">首页</a>
+      
+      <a href="../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../price/gpt-image-2/index.html">GPT Image 2</a><a href="../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../partner/index.html" class="nav-link ">合作</a>
+      <a href="../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow">
+
+  <div class="cms-content"><!-- Hero -->
+<div style="padding:32px 0 24px; text-align:center; border-bottom:1px solid var(--border);">
+  <h1 style="font-family:var(--mono); font-size:36px; font-weight:800; line-height:1.2; margin:0 0 12px; letter-spacing:.02em;">
+    工程级<em style="font-style:normal; background:linear-gradient(90deg,#4f8ef7,#16a34a); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">模型验真</em>体系
+  </h1>
+  <p style="color:var(--text-2); font-size:13px; margin:0;">多维度交叉验证 · 30 天滚动评级 · 抗对抗、可复现</p>
+</div>
+
+<!-- 工程规模 dashboard：顶部立刻展示规模 -->
+<div style="margin:24px 0; padding:18px 22px; background:var(--bg-card); border-left:3px solid var(--blue); border-radius:6px;">
+  <div style="display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:12px; color:var(--text-3); flex-wrap:wrap;">
+    <span style="padding:2px 8px; background:rgba(79,142,247,.1); color:var(--blue); border-radius:3px; font-weight:600; letter-spacing:.02em;">PROBE SCALE</span>
+    <span>工程级实测规模 · 单家中转站 / 单模型</span>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+    <div style="text-align:center; padding:14px 8px; background:rgba(79,142,247,.06); border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:28px; font-weight:800; color:var(--blue); line-height:1;">6h</div>
+      <div style="font-size:11px; color:var(--text-2); margin-top:4px;">每轮间隔</div>
+    </div>
+    <div style="text-align:center; padding:14px 8px; background:rgba(79,142,247,.06); border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:28px; font-weight:800; color:var(--blue); line-height:1;">4×</div>
+      <div style="font-size:11px; color:var(--text-2); margin-top:4px;">每天轮数</div>
+    </div>
+    <div style="text-align:center; padding:14px 8px; background:rgba(79,142,247,.06); border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:28px; font-weight:800; color:var(--blue); line-height:1;">120</div>
+      <div style="font-size:11px; color:var(--text-2); margin-top:4px;">每月采样次数</div>
+    </div>
+    <div style="text-align:center; padding:14px 8px; background:rgba(79,142,247,.06); border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:28px; font-weight:800; color:var(--blue); line-height:1;">匿名</div>
+      <div style="font-size:11px; color:var(--text-2); margin-top:4px;">账号</div>
+    </div>
+  </div>
+  <p style="margin:12px 0 0; font-size:12px; color:var(--text-3); line-height:1.7;">
+    随机时段触发（避免被预测）· 每轮独立题库抽样 · <strong style="color:var(--text-2);">累积 5 轮后才进入正式评级序列</strong>，单次结果不出评级
+  </p>
+</div>
+
+<!-- 评级档位（4 色色块） -->
+<div style="margin:32px 0 24px;">
+  <div style="text-align:center; margin-bottom:14px;">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:6px;">V E R D I C T</div>
+    <h2 style="margin:0; font-size:22px; font-weight:700;">怎么读评级</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+    <div style="padding:16px 14px; background:rgba(22,163,74,.06); border-left:3px solid #16a34a; border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:22px; font-weight:800; color:#16a34a; line-height:1; margin-bottom:4px;">≥ 80</div>
+      <div style="font-size:13px; font-weight:600; color:var(--text-1); margin-bottom:6px;">✓ 通过检测</div>
+      <div style="font-size:11px; line-height:1.6; color:var(--text-2);">多维度交叉验证通过，高度可信真接入官方模型</div>
+    </div>
+    <div style="padding:16px 14px; background:rgba(245,158,11,.06); border-left:3px solid #f59e0b; border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:22px; font-weight:800; color:#f59e0b; line-height:1; margin-bottom:4px;">50-79</div>
+      <div style="font-size:13px; font-weight:600; color:var(--text-1); margin-bottom:6px;">⚠ 检测存疑</div>
+      <div style="font-size:11px; line-height:1.6; color:var(--text-2);">信号不一致或部分失分，需更多采样消除噪声</div>
+    </div>
+    <div style="padding:16px 14px; background:rgba(229,57,53,.06); border-left:3px solid #e53935; border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:22px; font-weight:800; color:#e53935; line-height:1; margin-bottom:4px;">&lt; 50</div>
+      <div style="font-size:13px; font-weight:600; color:var(--text-1); margin-bottom:6px;">✕ 未通过</div>
+      <div style="font-size:11px; line-height:1.6; color:var(--text-2);">检测结果与官方特征严重不符 / 拒绝被检测</div>
+    </div>
+    <div style="padding:16px 14px; background:rgba(107,114,128,.06); border-left:3px solid #6b7280; border-radius:6px;">
+      <div style="font-family:var(--mono); font-size:22px; font-weight:800; color:#6b7280; line-height:1; margin-bottom:4px;">—</div>
+      <div style="font-size:13px; font-weight:600; color:var(--text-1); margin-bottom:6px;">未检测</div>
+      <div style="font-size:11px; line-height:1.6; color:var(--text-2);">仅接受官方客户端 / 尚未采样；<strong>不代表掉包</strong></div>
+    </div>
+  </div>
+  <details style="margin-top:12px; font-size:12px; color:var(--text-2);">
+    <summary style="cursor:pointer; color:var(--text-2); padding:4px 0;">「未通过」的触发条件 →</summary>
+    <div style="padding:10px 14px; margin-top:6px; background:rgba(229,57,53,.06); border-left:2px solid #e53935; border-radius:4px; line-height:1.85; font-size:12px;">
+      仅在探针跑通且测到造假证据时触发（任一）：<br>
+      • protocol 7 天均值 ≤ 30（合法请求却返回非 Anthropic 错误码）<br>
+      • needle 30 天均值 &lt; 20（上下文虚标）<br>
+      • 近 7 天加权较前 7 天下降 ≥ 30 分（疑似换底）<br>
+      <span style="color:var(--text-3);">探针被大量拒绝（如仅接受 CC 客户端）→ 判「未检测」而非「未通过」，不冤枉诚实站点。</span>
+    </div>
+  </details>
+</div>
+
+<!-- 6 个评测维度 grid -->
+<div style="margin:32px 0 24px;">
+  <div style="text-align:center; margin-bottom:14px;">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:6px;">6   D I M E N S I O N S</div>
+    <h2 style="margin:0; font-size:22px; font-weight:700;">6 大评测维度</h2>
+  </div>
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+    <div style="padding:16px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+      <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+        <span style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);">01</span>
+        <strong style="font-size:14px; color:var(--text-1);">计费层指纹</strong>
+      </div>
+      <div style="font-size:12px; line-height:1.7; color:var(--text-2);">从计费侧底层数据反推后端模型家族归属</div>
+    </div>
+    <div style="padding:16px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+      <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+        <span style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);">02</span>
+        <strong style="font-size:14px; color:var(--text-1);">协议层合规</strong>
+      </div>
+      <div style="font-size:12px; line-height:1.7; color:var(--text-2);">多种边界条件下的协议合规性多点验证</div>
+    </div>
+    <div style="padding:16px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+      <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+        <span style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);">03</span>
+        <strong style="font-size:14px; color:var(--text-1);">能力上限</strong>
+      </div>
+      <div style="font-size:12px; line-height:1.7; color:var(--text-2);">资源密集型任务下的物理能力上限压测</div>
+    </div>
+    <div style="padding:16px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+      <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+        <span style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);">04</span>
+        <strong style="font-size:14px; color:var(--text-1);">版本归属</strong>
+      </div>
+      <div style="font-size:12px; line-height:1.7; color:var(--text-2);">基于时间敏感任务的实际模型版本识别</div>
+    </div>
+    <div style="padding:16px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+      <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+        <span style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);">05</span>
+        <strong style="font-size:14px; color:var(--text-1);">输出指纹</strong>
+      </div>
+      <div style="font-size:12px; line-height:1.7; color:var(--text-2);">基于统计语言模型的输出来源识别</div>
+    </div>
+    <div style="padding:16px 14px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+      <div style="display:flex; align-items:baseline; gap:8px; margin-bottom:8px;">
+        <span style="font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);">06</span>
+        <strong style="font-size:14px; color:var(--text-1);">响应链路特征</strong>
+      </div>
+      <div style="font-size:12px; line-height:1.7; color:var(--text-2);">响应链路各层的结构化特征聚合分析</div>
+    </div>
+  </div>
+</div>
+
+<!-- 每轮 6 步流程（横向 stepper） -->
+<div style="margin:32px 0 24px;">
+  <div style="text-align:center; margin-bottom:14px;">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:6px;">P I P E L I N E</div>
+    <h2 style="margin:0; font-size:22px; font-weight:700;">每轮 6 步流程</h2>
+  </div>
+  <div style="padding:20px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+    <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:8px; position:relative;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:20px; font-weight:800; color:var(--blue); line-height:1;">01</div>
+        <div style="font-size:12px; font-weight:600; color:var(--text-1); margin-top:6px;">交叉抽样</div>
+        <div style="font-size:11px; color:var(--text-3); line-height:1.5; margin-top:4px;">多维度题库 · 14 天冷却</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:20px; font-weight:800; color:var(--blue); line-height:1;">02</div>
+        <div style="font-size:12px; font-weight:600; color:var(--text-1); margin-top:6px;">协议压测</div>
+        <div style="font-size:11px; color:var(--text-3); line-height:1.5; margin-top:4px;">边界条件 · 多点验证</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:20px; font-weight:800; color:var(--blue); line-height:1;">03</div>
+        <div style="font-size:12px; font-weight:600; color:var(--text-1); margin-top:6px;">计费指纹</div>
+        <div style="font-size:11px; color:var(--text-3); line-height:1.5; margin-top:4px;">反推后端模型家族</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:20px; font-weight:800; color:var(--blue); line-height:1;">04</div>
+        <div style="font-size:12px; font-weight:600; color:var(--text-1); margin-top:6px;">能力上限</div>
+        <div style="font-size:11px; color:var(--text-3); line-height:1.5; margin-top:4px;">规格对应关系验证</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:20px; font-weight:800; color:var(--blue); line-height:1;">05</div>
+        <div style="font-size:12px; font-weight:600; color:var(--text-1); margin-top:6px;">特征聚合</div>
+        <div style="font-size:11px; color:var(--text-3); line-height:1.5; margin-top:4px;">多层统计 + 结构化</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:20px; font-weight:800; color:var(--blue); line-height:1;">06</div>
+        <div style="font-size:12px; font-weight:600; color:var(--text-1); margin-top:6px;">评分入库</div>
+        <div style="font-size:11px; color:var(--text-3); line-height:1.5; margin-top:4px;">30 天滚动评级</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 这套方法在测什么 + 学术背书（合并卡片） -->
+<div style="margin:32px 0 14px; padding:22px 26px; background:var(--bg-card); border-left:4px solid #e53935; border-radius:6px;">
+  <div style="display:flex; align-items:baseline; gap:10px; margin-bottom:12px;">
+    <span style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em;">T A R G E T</span>
+    <h2 style="margin:0; font-size:18px; font-weight:700;">这套方法在测什么</h2>
+  </div>
+  <p style="font-size:14px; line-height:1.8; color:var(--text-1); margin:0 0 12px;">
+    核心目标：识别<strong style="color:#e53935;">「模型掉包/降级」</strong>——中转站宣称提供 Claude / GPT / Gemini 等高价模型 API、按官方价收费，底层却替换为便宜模型（GPT-3.5 / GPT-4o-mini / Qwen / DeepSeek 等）。具体题目内容保密，但<strong style="color:var(--text-1);">方法学完全可验证</strong>。
+  </p>
+  <div style="margin-top:14px; padding:12px 14px; background:var(--bg-hover); border-radius:5px; font-size:12px; color:var(--text-3); line-height:1.85;">
+    <strong style="color:var(--text-2);">学术背书：</strong>该问题学界已系统化确认并命名为<strong style="color:var(--text-2);">「影子 API 的虚假模型声明」(Shadow API deceptive model claims)</strong>：
+    <ul style="margin:6px 0 0; padding-left:20px;">
+      <li><em>Real Money, Fake Models</em>（首个系统审计「官方 API vs 影子 API」模型真伪研究）· <a href="https://arxiv.org/abs/2603.01919" target="_blank" rel="noopener nofollow" style="color:#e53935;">arXiv:2603.01919 ↗</a></li>
+      <li><em>LLMmap: Fingerprinting for Large Language Models</em>（USENIX Security 2025）—— 黑盒指纹方法学</li>
+    </ul>
+    <div style="margin-top:6px;">本站独立实现、不隶属上述研究；引用仅说明该问题真实存在、检测方法有公开学术基础。</div>
+  </div>
+</div>
+
+<!-- 可靠性 + 法律 -->
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0;">
+  <div style="padding:18px 20px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:8px;">I N D E P E N D E N C E</div>
+    <h3 style="margin:0 0 8px; font-size:14px; font-weight:700;">独立立场 + 纠错机制</h3>
+    <p style="font-size:12px; line-height:1.7; color:var(--text-2); margin:0;">
+      由独立团队运营，评级仅基于客观检测数据与公开方法学。<strong style="color:var(--text-1);">商业合作不影响检测过程、评级结果与方法学迭代</strong>。用户反馈作为优先信号纳入下一轮检测。
+    </p>
+  </div>
+  <div style="padding:18px 20px; background:var(--bg-card); border:1px solid var(--border); border-radius:6px;">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--text-3); letter-spacing:.2em; margin-bottom:8px;">D I S C L A I M E R</div>
+    <h3 style="margin:0 0 8px; font-size:14px; font-weight:700;">法律与免责</h3>
+    <p style="font-size:12px; line-height:1.7; color:var(--text-2); margin:0;">
+      评级基于随机时间、随机 IP 下的多维度采样推断，<strong style="color:var(--text-1);">仅反映检测时点观察</strong>。是独立第三方测评结论，<strong style="color:var(--text-1);">不构成法律认定</strong>。如有异议请通过申诉通道联系。
+    </p>
+  </div>
+</div>
+</div>
+
+  
+  <section class="guide-cta-panel">
+    <div class="guide-cta-title">回到实战</div>
+    <div class="guide-cta-grid">
+      <a href="../verify-yourself/index.html" class="guide-cta-card guide-cta-primary">
+        <div class="guide-cta-card-title">用自己的 key 跑一次验真</div>
+        <div class="guide-cta-card-desc">当场判定真假 · 不存 key 不写库</div>
+      </a>
+      <a href="../rankings/claude-api/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">Claude API 排行</div>
+        <div class="guide-cta-card-desc">多渠道实测 · 真假验证 · 价格分档</div>
+      </a>
+      <a href="../rankings/gpt-api/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">GPT API 排行</div>
+        <div class="guide-cta-card-desc">GPT-5.5 验真 + 横向比价</div>
+      </a>
+      <a href="../rankings/gemini-api/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">Gemini API 排行</div>
+        <div class="guide-cta-card-desc">Gemini 3.1 Pro 验真 + 比价</div>
+      </a>
+    </div>
+  </section>
+
+  
+  <details class="trust-tldr">
+    <summary><strong>30 秒看清我们怎么干的</strong></summary>
+    <ul>
+      <li><strong>独立第三方</strong>，不卖中转站、不接付费排名、不掺水排名</li>
+      <li><strong>每 6 小时自动调用所有收录站接口</strong>，实测可达性 + 模型真假</li>
+      <li><strong>多维交叉验证</strong>：Tokenizer 指纹 / 协议差异 / metadata / 风格特征 / CLI 兼容性</li>
+      <li>识别 Claude/GPT/Gemini 模型被掉包成便宜模型、版本降级、上下文砍掉</li>
+      <li>不可达站点详情页返回 410 Gone（被 AI 引用时无效链接自动从列表移除）</li>
+      <li>验证方法详细原理见上文；自己想测可去 <a href="../verify-yourself/index.html">真假自测工具 →</a></li>
+    </ul>
+  </details>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

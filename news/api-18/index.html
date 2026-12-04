@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>API中转站常见问题汇总：超时、转发失败怎么排查 - API Ranking</title>
+<meta name="description" content="先看结论： 一、 转发失败（如 404、502）排查 1. 路由配置不。API中转站 （API网关）常见的“超时”与“转发失败”问题，通常由网络、配置、服务状态或网关中间件本身引起。排查时建议遵循“由外到内、由网络到代码”的递进逻辑，具体排查路径如下。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="API中转站常见问题汇总：超时、转发失败怎么排查 - API Ranking">
+<meta property="og:description" content="先看结论： 一、 转发失败（如 404、502）排查 1. 路由配置不。API中转站 （API网关）常见的“超时”与“转发失败”问题，通常由网络、配置、服务状态或网关中间件本身引起。排查时建议遵循“由外到内、由网络到代码”的递进逻辑，具体排查路径如下。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API中转站常见问题汇总：超时、转发失败怎么排查 - API Ranking">
+<meta name="twitter:description" content="先看结论： 一、 转发失败（如 404、502）排查 1. 路由配置不。API中转站 （API网关）常见的“超时”与“转发失败”问题，通常由网络、配置、服务状态或网关中间件本身引起。排查时建议遵循“由外到内、由网络到代码”的递进逻辑，具体排查路径如下。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "API\u4e2d\u8f6c\u7ad9\u5e38\u89c1\u95ee\u9898\u6c47\u603b\uff1a\u8d85\u65f6\u3001\u8f6c\u53d1\u5931\u8d25\u600e\u4e48\u6392\u67e5",
+  "datePublished": "2026-08-25T22:39:00+08:00",
+  "dateModified": "2026-08-25T22:39:48+08:00",
+  
+  
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.apiranking.top/news/api-18"},
+  "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"}
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../static/css/news.css">
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/news/api-18/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/news/api-18/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link active">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="news-wrap">
+  <div class="news-crumb">
+    <a href="../../index.html">首页</a> › <a href="../../news/index.html">AI 新闻</a>
+  </div>
+
+  <div class="news-layout">
+    <div class="news-main">
+      <article class="news-article">
+        <h1>API中转站常见问题汇总：超时、转发失败怎么排查</h1>
+        <div class="news-article-meta">2026-08-25 22:39</div>
+        <div class="news-body"><p style="text-align: start;"><a href="/relay-apiranking/" target="_blank" rel="noopener">API中转站</a>（API网关）常见的“超时”与“转发失败”问题，通常由网络、配置、服务状态或网关中间件本身引起。排查时建议遵循“由外到内、由网络到代码”的递进逻辑，具体排查路径如下：</p><p style="text-align: start;"><strong>一、 转发失败（如 404、502）排查</strong></p><p style="text-align: start;"><strong>1. 路由配置不匹配（常见 404）</strong></p><ul><li style="text-align: start;"><strong>排查点</strong>：检查网关（如 Ocelot）的 <span style="background-color: rgb(247, 247, 247);"><code>UpstreamPathTemplate</code></span> 与客户端实际请求路径是否完全匹配（注意大小写、前导斜杠、版本前缀是否遗漏）。</li><li style="text-align: start;"><strong>排查点</strong>：检查 <span style="background-color: rgb(247, 247, 247);"><code>DownstreamPathTemplate</code></span> 与下游服务（微服务）的实际接口路径是否完全一致（包括前导斜杠和路由特性）。</li><li style="text-align: start;"><strong>排查点</strong>：检查是否存在路由冲突（如多个路由配置了相同的上游路径，仅第一个生效，后续被忽略）。</li></ul><p style="text-align: start;"><strong>2. 下游服务不可达（常见 502）</strong></p><ul><li style="text-align: start;"><strong>排查点</strong>：检查 <span style="background-color: rgb(247, 247, 247);"><code>DownstreamHost</code></span> 和 <span style="background-color: rgb(247, 247, 247);"><code>DownstreamPort</code></span> 配置是否正确（注意：Docker 容器部署时，Host 应使用容器内服务名而非 <span style="background-color: rgb(247, 247, 247);"><code>localhost</code></span>；IIS 托管时注意子应用路径影响）。</li><li style="text-align: start;"><strong>排查点</strong>：检查下游服务是否正常运行、是否监听了正确的 IP（如是否只监听了 <span style="background-color: rgb(247, 247, 247);"><code>127.0.0.1</code></span> 导致外部无法访问）和端口。</li><li style="text-align: start;"><strong>排查点</strong>：检查网络连通性，通过 <span style="background-color: rgb(247, 247, 247);"><code>telnet host port</code></span> 或 <span style="background-color: rgb(247, 247, 247);"><code>curl</code></span> 直接访问下游服务，确认是否存在防火墙拦截或 DNS 解析失败。</li></ul><p style="text-align: start;"><strong>3. 协议或证书问题（常见 502）</strong></p><ul><li style="text-align: start;"><strong>排查点</strong>：检查 <span style="background-color: rgb(247, 247, 247);"><code>DownstreamScheme</code></span> 配置（HTTP/HTTPS）是否与下游服务实际协议一致。若为 HTTPS，需确认下游服务的证书信任链是否完整。</li></ul><p style="text-align: start;"><strong>二、 超时（如 504）排查</strong></p><p style="text-align: start;"><strong>1. 下游服务响应慢或阻塞</strong></p><ul><li style="text-align: start;"><strong>排查点</strong>：直接通过 <span style="background-color: rgb(247, 247, 247);"><code>curl</code></span> 或 Postman 测试下游服务接口的响应时间，确认是否因下游服务负载过高、代码逻辑阻塞或数据库慢查询导致响应超时。</li><li style="text-align: start;"><strong>排查点</strong>：检查下游服务是否触发了网关的限流（RateLimit）或熔断机制，导致请求被提前拦截。</li></ul><p style="text-align: start;"><strong>2. 网络延迟或网关配置超时</strong></p><ul><li style="text-align: start;"><strong>排查点</strong>：检查网关的超时（Timeout）或 QoS 配置是否设置过短，无法适应下游服务的实际响应时间，需根据实际网络情况调整配置。</li></ul><p style="text-align: start;"><strong>三、 通用排查与定位方法</strong></p><p style="text-align: start;"><strong>1. 查看网关日志</strong></p><ul><li style="text-align: start;">开启网关的详细日志（如 Ocelot 的日志输出），查看日志中记录的“原始请求路径”、“匹配的路由名称”、“构造的下游请求 URL”以及“HTTP 调用结果状态码”，这是定位转发失败原因最直接的依据。</li></ul><p style="text-align: start;"><strong>2. 分段测试与抓包</strong></p><ul><li style="text-align: start;"><strong>分段测试</strong>：先直接访问下游服务验证其可用性，再访问网关，通过对比结果缩小问题范围。</li><li style="text-align: start;"><strong>抓包分析</strong>：使用 Fiddler 或 Wireshark 抓包，分析请求在网关与下游服务之间的实际流向，排查网络层异常。</li></ul><p style="text-align: start;"><strong>3. 服务发现与负载均衡排查（适用于微服务架构）</strong></p><ul><li style="text-align: start;">若网关集成了 Consul、Eureka 等服务发现，需检查服务健康检查是否失败导致实例被剔除，或检查负载均衡策略是否将请求转发到了不可用的节点。</li></ul></div>
+      </article>
+      <div class="news-back"><a href="../../news/index.html">← 返回AI 新闻</a></div>
+    </div>
+
+    
+    <aside class="news-side">
+      <div class="news-side-card">
+        <div class="news-side-title">推荐文章</div>
+        
+        <a class="news-side-item" href="../../news/api-41/index.html">
+          <div class="t">多应用共用模型接口，API 中转站满足权限隔离与分发需求</div>
+          <div class="d">2026-10-08</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-40/index.html">
+          <div class="t">不想重复开发适配层，API 中转站满足快速接入需求</div>
+          <div class="d">2026-10-08</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/ai-api-4/index.html">
+          <div class="t">AI 中转站部署实操：自建 API 网关，统一管理多模型调用</div>
+          <div class="d">2026-10-05</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/ai-401/index.html">
+          <div class="t">AI 中转站常见报错排查：超时、401、速率限制解决办法</div>
+          <div class="d">2026-10-05</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-39/index.html">
+          <div class="t">为什么开发者都在用API中转站？相比直连接口优势在哪？</div>
+          <div class="d">2026-10-02</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-38/index.html">
+          <div class="t">API中转站靠谱吗？暗藏的灰产风险与避坑要点有哪些？</div>
+          <div class="d">2026-10-02</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-37/index.html">
+          <div class="t">什么是API中转站？核心作用与底层原理一次性讲透</div>
+          <div class="d">2026-10-02</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-36/index.html">
+          <div class="t">API 中转站和反向代理的区别，一篇文章讲清楚</div>
+          <div class="d">2026-09-28</div>
+        </a>
+        
+      </div>
+    </aside>
+    
+  </div>
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

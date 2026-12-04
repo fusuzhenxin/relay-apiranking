@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>API 中转站是什么？接口转发、代理调试完整详解 - API Ranking</title>
+<meta name="description" content="先看结论：将用户的请求转发到对应的目标 API，并将结果返回给用户，相当于用户。API 中转站（API Proxy / API Gateway）是介于客户端（用户应用）与目标 API 服务（如大模型官方 API）之间的中间层代理服务。它通过统一的入口。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="API 中转站是什么？接口转发、代理调试完整详解 - API Ranking">
+<meta property="og:description" content="先看结论：将用户的请求转发到对应的目标 API，并将结果返回给用户，相当于用户。API 中转站（API Proxy / API Gateway）是介于客户端（用户应用）与目标 API 服务（如大模型官方 API）之间的中间层代理服务。它通过统一的入口。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API 中转站是什么？接口转发、代理调试完整详解 - API Ranking">
+<meta name="twitter:description" content="先看结论：将用户的请求转发到对应的目标 API，并将结果返回给用户，相当于用户。API 中转站（API Proxy / API Gateway）是介于客户端（用户应用）与目标 API 服务（如大模型官方 API）之间的中间层代理服务。它通过统一的入口。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "API \u4e2d\u8f6c\u7ad9\u662f\u4ec0\u4e48\uff1f\u63a5\u53e3\u8f6c\u53d1\u3001\u4ee3\u7406\u8c03\u8bd5\u5b8c\u6574\u8be6\u89e3",
+  "datePublished": "2026-08-23T00:03:00+08:00",
+  "dateModified": "2026-08-23T00:04:04+08:00",
+  
+  
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.apiranking.top/news/api-12"},
+  "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"}
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../static/css/news.css">
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/news/api-12/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/news/api-12/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link active">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="news-wrap">
+  <div class="news-crumb">
+    <a href="../../index.html">首页</a> › <a href="../../news/index.html">AI 新闻</a>
+  </div>
+
+  <div class="news-layout">
+    <div class="news-main">
+      <article class="news-article">
+        <h1>API 中转站是什么？接口转发、代理调试完整详解</h1>
+        <div class="news-article-meta">2026-08-23 00:03</div>
+        <div class="news-body"><p>API 中转站（API Proxy / API Gateway）是介于客户端（用户应用）与目标 API 服务（如大模型官方 API）之间的中间层代理服务。它通过统一的入口，将用户的请求转发到对应的目标 API，并将结果返回给用户，相当于用户与目标 API 之间的“智能翻译”和“路由器”。一、 核心作用与解决痛点</p><p>1.统一接口与简化管理：将多家 API（如 OpenAI、Claude、Gemini 等）统一封装成标准的 OpenAI 兼容格式，开发者只需维护一个接口地址（Base URL）和密钥（API Key），无需分别对接各官方 API，降低了多模型调用的管理成本。</p><p>2.解决访问与网络限制：提供网络加速（如解决国内访问海外 API 的延迟和不稳定问题），并绕过部分官方 API 的地域限制或复杂的支付门槛（如海外信用卡）。</p><p>3.成本优化与计费统一：中转站批量采购官方 API 额度，提供按量计费或更低的折扣，并统一结算，降低开发者的调用成本。</p><p>4.功能增强与格式转换：提供请求/响应格式转换、限流熔断、错误重试、日志记录等附加功能，提升接口的稳定性和易用性。二、 工作原理与数据流</p><p>1.请求接收：客户端向中转站发送请求（携带 API Key 和请求参数）。</p><p>2.鉴权与转换：中转站验证用户权限，并将请求格式转换为目标 API 所需的格式（如添加目标 API 的认证头）。</p><p>3.请求转发：中转站通过优化后的网络，将请求转发至目标 API 服务器。</p><p>4.响应接收与返回：中转站接收目标 API 的响应，进行格式转换（如将非标准响应转换为标准格式）后，返回给客户端。三、 适用场景</p><p>1.多模型混合调用：需要同时调用多个大模型（如 A/B 测试、降级兜底）的 AI 应用开发。</p><p>2.个人开发者与小团队：缺乏大模型官方 API 的支付渠道（如无海外信用卡）或需要降低调用成本。</p><p>3.企业级应用：需要统一管理 API 密钥、实现接口限流、日志审计，或需要对接国内无法直接访问的海外模型。四、 潜在风险与避坑指南</p><p>1.数据泄露风险：中转站作为中间层，能获取用户的请求（Prompt）和返回（Completion）数据，存在隐私泄露或数据被用于模型训练的风险。敏感业务建议使用官方直连。</p><p>2.模型降级与失真：部分非正规中转站为压缩成本，可能将高价模型替换为低配模型，导致输出质量下降，或通过“倍率”限制上下文窗口。</p><p>3.服务稳定性风险：部分灰产中转站通过逆向破解或共享账号池提供接口，极易被官方封禁，导致服务突然中断、账号被封或预付款打水漂。</p><p>4.合规与法律风险：部分中转站使用盗刷或违规获取的 Token，使用此类服务可能导致用户 IP 被官方列入黑名单，甚至面临法律风险。建议：选择中转站时，应优先考察平台的合规资质、数据加密机制、模型对接来源及用户口碑，避免使用无资质、低价引流的“三无”平台。</p></div>
+      </article>
+      <div class="news-back"><a href="../../news/index.html">← 返回AI 新闻</a></div>
+    </div>
+
+    
+    <aside class="news-side">
+      <div class="news-side-card">
+        <div class="news-side-title">推荐文章</div>
+        
+        <a class="news-side-item" href="../../news/api-41/index.html">
+          <div class="t">多应用共用模型接口，API 中转站满足权限隔离与分发需求</div>
+          <div class="d">2026-10-08</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-40/index.html">
+          <div class="t">不想重复开发适配层，API 中转站满足快速接入需求</div>
+          <div class="d">2026-10-08</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/ai-api-4/index.html">
+          <div class="t">AI 中转站部署实操：自建 API 网关，统一管理多模型调用</div>
+          <div class="d">2026-10-05</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/ai-401/index.html">
+          <div class="t">AI 中转站常见报错排查：超时、401、速率限制解决办法</div>
+          <div class="d">2026-10-05</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-39/index.html">
+          <div class="t">为什么开发者都在用API中转站？相比直连接口优势在哪？</div>
+          <div class="d">2026-10-02</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-38/index.html">
+          <div class="t">API中转站靠谱吗？暗藏的灰产风险与避坑要点有哪些？</div>
+          <div class="d">2026-10-02</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-37/index.html">
+          <div class="t">什么是API中转站？核心作用与底层原理一次性讲透</div>
+          <div class="d">2026-10-02</div>
+        </a>
+        
+        <a class="news-side-item" href="../../news/api-36/index.html">
+          <div class="t">API 中转站和反向代理的区别，一篇文章讲清楚</div>
+          <div class="d">2026-09-28</div>
+        </a>
+        
+      </div>
+    </aside>
+    
+  </div>
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

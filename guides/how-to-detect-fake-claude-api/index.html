@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>怎么判断买的 Claude API 是不是真的——中转站掉包/降级识别完全指南 | API Ranking</title>
+<meta name="description" content="先看结论：附一键自测真假工具入口，充值前后都能快速验证拿到的是不是真模型，避免花真钱买到假货。买的 Claude API 怀疑被中转站掉包/降级（偷换成 GPT、便宜模型或旧版本）？这份指南讲清掉包/降级的 5 种常见形态、如何用自己的 key 做 5 步零成本手动自查、每一步该看什么信号，以及为什么必须实测复核而不能只看官网宣传。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="怎么判断买的 Claude API 是不是真的——中转站掉包/降级识别完全指南 | API Ranking">
+<meta property="og:description" content="先看结论：附一键自测真假工具入口，充值前后都能快速验证拿到的是不是真模型，避免花真钱买到假货。买的 Claude API 怀疑被中转站掉包/降级（偷换成 GPT、便宜模型或旧版本）？这份指南讲清掉包/降级的 5 种常见形态、如何用自己的 key 做 5 步零成本手动自查、每一步该看什么信号，以及为什么必须实测复核而不能只看官网宣传。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="怎么判断买的 Claude API 是不是真的——中转站掉包/降级识别完全指南 | API Ranking">
+<meta name="twitter:description" content="先看结论：附一键自测真假工具入口，充值前后都能快速验证拿到的是不是真模型，避免花真钱买到假货。买的 Claude API 怀疑被中转站掉包/降级（偷换成 GPT、便宜模型或旧版本）？这份指南讲清掉包/降级的 5 种常见形态、如何用自己的 key 做 5 步零成本手动自查、每一步该看什么信号，以及为什么必须实测复核而不能只看官网宣传。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "API Ranking",
+  "alternateName": "AI API 中转站排行榜",
+  "url": "https://www.apiranking.top",
+  "description": "独立评测 AI API 中转站服务商，对比价格、稳定性、模型掉包/降级风险",
+  "inLanguage": "zh-CN"}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/how-to-detect-fake-claude-api/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/how-to-detect-fake-claude-api/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content"><div class="page-title">
+  <h1>怎么判断买的 <em>Claude API</em> 是不是真的</h1>
+  <p>中转站掉包/降级识别完全指南 · 手动自查 + 实测复核</p>
+</div>
+
+<div class="about-card" style="margin-bottom: 24px;">
+  <div class="about-card-title">TL;DR · 最快的办法</div>
+  <div class="about-card-body" style="line-height:1.85">
+    没耐心看完的话，记两条就够：①<strong>价格低到不合常理的，基本有问题</strong>——这是这一行最硬的信号；②真要确认，<strong>用你自己的 key 实测一次</strong>最直接 →
+    <a href="../../verify-yourself/index.html" class="btn btn-primary" style="display:inline-block; margin-top:8px;">去一键自测 Claude 真假 →</a>
+    <br><br>
+    下面是想搞清楚原理、自己动手排查的人看的完整版。
+  </div>
+</div>
+
+<div class="about-card" style="margin-bottom:24px; border-left:3px solid var(--red);">
+  <div class="about-card-title" style="color:var(--red);">⚠ 你买的，可能根本不是它 · 独立研究实测</div>
+  <div class="about-card-body">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:4px 0 12px;">
+      <div style="text-align:center; padding:12px; background:var(--red-dim); border-radius:6px;">
+        <div style="font-family:var(--mono); font-size:22px; font-weight:700; color:var(--red);">45.83%</div>
+        <div style="font-size:11px; color:var(--text-2); margin-top:4px;">24 个中转端点未通过模型身份核验</div>
+      </div>
+      <div style="text-align:center; padding:12px; background:var(--red-dim); border-radius:6px;">
+        <div style="font-family:var(--mono); font-size:22px; font-weight:700; color:var(--red);">83.82%→37%</div>
+        <div style="font-size:11px; color:var(--text-2); margin-top:4px;">声称 Gemini-2.5-flash，同题库准确率掉一半</div>
+      </div>
+      <div style="text-align:center; padding:12px; background:var(--red-dim); border-radius:6px;">
+        <div style="font-family:var(--mono); font-size:22px; font-weight:700; color:var(--red);">$14.84→$5.70</div>
+        <div style="font-size:11px; color:var(--text-2); margin-top:4px;">按 GPT-5 付费，实得 token 价值不到一半</div>
+      </div>
+      <div style="text-align:center; padding:12px; background:var(--red-dim); border-radius:6px;">
+        <div style="font-family:var(--mono); font-size:22px; font-weight:700; color:var(--red);">17 / 187</div>
+        <div style="font-size:11px; color:var(--text-2); margin-top:4px;">个中转 API 被 187 篇论文引用却查出造假</div>
+      </div>
+    </div>
+    <div style="background:var(--red-dim); border-radius:6px; padding:10px 14px; font-size:13px; line-height:1.95;">
+      <strong style="color:var(--red);">实测"换模型"对照</strong>（你点的 → 实际给你的）：<br>
+      GPT-5 → <strong>glm-4-9b-chat</strong>　｜　GPT-4o-mini → <strong>Qwen2.5-7B</strong>　｜　DeepSeek-Reasoner(思考) → <strong>给你非思考版</strong>　｜　Gemini-2.0-flash 顶包还按 <strong>7× 价</strong>收
+    </div>
+    <p style="margin:10px 0 0; font-size:12px; color:var(--text-3); line-height:1.7;">
+      来源：CISPA 亥姆霍兹信息安全中心《Real Money, Fake Models: Deceptive Model Claims in Shadow APIs》（2026，24 端点 / 17 服务实测）·
+      <a href="https://arxiv.org/abs/2603.01919" target="_blank" rel="noopener nofollow">arXiv:2603.01919</a>。模型掉包/降级是被独立学术界证实的普遍现象，不是个别倒霉。
+    </p>
+  </div>
+</div>
+
+<div class="about-card" style="margin-bottom: 24px;">
+  <div class="about-card-title">一、中转站"掉包/降级"的 5 种形态</div>
+  <div class="about-card-body" style="line-height:1.85">
+    <strong>1. 换便宜模型顶包</strong>：按 Claude 价收费，后端实际跑 GPT-4o-mini / Qwen / DeepSeek 等。回答仍然"像那么回事"，但复杂推理、长链路任务会露馅。<br>
+    <strong>2. 偷换版本</strong>：你点的是 Sonnet 4.6 / Opus 4.7，给你的是更旧更便宜的老版本——基准能力对不上。<br>
+    <strong>3. 砍上下文 / 限输出</strong>：宣称长上下文，实际偷偷截断；或压低最大输出长度省成本，长文场景明显"失忆"或被掐断。<br>
+    <strong>4. 响应字段伪装</strong>：把第三方模型的响应包装成 Anthropic 的结构（模型名、stop_reason、计费字段等），让肉眼和粗略脚本都难分。<br>
+    <strong>5. 间歇性掉包</strong>：高峰期或特定时段才换便宜后端，平时正常——所以"测一次正常"不代表一直正常。<br><br>
+    价格本身不是判据——订阅切片、IDE 免费配额等正规渠道能让真模型显著低于官方价。真正该看的是它说不说得清楚这个价格的来源；说不清楚的低价，才该按"换后端"去怀疑。<a href="../../pitfalls/index.html">避雷指南</a> 里对这套逻辑有更完整的拆解。
+  </div>
+</div>
+
+<div class="about-card" style="margin-bottom: 24px;">
+  <div class="about-card-title">二、零成本手动自查清单（5 步）</div>
+  <div class="about-card-body" style="line-height:1.85">
+    不用任何工具也能先过一遍：
+    <br><strong>① 先对价格</strong>：把它的 Claude 单价和行业普遍底价比，同时看它说不说得清楚通道来源（订阅切片/区域折扣/IDE 配额等）。<strong>价格远低于同行、又说不清楚通道来源 = 重大风险信号，先警惕</strong>——单纯价格低不算，讲得清楚成本来源的低价通常是真的，这一步性价比最高。
+    <br><strong>② 固定题对比</strong>：准备一组你熟悉的、有难度的提问，在"可信渠道"和"待测渠道"各跑一遍，比风格、详略、推理深度是否同档。
+    <br><strong>③ 长上下文针测</strong>：塞一段长文，在结尾问只有前文才答得出的细节，看是否"失忆"或被截断。
+    <br><strong>④ 时效/能力针测</strong>：问该版本应该具备、旧版/便宜模型答不好的任务，看能力是否对得上声称的版本。
+    <br><strong>⑤ 多时段重复</strong>：别只测一次——换时间、换网络多测几次，专门抓"间歇性掉包"。
+    <br><br>
+    手动法的局限：你只能看到"像不像"，看不到计费层指纹、输出统计指纹这些更难伪造的底层证据，主观、易被糊弄。
+  </div>
+</div>
+
+<div class="about-card" style="margin-bottom: 24px;">
+  <div class="about-card-title">三、用工具实测复核（补上手动测不到的）</div>
+  <div class="about-card-body" style="line-height:1.85">
+    手动起疑后，用 <a href="../../verify-yourself/index.html">Claude 真假鉴定工具</a> 拿你自己的 key 实测一次：它跑的是计费/元数据指纹、输出风格分类等<strong>不靠主观感觉、更难伪造</strong>的维度；端点只认官方客户端时还会自动用客户端方式深测。全程不存 key、不写库，<strong>用临时 key 测、测完重置即可</strong>。
+    <br><br>
+    读结果记住：单次噪声大，"未通过"是强烈疑似不是铁证、"待验证"只是当前方法测不了≠掉包/降级——换时段多测几次看趋势。方法与维度细节见 <a href="../../methodology/index.html">模型验真</a>。
+  </div>
+</div>
+
+<div class="about-card" style="margin-bottom: 24px;">
+  <div class="about-card-title">四、确认有问题后怎么办</div>
+  <div class="about-card-body" style="line-height:1.85">
+    • 别再往这家充值，尤其别充大额；<br>
+    • 换到<strong>中等价位 + 检测表现稳定</strong>的中转站——<strong>贪便宜、又说不清楚通道来源是这一行最大的雷</strong>，省下的那点钱远不够踩坑的成本；<br>
+    • 横向比价、看各家价格档与状态，回 <a href="../../index.html">中转站排行榜</a>；系统性避坑看 <a href="../../pitfalls/index.html">避雷指南</a>。
+  </div>
+</div>
+
+<div class="about-card" style="margin-bottom: 24px; border:1px solid var(--blue); background:var(--blue-dim);">
+  <div class="about-card-title" style="color:var(--blue);">下一步</div>
+  <div class="about-card-body" style="line-height:1.85">
+    与其猜，不如测一次。
+    <a href="../../verify-yourself/index.html" class="btn btn-primary" style="display:inline-block; margin-top:8px;">用你自己的 key 一键自测 Claude 真假 →</a>
+  </div>
+</div></div>
+
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

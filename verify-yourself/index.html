@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>API 中转站真假检测 · AI 中转站检测：用自己 key 测掉包/降级/降智/掺水 | API Ranking</title>
+<meta name="description" content="先看结论：API key 绝不入库、末 6 位指纹，跑完即弃。中转站检测工具：怀疑买的 Claude/GPT/Gemini API 被中转站掉包、降级、上下文砍掉、价格掺水？填自己的 base_url + 临时 key，当场跑 api中转站检测和中转站测试（Tokenizer 指纹/Metadata/缓存/风格/价格倒推），看是不是真接官方，也能做中转站降智检测。这套 api检测、ai中转站检测 识别假 Claude、版本降级、伪装协议，最新 Claude Sonnet 5.5、Opus 5.5、Fable 5.1 均已支持检测。还能在线跑扣费检测 / 缓存检测：用真实客户端连跑多轮，看有没有多扣钱、缓存有没有生效。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="API 中转站真假检测 · AI 中转站检测：用自己 key 测掉包/降级/降智/掺水 | API Ranking">
+<meta property="og:description" content="先看结论：API key 绝不入库、末 6 位指纹，跑完即弃。中转站检测工具：怀疑买的 Claude/GPT/Gemini API 被中转站掉包、降级、上下文砍掉、价格掺水？填自己的 base_url + 临时 key，当场跑 api中转站检测和中转站测试（Tokenizer 指纹/Metadata/缓存/风格/价格倒推），看是不是真接官方，也能做中转站降智检测。这套 api检测、ai中转站检测 识别假 Claude、版本降级、伪装协议，最新 Claude Sonnet 5.5、Opus 5.5、Fable 5.1 均已支持检测。还能在线跑扣费检测 / 缓存检测：用真实客户端连跑多轮，看有没有多扣钱、缓存有没有生效。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API 中转站真假检测 · AI 中转站检测：用自己 key 测掉包/降级/降智/掺水 | API Ranking">
+<meta name="twitter:description" content="先看结论：API key 绝不入库、末 6 位指纹，跑完即弃。中转站检测工具：怀疑买的 Claude/GPT/Gemini API 被中转站掉包、降级、上下文砍掉、价格掺水？填自己的 base_url + 临时 key，当场跑 api中转站检测和中转站测试（Tokenizer 指纹/Metadata/缓存/风格/价格倒推），看是不是真接官方，也能做中转站降智检测。这套 api检测、ai中转站检测 识别假 Claude、版本降级、伪装协议，最新 Claude Sonnet 5.5、Opus 5.5、Fable 5.1 均已支持检测。还能在线跑扣费检测 / 缓存检测：用真实客户端连跑多轮，看有没有多扣钱、缓存有没有生效。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.apiranking.top/verify-yourself#app",
+      "name": "Claude API 真假检测",
+      "alternateName": ["Claude 中转站掉包检测", "Claude API 在线验真工具"],
+      "url": "https://www.apiranking.top/verify-yourself",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "API Testing Tool",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript. Modern browser.",
+      "description": "怀疑买的 Claude API 被中转站掉包/降级（偷换便宜/旧模型）？填自己的 base_url + 临时 key，多维度即时检测它是否真接 Anthropic。API key 绝不入库（仅末 6 位指纹）。",
+      "inLanguage": "zh-CN",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "API Ranking",
+        "url": "https://www.apiranking.top"
+      },
+      "featureList": [
+        "Tokenizer 指纹检测：通过 token 化特征识别模型身份",
+        "Protocol 协议差异识别：分析返回包结构",
+        "Metadata 元数据分析：识别上下文窗口、stop_reason 等差异",
+        "Style 风格特征匹配：长文本输出与 Claude 官方风格对比",
+        "Claude Code CLI 兼容性检测：测试官方客户端可用性",
+        "API key 末 6 位指纹存储，原文不入库"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude API 真假检测", "item": "https://www.apiranking.top/verify-yourself"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"用这个工具会不会泄露或盗用我的 API key？","acceptedAnswer":{"@type":"Answer","text":"API key 绝不入库——后端只保留末 6 位指纹（如 ...f16f99）用于内部对账，无法被用来调用 API。其它请求元数据（base_url/检测结果/IP/UA/耗时）会匿名记录用于产品改进。verify_run 代码可审计。建议仍用临时 key 测、测完在中转站后台重置最稳妥。"}},
+        {"@type":"Question","name":"为什么同一个站测两次结果不一样？","acceptedAnswer":{"@type":"Answer","text":"单次检测有噪声——网络、随机采样、模型本身的输出波动都会影响。一次存疑很常见，不代表造假。换个时间段多测几次，看稳定趋势再下判断。"}},
+        {"@type":"Question","name":"测出未通过，是不是就 100% 证明它是假的？","acceptedAnswer":{"@type":"Answer","text":"不是。未通过是强烈疑似信号，不是法律级铁证。可能它真换了便宜模型，也可能该端点行为异常或限制了检测。结合多次结果、是否说得清楚通道来源一起判断——价格低本身不是判据。"}},
+        {"@type":"Question","name":"能测 GPT、Gemini 的真假吗?","acceptedAnswer":{"@type":"Answer","text":"已全部支持：Claude（Sonnet 5.5、Opus 5.5、Fable 5.1）、GPT-6 Astra、GPT-6.1 Sol、Gemini 4 Argon。Step 01 顶部切换 Claude / GPT / Gemini pill，对应模型用 3 道动态推理题串联看答题正确率。"}},
+        {"@type":"Question","name":"有的中转站为什么测不出来、一直显示待验证？","acceptedAnswer":{"@type":"Answer","text":"有些端点只接受 Claude Code 等官方客户端、拒绝普通 API 调用。本工具会自动尝试客户端深测；仍测不通则判待验证——这只代表当前方法测不了，不等于它掉包/降级。"}},
+        {"@type":"Question","name":"这个自测和你们排行榜上的评级是一回事吗？","acceptedAnswer":{"@type":"Answer","text":"不是。自测是你拿自己的 key 当场跑、只给你看的即时结果；排行榜评级是另一套独立检测体系。两者方法不同、互不写入。"}},
+        {"@type":"Question","name":"中转站检测 / api检测 具体检测什么？","acceptedAnswer":{"@type":"Answer","text":"这套 api中转站检测 不只看接口通不通，重点判三件事：模型是不是被掉包成便宜或旧版本、上下文是不是被砍、价格是不是掺水。ai中转站检测 靠 Tokenizer 指纹加 Metadata、缓存行为、风格、价格倒推交叉比对，一次跑完给结论。"}},
+        {"@type":"Question","name":"如何进行 API 中转站检测？","acceptedAnswer":{"@type":"Answer","text":"三步：在中转站后台找到 API 的 base_url 并新建一个临时 key；把两项填进本页表单点「开始检测」，约 40–60 秒；查看结论——结果分「检测通过 / 检测存疑 / 未通过」三档，并附逐项证据。"}},
+        {"@type":"Question","name":"中转站的缓存命中率为什么影响实际花费？","acceptedAnswer":{"@type":"Answer","text":"Anthropic 官方对命中缓存的 token 只收约 1 折，Claude Code 这类长上下文工具大部分扣费都靠 Claude 缓存省下来。如果中转站缓存没生效、缓存命中率上不去，或者对 cache 部分按全价扣，标价再低实际账单也可能更贵。本工具的「缓存行为」维度测的就是同前缀请求是否符合官方缓存特征。"}},
+        {"@type":"Question","name":"怎么检测中转站掺水？","acceptedAnswer":{"@type":"Answer","text":"填入 API 地址和临时 key 就能开始检测。系统结合 Tokenizer 指纹、模型 Metadata、缓存、回复风格和价格倒推判断 api纯度，结果分为检测通过、检测存疑、未通过。"}},
+        {"@type":"Question","name":"怎么判断中转站降智？","acceptedAnswer":{"@type":"Answer","text":"降智分两种：一种是换成便宜模型或旧版本，本页「模型真假」检测能直接查出来；另一种是模型没换，推理档位被偷偷调低，回答变快变浅。后者切到本页「降智检测」标签：用真 Codex 在同一档位连画 3 张鹈鹕，和官方同档对比思考量，约 2~8 分钟出结论。"}},
+        {"@type":"Question","name":"降智和掉包有什么区别？","acceptedAnswer":{"@type":"Answer","text":"掉包是把你买的模型换成别的模型，比如 Claude 换成便宜模型。降智范围更宽：掉包、降版本之外，还包括模型没换但推理档位被调低、思考被砍掉。掉包和降版本用本页就能测；档位被调低用本页「降智检测」标签测。"}},
+        {"@type":"Question","name":"推理档位（reasoning effort）是什么？","acceptedAnswer":{"@type":"Answer","text":"GPT、Claude 这类推理模型可以设定「想多久」，常见档位有 low、medium、high、max。档位越高回答越慢、思考 token 越多、难题做得越好，也越贵。按高档收钱、实际用低档跑，就是常说的降智。"}},
+        {"@type":"Question","name":"模型验证 / 大模型测试是什么意思？怎么测？","acceptedAnswer":{"@type":"Answer","text":"买了中转站要验的，是拿到的是不是你付钱买的那个模型、有没有被偷偷降档：在本页填自己的 base_url 和临时 key 当场测真假；怀疑模型没换但变笨了，用 中转站降智检测 对照官方参考图，GPT 还能直接在本页 降智检测 标签在线测。平时说的大模型测试是拿题库给模型跑分、比谁更强，那是模型本身的能力，可以参考厂家公布的评测，但替代不了对中转站的实测。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../static/css/main.css?v=1791792395">
+<link rel="stylesheet" href="../css/extra.css?v=20261103p">
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/verify-yourself/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/verify-yourself/">
+</head>
+
+<body class="home-light-body"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../index.html" class="nav-link ">首页</a>
+      
+      <a href="../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../price/gpt-image-2/index.html">GPT Image 2</a><a href="../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../verify-yourself/index.html" class="nav-link active">中转站在线检测</a>
+      <a href="../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../partner/index.html" class="nav-link ">合作</a>
+      <a href="../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<style>
+/* Hero 痛点行（2026-09-03 用户要「明显一点」）：浅琥珀底 + 左红边，字比原副标题大一号加粗，
+   「多付冤枉钱」红字强调；下面那行「用自己 key 当场跑」仍是弱色说明，主次分开 */
+.vy-pain { display:inline-block; margin:0 auto 10px; padding:9px 18px; text-align:left;
+  font-size:15px; font-weight:700; line-height:1.5; color:var(--text-1);
+  background:linear-gradient(90deg, rgba(229,57,53,.09), rgba(245,158,11,.10));
+  border:1px solid rgba(229,57,53,.28); border-left:4px solid #e53935; border-radius:6px; }
+.vy-pain em { font-style:normal; color:#e53935; }
+@media (max-width:520px) { .vy-pain { display:block; font-size:14px; padding:9px 12px; } }
+/* 两 tab 切换（中转站在线检测方案.md §2.2）：大分段按钮（2026-09-02 用户嫌下划线式不明显改） */
+.vy-tab-btn { flex:1; min-width:140px; padding:13px 12px; cursor:pointer;
+  font-family:var(--mono); font-size:14px; font-weight:700; color:var(--text-2);
+  background:var(--bg-card); border:1.5px solid var(--border-hi); border-radius:8px;
+  letter-spacing:.02em; transition:border-color .15s, color .15s; }
+.vy-tab-btn:hover { border-color:var(--blue); color:var(--text-1); }
+.vy-tab-btn.active { color:var(--blue); border-color:#4f8ef7;
+  background:linear-gradient(135deg, rgba(79,142,247,.13), rgba(99,102,241,.10));
+  box-shadow:0 1px 6px rgba(79,142,247,.2); }
+.vy-tab-new { display:inline-block; padding:0 6px; margin-left:6px; font-size:10px; font-weight:700;
+  letter-spacing:.06em; color:#fff; background:linear-gradient(90deg,#4f8ef7,#e53935);
+  border-radius:8px; vertical-align:2px; }
+/* 功能需求入口（方案 §2.3）：「请选择检测项」同行右侧弱色文字链，不是第三个 tab */
+.vy-want { font-size:12px; color:var(--text-3); text-decoration:none; white-space:nowrap; }
+.vy-want:hover { color:var(--blue); }
+.vy-want-panel { margin-top:12px; padding:14px 16px; border:1px dashed var(--border-hi); border-radius:8px; background:var(--bg-card); }
+.vy-want-panel .form-textarea { min-height:64px; font-size:13px; }
+.vy-want-panel .form-input { font-size:13px; }
+.vy-want-row { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+.vy-want-row .form-input { flex:1; min-width:200px; }
+.vy-want-send { padding:8px 18px; background:var(--blue); color:#fff; font-size:13px; font-weight:700; border:none; border-radius:5px; cursor:pointer; }
+.vy-want-send[disabled] { opacity:.6; cursor:default; }
+.vy-want-msg { font-size:13px; }
+</style>
+<div class="cnt-narrow">
+
+  <!-- Hero -->
+  <div style="padding:28px 0 22px; text-align:center; border-bottom:1px solid var(--border);">
+    
+    <h1 style="font-family:var(--mono); font-size:32px; font-weight:800; line-height:1.25; margin:0 0 10px; letter-spacing:.02em;">
+      中转站<em style="font-style:normal; background:linear-gradient(90deg,#4f8ef7,#e53935); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">在线检测</em>
+    </h1>
+    
+    <p class="vy-pain">
+      缓存低、扣费对不上标价，<em>你每天多付了多少冤枉钱</em>，自己都不知道
+    </p>
+    <p style="color:var(--text-3); font-size:13px; margin:0;">
+      
+      中转站掺水检测、扣费、缓存一次测清，用你自己的 key 当场跑出结果 · 已检测 <strong style="color:var(--blue);">88,920</strong> 次
+    </p>
+    <p style="margin:8px 0 0; font-size:12px;">
+      <a href="../methodology/index.html" style="color:var(--blue); text-decoration:none;">检测怎么判真假？看鉴真方法 →</a>
+    </p>
+  </div>
+
+  
+  
+  <div style="margin-bottom:16px; padding:22px 24px; background:var(--bg-card); border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:6px;">
+    <form id="vy-form" method="post" action="#" style="display:grid; gap:16px;">
+      <input type="hidden" name="hcheck_ms" value="0">
+      
+
+      
+      
+      
+      <div id="vy-fam-block">
+        <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:7px;">模型</label>
+        
+        
+        <div class="vy-fam-pills" style="display:flex; gap:8px; flex-wrap:wrap;">
+          
+          <label class="vy-pill-radio"><input type="radio" name="family" value="gpt6astra" ><span>GPT</span><em>6 Astra</em></label>
+          
+          <label class="vy-pill-radio"><input type="radio" name="family" value="gpt61sol" ><span>GPT</span><em>6.1 Sol</em></label>
+          
+        </div>
+        
+        <div class="vy-fam-pills" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          
+          <label class="vy-pill-radio"><input type="radio" name="family" value="sonnet55" checked><span>Claude</span><em>Sonnet 5.5</em></label>
+          
+          <label class="vy-pill-radio"><input type="radio" name="family" value="opus55" ><span>Claude</span><em>Opus 5.5</em></label>
+          
+          <label class="vy-pill-radio"><input type="radio" name="family" value="fable51" ><span>Claude</span><em>Fable 5.1</em></label>
+          
+        </div>
+        
+        <div class="vy-fam-pills" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+          
+          <label class="vy-pill-radio"><input type="radio" name="family" value="gemini4argon" ><span>Gemini</span><em>4 Argon</em></label>
+          
+        </div>
+        
+      </div>
+
+      
+      <div>
+        <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:6px;">请求地址</label>
+        <input name="base_url" value=""
+               placeholder="https://example.com/api/v1"
+               style="width:100%; padding:9px 12px; border:1px solid var(--border-hi); border-radius:4px; font-family:var(--mono); font-size:13px; box-sizing:border-box;">
+      </div>
+
+      
+      <div>
+        <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:6px;">API Key<span style="margin-left:8px;">（仅本次使用，不保存，建议使用临时 key）</span></label>
+        <input name="api_key" type="text" autocomplete="off" spellcheck="false"
+               placeholder="sk-..."
+               style="width:100%; padding:9px 12px; border:1px solid var(--border-hi); border-radius:4px; font-family:var(--mono); font-size:13px; box-sizing:border-box;">
+      </div>
+
+      
+      <div style="margin-top:6px;">
+        
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:8px;">
+          <div style="font-size:13px; font-weight:700; color:var(--text-1);">请选择检测项</div>
+          <a class="vy-want" id="vy-want-link" href="../about/index.html#feedback" onclick="return vyWantToggle(event)">想要什么功能？告诉我们 →</a>
+        </div>
+        
+        
+        
+        <div class="vy-tabbar" role="tablist" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="vy-tab-btn-1" class="vy-tab-btn active" onclick="vySwitchTab(1)" role="tab" aria-selected="true">模型真假</button>
+          
+          <button type="button" id="vy-tab-btn-2" class="vy-tab-btn" onclick="vySwitchTab(2)" role="tab" aria-selected="false">扣费 / 缓存 / 速度<span class="vy-tab-new">NEW</span></button>
+          
+          
+          <button type="button" id="vy-tab-btn-3" class="vy-tab-btn" onclick="vySwitchTab(3)" role="tab" aria-selected="false">降智检测<span class="vy-tab-new">NEW</span></button>
+          
+        </div>
+        
+        <div id="vy-want-panel" class="vy-want-panel" style="display:none;">
+          <textarea id="vy-want-desc" class="form-textarea" maxlength="2000" placeholder="你希望这个站还能帮你做什么？一句话就行。"></textarea>
+          <div class="vy-want-row">
+            <input id="vy-want-contact" class="form-input" type="text" maxlength="200" placeholder="邮箱 / 微信 / Telegram（选填，填了才能回复你）">
+            <button type="button" id="vy-want-send" class="vy-want-send" onclick="vyWantSend()">发送</button>
+            <span id="vy-want-msg" class="vy-want-msg"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="vy-tab1-pane" style="display:grid; gap:16px;">
+      
+      <div id="vy-challenge" style="display:none; font-size:13px; color:var(--text-2);"></div>
+      <noscript>
+        <label style="display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--text-2);">
+          <input type="checkbox" name="hcheck" value="1" style="width:16px; height:16px; flex-shrink:0;">
+          我不是机器人（仅访问繁忙时需勾选）
+        </label>
+      </noscript>
+
+      
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <button type="submit" style="padding:11px 24px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.06em; border:none; border-radius:5px; cursor:pointer; box-shadow:0 2px 10px rgba(79,142,247,.3);">开始检测 →</button>
+        <span id="vy-submit-hint" style="color:var(--text-3); font-size:12px;">约 40–60 秒</span>
+      </div>
+      </div>
+    </form>
+
+    
+    
+    <div id="vy-tab2-pane" style="display:none; margin-top:16px;">
+      <div id="vy2-start-area" style="text-align:center; padding:8px 0 4px;">
+        
+        <div style="margin:0 auto 16px; max-width:460px; font-size:13px; color:var(--text-1); line-height:1.8; text-align:left; padding:12px 16px; background:var(--blue-dim, rgba(79,142,247,.08)); border:1px solid rgba(79,142,247,.35); border-left:4px solid #4f8ef7; border-radius:6px;">
+          💡 建议用一个<strong>临时新建的 key</strong> 跑：这样控制台可以按照 key 查询这次扣了多少钱，测完删掉即可。
+        </div>
+        <button type="button" id="vy2-start" onclick="vy2Start()"
+                style="padding:12px 28px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.06em; border:none; border-radius:5px; cursor:pointer; box-shadow:0 2px 10px rgba(79,142,247,.3);">开始检测 · 约 3~10 分钟</button>
+        <p id="vy2-cost-line" style="margin:10px 0 0; font-size:13px; color:var(--text-2);">
+          会真实消耗你约 <strong id="vy2-cost-amount" style="color:var(--text-1);">¥0.3~1.4</strong>（<span id="vy2-cost-model">Claude Sonnet 5.5</span>）
+        </p>
+        
+        <p id="vy2-opus-warn" style="display:none; margin:8px auto 0; max-width:420px; font-size:12px; color:#b8860b; line-height:1.6;">
+          这一档比 Sonnet 档贵（金额见上）——测扣费准不准，Sonnet 就够。
+        </p>
+        <p id="vy2-client-line" style="margin:8px 0 0; font-size:12px; color:var(--text-3);">
+          用真的 <span id="vy2-client-name">Claude Code</span> 连着跑 11 轮，和你自己干活走同一条路
+        </p>
+      </div>
+      
+      <div id="vy2-gemini-note" style="display:none; text-align:center; padding:26px 0; font-size:13px; color:var(--text-3);">
+        这个模型只能测真假——切回「模型真假」tab 检测。
+      </div>
+      
+      <div id="vy2-progress" style="display:none; margin-top:14px;"></div>
+    </div>
+    
+
+    
+    
+    <div id="vy-tab3-pane" style="display:none; margin-top:16px;">
+      <div style="display:grid; gap:12px;">
+        <div>
+          <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:7px;">模型</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            
+            <label class="vy-pill-radio"><input type="radio" name="jz_model" value="gpt-6-astra" checked onchange="vy3ApplyModel()"><span>GPT-6 Astra</span></label>
+            
+          </div>
+        </div>
+        <div>
+          <label style="display:block; font-size:12px; color:var(--text-3); margin-bottom:7px;">档位</label>
+          
+          <div class="vy3-efforts" data-model="gpt-6-astra" style="display:flex; gap:8px; flex-wrap:wrap;">
+            
+            <label class="vy-pill-radio"><input type="radio" name="jz_effort_gpt-6-astra" value="max" data-mins="约 4~8 分钟" data-cost="¥0.5~3" onchange="vy3ApplyHint()" checked><span>max</span></label>
+            
+            <label class="vy-pill-radio"><input type="radio" name="jz_effort_gpt-6-astra" value="medium" data-mins="约 2~3 分钟" data-cost="¥0.2~1" onchange="vy3ApplyHint()" ><span>medium</span></label>
+            
+          </div>
+          
+        </div>
+      </div>
+      
+      <div style="text-align:center; padding:14px 0 4px;">
+        <button type="button" id="vy3-start" onclick="vy3Start()"
+                style="padding:12px 28px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.06em; border:none; border-radius:5px; cursor:pointer; box-shadow:0 2px 10px rgba(79,142,247,.3);">开始检测 · 约 4~8 分钟</button>
+        <p style="margin:10px 0 0; font-size:13px; color:var(--text-2);">用真的 Codex 连画 3 张鹈鹕骑自行车，和官方同档、降智的站并排比<span id="vy3-cost-line">；花你这把 key 约 ¥0.5~3（看你的分组倍率）</span></p>
+      </div>
+      <div id="vy3-progress" style="display:none; margin-top:14px;"></div>
+    </div>
+    
+
+    <div id="vy-tab1-aux">
+    <div id="vy-loading" style="display:none; margin-top:12px; padding:10px 14px; background:rgba(79,142,247,.08); border-left:3px solid var(--blue); border-radius:4px; font-size:13px; color:var(--text-2); line-height:1.6;">
+      <span id="vy-loading-text">正在检测 Claude Sonnet 5.5…</span>若该端点只接受 Cli官方客户端（普通 API 调用被拒），会<strong>自动启动客户端深测</strong>，单模型最长 90 秒，请耐心等待、勿刷新。
+    </div>
+
+    
+    
+    <div id="vy-progress" style="display:none; margin-top:14px; padding:16px 18px;
+                                 background:var(--bg-card); border:1px solid var(--border-hi);
+                                 border-radius:6px;">
+      <div id="vy-progress-collapsible">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+          <div style="font-family:var(--mono); font-size:12px; color:var(--text-3); letter-spacing:.18em;">检测中…</div>
+          <div id="vy-progress-percent" style="font-family:var(--mono); font-size:13px; font-weight:700; color:var(--blue);">0%</div>
+        </div>
+        <div style="height:6px; background:var(--bg-2); border-radius:3px; overflow:hidden;">
+          <div id="vy-progress-fill" style="height:100%; width:0%; background:linear-gradient(90deg,#4f8ef7,#6366f1); transition:width .35s ease;"></div>
+        </div>
+        <ul id="vy-progress-steps" style="margin:14px 0 0; padding:0; list-style:none; font-size:13px; line-height:1.85;"></ul>
+        <p id="vy-progress-hint" style="margin:10px 0 0; color:var(--text-3); font-size:12px; line-height:1.6;">
+          当前若卡在 Claude Code 兼容检测，单模型最长 90 秒；请勿刷新。
+        </p>
+      </div>
+      <button type="button" id="vy-progress-toggle"
+              style="display:none; margin-top:0; padding:0; border:0; background:transparent;
+                     color:var(--blue); font-size:12px; cursor:pointer; text-decoration:underline;">
+        展开过程明细 ▾
+      </button>
+    </div>
+    </div>
+  </div>
+  
+
+
+<div id="vy-tab1-below">
+<div id="vy-prev-result"></div>
+
+  
+  
+  
+  <div id="vy-stats-standalone">
+
+
+<div class="vy-stats-card" style="position:relative; margin-top:18px; padding:22px 22px 16px;
+            background:var(--bg-card); border:1px solid var(--border-hi);
+            border-top:3px solid var(--blue); border-radius:10px;
+            box-shadow:0 1px 3px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.18);">
+
+  
+  <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:14px;">
+    <div style="font-family:var(--mono); font-size:18px; font-weight:800; letter-spacing:.01em;">网友自测结果统计</div>
+    <div style="font-family:var(--mono); font-size:12px; font-weight:700; color:var(--blue); white-space:nowrap;">by www.apiranking.top</div>
+  </div>
+
+  
+  
+  
+  <div style="text-align:center; padding:4px 0 18px; margin-bottom:18px; border-bottom:1px solid var(--border);">
+    <div style="font-family:var(--mono); font-size:42px; font-weight:800; line-height:1.05; letter-spacing:.02em;
+                background:linear-gradient(90deg,#f59e0b,#e53935); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;">约两成</div>
+    <div style="font-size:14px; font-weight:700; color:var(--text-1); margin-top:6px;">中转站没能干净通过检测</div>
+    <div style="font-size:12px; color:var(--text-3); margin-top:10px;">
+      <span style="color:var(--green); font-weight:700;">通过 83%</span>
+      &nbsp;·&nbsp;<span style="color:#f59e0b; font-weight:700;">存疑 2%</span>
+      &nbsp;·&nbsp;<span style="color:var(--red); font-weight:700;">未通过 14%</span>
+    </div>
+  </div>
+  
+
+  
+  
+  <div style="margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:7px;">
+      <span style="font-size:14px; font-weight:700;">Claude Opus 5.5</span>
+      <span style="font-size:12px; color:var(--text-3); line-height:1;">通过率&nbsp;<strong style="font-family:var(--mono); font-size:23px; font-weight:800; color:var(--green);">81%</strong></span>
+    </div>
+    <div style="display:flex; height:26px; border-radius:5px; overflow:hidden; font-size:12px; color:#fff; font-weight:700;">
+      <div title="通过 81%" style="width:81%; background:var(--green); display:flex; align-items:center; justify-content:center; white-space:nowrap;">通过 81%</div><div title="存疑 4%" style="width:4%; background:#f59e0b; display:flex; align-items:center; justify-content:center; white-space:nowrap;"></div><div title="未通过 15%" style="width:15%; background:var(--red); display:flex; align-items:center; justify-content:center; white-space:nowrap;">未通过 15%</div>
+    </div>
+  </div>
+  
+  <div style="margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:7px;">
+      <span style="font-size:14px; font-weight:700;">Claude Fable 5.1</span>
+      <span style="font-size:12px; color:var(--text-3); line-height:1;">通过率&nbsp;<strong style="font-family:var(--mono); font-size:23px; font-weight:800; color:var(--green);">81%</strong></span>
+    </div>
+    <div style="display:flex; height:26px; border-radius:5px; overflow:hidden; font-size:12px; color:#fff; font-weight:700;">
+      <div title="通过 81%" style="width:81%; background:var(--green); display:flex; align-items:center; justify-content:center; white-space:nowrap;">通过 81%</div><div title="存疑 4%" style="width:4%; background:#f59e0b; display:flex; align-items:center; justify-content:center; white-space:nowrap;"></div><div title="未通过 15%" style="width:15%; background:var(--red); display:flex; align-items:center; justify-content:center; white-space:nowrap;">未通过 15%</div>
+    </div>
+  </div>
+  
+  <div style="margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:7px;">
+      <span style="font-size:14px; font-weight:700;">GPT-6 Astra</span>
+      <span style="font-size:12px; color:var(--text-3); line-height:1;">通过率&nbsp;<strong style="font-family:var(--mono); font-size:23px; font-weight:800; color:var(--green);">85%</strong></span>
+    </div>
+    <div style="display:flex; height:26px; border-radius:5px; overflow:hidden; font-size:12px; color:#fff; font-weight:700;">
+      <div title="通过 85%" style="width:85%; background:var(--green); display:flex; align-items:center; justify-content:center; white-space:nowrap;">通过 85%</div><div title="存疑 1%" style="width:1%; background:#f59e0b; display:flex; align-items:center; justify-content:center; white-space:nowrap;"></div><div title="未通过 14%" style="width:14%; background:var(--red); display:flex; align-items:center; justify-content:center; white-space:nowrap;">未通过 14%</div>
+    </div>
+  </div>
+  
+
+  
+  <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);
+              display:flex; justify-content:space-between; align-items:center; gap:8px;
+              font-size:11px; color:var(--text-3);">
+    <span style="font-family:var(--mono); font-weight:700; color:var(--text-2);">www.apiranking.top</span>
+    <span>用你自己的 key 测一测</span>
+  </div>
+</div></div>
+  
+</div>
+
+
+<div id="vy-tab2-below" style="display:none;"></div>
+
+<div id="vy-tab3-below" style="display:none;"></div>
+
+
+
+  
+  
+  
+  
+  <div style="margin-top:26px; padding:20px 22px; border:1px solid rgba(79,142,247,.45); border-left:5px solid #4f8ef7; border-radius:8px; background:linear-gradient(135deg, rgba(79,142,247,.08), rgba(99,102,241,.06));">
+    <div style="font-size:16px; font-weight:800; color:var(--text-1); line-height:1.5;">
+      <span style="display:inline-block; padding:1px 8px; margin-right:8px; font-size:11px; font-weight:700; letter-spacing:.08em; color:#fff; background:linear-gradient(90deg,#4f8ef7,#6366f1); border-radius:10px; vertical-align:2px;">NEW</span>不只测真假——<span style="background:linear-gradient(90deg,#4f8ef7,#e53935); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">扣费 · 缓存 · 速度</span> 也能当场实测
+    </div>
+    <p style="margin:10px 0 0; font-size:13px; color:var(--text-2); line-height:1.8;">
+      标价说几倍率，实际是不是照着扣？缓存吃上了没有？首字要等多久？
+      用真的 Claude Code / Codex 连跑 11 轮，花几毛钱，一份报告全测清。
+    </p>
+    <button type="button" onclick="vySwitchTab(2); var f=document.getElementById('vy-form'); if(f) f.scrollIntoView({behavior:'smooth'});"
+            style="margin-top:12px; padding:9px 20px; background:linear-gradient(135deg,#4f8ef7,#6366f1); color:#fff; font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:.04em; border:none; border-radius:5px; cursor:pointer; box-shadow:0 2px 8px rgba(79,142,247,.3);">
+      去测扣费 / 缓存 / 速度 →
+    </button>
+  </div>
+  
+
+  <section class="trust-tldr" style="margin-top:32px;" aria-labelledby="vy-steps-h">
+    <h2 id="vy-steps-h" style="font-size:14px; color:var(--text-1); margin:0 0 8px; padding-bottom:6px; border-bottom:1px dashed var(--border); font-weight:600;">30 秒完成中转站检测、中转站掺水检测</h2>
+    <p style="margin:0 0 6px; color:var(--text-2);">中转站检测（也叫中转站测试）：用你自己的 base_url 和临时 key 发一次真实请求，当场核对买到的是不是真模型。三步：</p>
+    <ol style="margin:0 0 6px; padding-left:22px; line-height:1.9; color:var(--text-2);">
+      <li><strong>拿地址和密钥</strong>：在中转站后台找到 API 的 base_url，新建一个临时 key；</li>
+      <li><strong>跑检测</strong>：把两项填进上方表单，点「开始检测」，约 40–60 秒；</li>
+      <li><strong>看结论</strong>：结果分「检测通过 / 检测存疑 / 未通过」三档，并附逐项证据。</li>
+    </ol>
+    <p style="margin:0 0 6px; color:var(--text-2);">同一份地址和 key，切到「扣费 / 缓存 / 速度」标签还能实测：扣费和标价对不对得上、缓存有没有吃上、首字要等多久；切到「降智检测」标签能测推理档位有没有被调低。</p>
+    <p style="margin:0 0 6px; color:var(--text-2);">api中转站检测的核心，是让模型用一次真实请求自证身份，而不是只看站点宣传。</p>
+    
+    <p style="margin:6px 0 0; color:var(--text-2);">中转站掺水检测，也叫 api掺水检测 或 api纯度测试，用来识别中转站真假。</p>
+    
+    <p style="margin:6px 0 0; color:var(--text-2);">怀疑模型降智？换模型、降版本用「模型真假」就能测；推理档位被调低，切到 <a href="../verify-yourself/index.html?tab=3">降智检测</a> 标签在线测，提示词和官方参考图见 <a href="../jiangzhi-test/index.html">中转站降智检测</a>。</p>
+  </section>
+
+  
+  <details class="fold" style="margin-top:20px;">
+    <summary>常见异常：我买的 Claude 可能被做了什么手脚</summary>
+    <div class="fold-body">
+      <ul>
+        <li><strong>直接换模型</strong>——按 Claude 价收费，后端却用 GPT-4o-mini、Qwen、DeepSeek 等便宜模型顶包，回答看着像样，你却在为 Claude 买单；</li>
+        <li><strong>偷换版本</strong>——你以为是 Claude Sonnet 5.5 / Opus 5.5，实际给你更旧更便宜的老版本；</li>
+        <li><strong>砍上下文</strong>——宣称支持长上下文，实际偷偷截断，长文场景"失忆"；</li>
+        <li><strong>响应伪装</strong>——把第三方模型的响应套上 Anthropic 的外壳字段，肉眼难分。</li>
+      </ul>
+      <p style="margin-bottom:0;">价格本身不是判据——订阅切片、IDE 免费配额等正规渠道能让真模型显著低于官方价。<strong>真正的风险信号是"低价 + 说不清楚通道来源"</strong>：讲得清是哪种正规渠道的通常没问题，含糊其辞的才该怀疑换了便宜后端。查出来是假的/存疑，先别在这家继续充值（尤其大额），系统避坑看 <a href="../pitfalls/index.html">选站避雷</a>。</p>
+    </div>
+  </details>
+
+  
+  <details class="fold">
+    <summary>更多说明：原理、手动初判、研究数据、常见问题</summary>
+    <div class="fold-body">
+      <p style="margin:0 0 4px;"><strong>它怎么工作的</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">你填自己的 base_url + 临时 key，它当场用你这条通道跑公开检测维度（计费/元数据指纹、输出风格等），比对是否符合真 Anthropic 的特征。端点只认官方客户端时自动改用客户端方式深测。完整体系见 <a href="../methodology/index.html">中转站鉴真方法</a>。</p>
+
+      <p style="margin:0 0 4px;"><strong>不用工具，怎么先自己判断</strong></p>
+      <p style="margin:0 0 6px; color:var(--text-2);">低成本信号，命中越多越可疑：价格明显低于行业底价（最硬，先看这个）；同样的提问回答风格突然变了；长文失忆/被截断；该版本该有的能力缺失或知识截止偏早；频繁报错超时。这些只能让你"起疑"，要坐实还得实测。</p>
+
+      <div class="data-grid" style="margin-top:14px;">
+        <div class="data-card"><div class="num">45.83%</div><div class="lbl">24 个中转端点未通过模型身份核验</div></div>
+        <div class="data-card"><div class="num">83.82%→37%</div><div class="lbl">声称 Gemini-2.5-flash，同题库准确率掉一半</div></div>
+        <div class="data-card"><div class="num">$14.84→$5.70</div><div class="lbl">按 GPT-5 付费，实得 token 价值不到一半</div></div>
+        <div class="data-card"><div class="num">17 / 187</div><div class="lbl">个中转 API 被 187 篇论文引用却查出造假</div></div>
+      </div>
+      <p class="data-src">来源：CISPA《Real Money, Fake Models》（2026，24 端点 / 17 服务实测）· <a href="https://arxiv.org/abs/2603.01919" target="_blank" rel="noopener nofollow">arXiv:2603.01919</a>。</p>
+
+      <p style="margin:16px 0 4px;"><strong>会不会泄露我的 API key？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);"><strong>API key 绝不入库</strong>——后端只保留末 6 位指纹（如 <code>…f16f99</code>）用于内部对账，<strong>无法被用来调用 API</strong>。其它请求元数据（base_url/检测结果/IP/耗时）会匿名记录用于产品改进（<code>verify_run</code> 可审计）。建议仍用临时 key、测完在中转站后台重置最稳妥。</p>
+
+      <p style="margin:0 0 4px;"><strong>能测 GPT、Gemini 的真假吗？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">已全部支持：<strong>Claude</strong>（Sonnet 5.5、Opus 5.5、Fable 5.1）/ <strong>GPT-6 Astra、GPT-6.1 Sol</strong> / <strong>Gemini 4 Argon</strong>，都用 3 道动态推理题串联看模型答题正确率。</p>
+
+      <p style="margin:0 0 4px;"><strong>这个自测和排行榜上的「真假检测」是一回事吗？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">不是。自测是你拿自己的 key 当场跑、只给你看的即时结果；排行榜是我们的探针检测体系。两者方法不同、互不写入。</p>
+
+      <p style="margin:0 0 4px;"><strong>中转站检测 / api检测 具体检测什么？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">这套 api中转站检测 不只看接口通不通——重点判三件事：模型是不是被掉包成便宜/旧版本、上下文是不是被砍、价格是不是掺水。ai中转站检测 靠 Tokenizer 指纹 + Metadata + 缓存行为 + 风格 + 价格倒推交叉比对，一次跑完给结论。</p>
+
+      <p style="margin:0 0 4px;"><strong>中转站的缓存命中率为什么影响实际花费？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">Anthropic 官方对命中缓存的 token 只收约 1 折，Claude Code 这类长上下文工具大部分扣费都靠 Claude 缓存省下来。如果中转站缓存没生效、缓存命中率上不去，或者对 cache 部分按全价扣，标价再低实际账单也可能更贵。本工具的「缓存行为」维度测的就是同前缀请求是否符合官方缓存特征。</p>
+
+      
+      <p style="margin:0 0 4px;"><strong>怎么检测中转站掺水？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">填入 API 地址和临时 key 就能开始检测。系统结合 Tokenizer 指纹、模型 Metadata、缓存、回复风格和价格倒推判断 api纯度，结果分为检测通过、检测存疑、未通过。</p>
+
+      
+      <p style="margin:0 0 4px;"><strong>怎么判断中转站降智？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">降智分两种：一种是换成便宜模型或旧版本，本页「模型真假」检测能直接查出来；另一种是模型没换，推理档位被偷偷调低，回答变快变浅。后者切到本页 <a href="../verify-yourself/index.html?tab=3">降智检测</a> 标签：用真 Codex 在同一档位连画 3 张鹈鹕，和官方同档对比思考量，约 2~8 分钟出结论。提示词和参考图见 <a href="../jiangzhi-test/index.html">中转站降智检测</a>。</p>
+
+      <p style="margin:0 0 4px;"><strong>降智和掉包有什么区别？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">掉包是把你买的模型换成别的模型，比如 Claude 换成便宜模型。降智范围更宽：掉包、降版本之外，还包括模型没换但推理档位被调低、思考被砍掉。掉包和降版本用本页就能测；档位被调低用本页「降智检测」标签测。</p>
+
+      <p style="margin:0 0 4px;"><strong>推理档位（reasoning effort）是什么？</strong></p>
+      <p style="margin:0 0 14px; color:var(--text-2);">GPT、Claude 这类推理模型可以设定「想多久」，常见档位有 low、medium、high、max。档位越高回答越慢、思考 token 越多、难题做得越好，也越贵。按高档收钱、实际用低档跑，就是常说的降智。</p>
+
+      
+      <p style="margin:0 0 4px;"><strong>模型验证 / 大模型测试是什么意思？怎么测？</strong></p>
+      <p style="margin:0; color:var(--text-2);">买了中转站要验的，是拿到的是不是你付钱买的那个模型、有没有被偷偷降档：在本页填自己的 base_url 和临时 key 当场测真假；怀疑模型没换但变笨了，用 <a href="../jiangzhi-test/index.html">中转站降智检测</a> 对照官方参考图，GPT 还能直接在本页 <a href="../verify-yourself/index.html?tab=3">降智检测</a> 标签在线测。平时说的大模型测试是拿题库给模型跑分、比谁更强，那是模型本身的能力，可以参考厂家公布的评测，但替代不了对中转站的实测。</p>
+    </div>
+  </details>
+
+  
+  <details class="trust-tldr" style="margin-top:14px;">
+    <summary><strong>5 个真假鉴别特征</strong></summary>
+    <ul>
+      <li><strong>Tokenizer 指纹</strong>：真 Claude/GPT 的 token 化方式有独特签名，被掉包后 token 数与 prompt 字符的比例会跑偏。</li>
+      <li><strong>Metadata 行为</strong>：上下文窗口、stop_reason、usage 字段等真模型有固定模式；冒充者多用 OpenAI 兼容协议套壳，metadata 极易出穿帮。</li>
+      <li><strong>同 prefix 缓存</strong>：Anthropic 官方 prompt cache 命中率与 token 折扣有可测特征；逆向/拼车站点几乎无法复现。</li>
+      <li><strong>长文本风格</strong>：Sonnet 5.5 / Opus 5.5 / GPT-6.1 Sol / Gemini 4 Argon 各有词汇分布与句式偏好，掉包成便宜模型后风格信号显著漂移。</li>
+      <li><strong>价格倒推</strong>：定价远低于官方、又说不清楚通道来源（非订阅切片/区域折扣/IDE 配额等已知正规低价渠道）的端点，"用真模型"在经济上站不住——这种组合是较强的弱信号。</li>
+    </ul>
+  </details>
+  
+
+
+</div>
+
+</main>
+
+
+<a href="../index.html" style="display:none" tabindex="-1" aria-hidden="true" rel="nofollow">数据导出</a>
+
+
+<script src="../static/js/main.js?v=1785906962"></script>
+
+
+
+<script src="../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

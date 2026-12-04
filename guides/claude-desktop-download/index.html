@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>Claude 桌面端怎么下载安装？系统要求、安装步骤与常见问题 | API Ranking</title>
+<meta name="description" content="先看结论：讲清各系统的下载与安装步骤、装完怎么开始用（登录官方账号，或开启第三方推理模式接 API）、桌面端和网页版的区别，以及下载失败、装完打不开、找不到图标、界面语言怎么设置这些常见问题。Claude 桌面端在官方下载页直接下载，支持 macOS 13 及以上、Windows 10 及以上，Linux 版仍是 beta。">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="Claude 桌面端怎么下载安装？系统要求、安装步骤与常见问题 | API Ranking">
+<meta property="og:description" content="先看结论：讲清各系统的下载与安装步骤、装完怎么开始用（登录官方账号，或开启第三方推理模式接 API）、桌面端和网页版的区别，以及下载失败、装完打不开、找不到图标、界面语言怎么设置这些常见问题。Claude 桌面端在官方下载页直接下载，支持 macOS 13 及以上、Windows 10 及以上，Linux 版仍是 beta。">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 桌面端怎么下载安装？系统要求、安装步骤与常见问题 | API Ranking">
+<meta name="twitter:description" content="先看结论：讲清各系统的下载与安装步骤、装完怎么开始用（登录官方账号，或开启第三方推理模式接 API）、桌面端和网页版的区别，以及下载失败、装完打不开、找不到图标、界面语言怎么设置这些常见问题。Claude 桌面端在官方下载页直接下载，支持 macOS 13 及以上、Windows 10 及以上，Linux 版仍是 beta。">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Claude 桌面端怎么下载安装？系统要求、安装步骤与常见问题",
+      "description": "Claude 桌面端的官方下载入口、各系统要求与安装步骤、装完后的两条使用路径和常见问题排查",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-10-14",
+      "dateModified": "2026-10-14",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/claude-desktop-download"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "Claude 桌面端怎么下载安装", "item": "https://www.apiranking.top/guides/claude-desktop-download"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Claude 桌面端在哪里下载？","acceptedAnswer":{"@type":"Answer","text":"官方下载页 claude.com/download。页面上按系统分几个安装包，选自己电脑对应的那个下载。除了这个页面和自己系统里的应用商店，其他地方流传的安装包都不要用。"}},
+        {"@type":"Question","name":"Claude 桌面端支持哪些系统？","acceptedAnswer":{"@type":"Answer","text":"macOS 要 13（Ventura）及以上，Windows 要 10 及以上，Linux 版仍是 beta，支持 Ubuntu 22.04 LTS 及以上或 Debian 12 及以上，64 位和 arm64 都可以。Mac 分 Apple 芯片和 Intel 两种安装包，别下错。这些是应用本身的最低要求；Cowork 另有要求，第三方推理模式下 macOS 要 14（Sonoma）及以上、Windows 要 10 的 2004 版及以上。"}},
+        {"@type":"Question","name":"Claude 桌面端怎么设置中文？","acceptedAnswer":{"@type":"Answer","text":"两回事：用中文聊天不用设置，直接把问题用中文打进去就行；界面语言在设置里的 Language 一项看，列表里有简体或繁体中文就选。列表里没有就先升级到最新版本，官方没有承诺每个版本都提供中文界面。"}},
+        {"@type":"Question","name":"Claude 桌面端下载不了或者很慢怎么办？","acceptedAnswer":{"@type":"Answer","text":"安装包放在境外服务器上，网络不稳时会很慢或者下到一半断了。先换个时间段再试，或者换一个网络环境；浏览器下不动就换个浏览器。下完打开提示文件损坏，是没下完整，删掉重下。"}},
+        {"@type":"Question","name":"Claude 桌面端免费吗？","acceptedAnswer":{"@type":"Answer","text":"应用本身免费下载，装上就能登录。官方账号有 Free 档，能聊天；Claude Code 和 Cowork 这两个功能要 Pro 及以上才有。桌面端还可以开启第三方推理模式接 API，按调用量付费，和官方账号的额度分开算。"}},
+        {"@type":"Question","name":"不登录官方账号能用 Claude 桌面端吗？","acceptedAnswer":{"@type":"Answer","text":"用第三方推理模式可以，走的是开发者模式里手动填 API 地址和 Key 这条路，不经过 Anthropic 账号登录。前提是你接的服务提供 Anthropic 格式接口。官方的第三方部署文档讲的是企业统一下发配置，个人电脑上的手动开法见上面的路径二。"}},
+        {"@type":"Question","name":"Claude 桌面端和网页版有什么区别？","acceptedAnswer":{"@type":"Answer","text":"网页版打开浏览器就能用，不用装；桌面端要装，装完多了几样本地能力：直接读写你电脑上的文件、连本机的 MCP 服务、接第三方推理模式，还能用 Cowork 在你自己的机器上干活。只是偶尔聊天，网页版就够。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-desktop-download/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/claude-desktop-download/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>Claude 桌面端怎么下载安装</h1>
+    <p>官方下载入口、各系统要求、安装步骤，以及装完之后两条路怎么走</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>安装包只在官方下载页 <a href="https://claude.com/download" rel="nofollow noopener" target="_blank">claude.com/download</a> 拿，别用别处流传的包。</li>
+      <li>系统要求：<strong>macOS 13（Ventura）及以上、Windows 10 及以上</strong>；<strong>Linux 版还是 beta</strong>，支持 Ubuntu 22.04 LTS 及以上或 Debian 12 及以上。</li>
+      <li>应用<strong>免费下载</strong>。装上之后有两条路：登录官方账号（Free 档能聊天，Claude Code 和 Cowork 要 Pro 及以上），或者开启<strong>第三方推理模式</strong>，把 API 地址和 Key 填进去接 API，按调用量付费。</li>
+      <li>中国大陆不在官方的支持地区名单里，注册和使用官方账号会受限；不想用官方账号额度就走第二条路，配置步骤见 <a href="../../guides/claude-desktop-relay/index.html">Claude 桌面端怎么接中转站</a>。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">一、支持哪些系统和版本</h2>
+
+  <table>
+    <thead><tr><th>系统</th><th>要求</th><th>安装包</th></tr></thead>
+    <tbody>
+      <tr><td>macOS</td><td>macOS 13（Ventura）及以上</td><td>.dmg，分 Apple 芯片和 Intel 两种</td></tr>
+      <tr><td>Windows</td><td>Windows 10 及以上</td><td>.exe；想用 Cowork 要装 .msix</td></tr>
+      <tr><td>Linux（beta）</td><td>Ubuntu 22.04 LTS 及以上，或 Debian 12（bookworm）及以上；x64 或 arm64</td><td>apt 仓库，或下载 .deb</td></tr>
+    </tbody>
+  </table>
+
+  <p>先确认自己的系统版本够不够——Mac 在「关于本机」里看，Windows 在「设置 → 系统 → 关于」里看。版本太低，装完也起不来。</p>
+  <p><strong>Cowork 这个功能另有要求，不能按应用本身的最低要求套</strong>：要在第三方推理模式下用 Cowork，macOS 要 14（Sonoma）及以上，Windows 要 10 的 2004 版（内部版本 19041）及以上，Windows 上还要求用 .msix 那个安装包（旧的 .exe 包装完没有 Cowork），同时打开硬件虚拟化和「虚拟机平台」这个系统功能。系统版本刚好卡在最低线的电脑，聊天能用，Cowork 可能装不上，先按这一条对一遍。</p>
+
+  <h2 style="margin-top:36px;">二、从哪下载、怎么装</h2>
+
+  <p>打开官方下载页 <a href="https://claude.com/download" rel="nofollow noopener" target="_blank">claude.com/download</a>，页面上按系统分好了入口，选自己电脑对应的那个点下载。Mac 会问你是 Apple 芯片还是 Intel，选错了装不上。</p>
+
+  <h3>macOS</h3>
+  <ol>
+    <li>下载 .dmg，双击打开。</li>
+    <li>把 Claude 图标拖进「应用程序」文件夹。</li>
+    <li>在「应用程序」或启动台里打开 Claude。第一次打开如果提示来自未验证的开发者，去「系统设置 → 隐私与安全性」里点「仍要打开」。</li>
+  </ol>
+
+  <h3>Windows</h3>
+  <ol>
+    <li>下载 .exe（或 .msix），双击运行。</li>
+    <li>按提示下一步装完。</li>
+    <li>在开始菜单里搜 Claude 打开。</li>
+  </ol>
+
+  <h3>Linux（beta）</h3>
+  <p>官方提供 apt 仓库，推荐用这种方式装，以后跟着系统更新走。依次执行下面三行：</p>
+  <pre><code>sudo curl -fsSLo /usr/share/keyrings/claude-desktop-archive-keyring.asc https://downloads.claude.ai/claude-desktop/key.asc
+
+echo "deb [signed-by=/usr/share/keyrings/claude-desktop-archive-keyring.asc] https://downloads.claude.ai/claude-desktop/apt/stable stable main" | sudo tee /etc/apt/sources.list.d/claude-desktop.list
+
+sudo apt update &amp;&amp; sudo apt install claude-desktop</code></pre>
+  <p>不想加仓库，也可以直接下载 .deb 再装：<code>sudo apt install ~/Downloads/claude-desktop_amd64.deb</code>（文件名按你实际下到的改）。</p>
+  <p>Linux 版官方标的是 beta，有几处限制：没有 computer use，没有听写，Quick Entry 全局快捷键在 X11 上能用、原生 Wayland 要系统支持 GlobalShortcuts portal。它也不像 Mac 和 Windows 版那样自己更新，升级跟着系统的包管理走。</p>
+
+  <h2 style="margin-top:36px;">三、装完怎么开始用</h2>
+
+  <p>第一次打开会停在登录页，从这里分两条路。</p>
+
+  <h3>路径一：登录官方账号</h3>
+  <p>用 Anthropic 账号登录，也可以用 Google 或 Apple 账号。登录后网页版、桌面端、手机端共用同一份额度。免费档能聊天；<strong>Claude Code 和 Cowork 要 Pro 及以上</strong>才有。各档多少额度、怎么重置、多少钱，看 <a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a>。</p>
+  <p>要注意的是，<strong>中国大陆、香港、澳门不在官方的支持地区名单里</strong>，在这些地区注册和使用官方账号是受限的，官方也把它列为停号原因之一，具体见 <a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a>。</p>
+
+  <h3>路径二：第三方推理模式</h3>
+  <p>桌面端自带一个第三方推理模式。官方的第三方部署文档讲的是企业场景：配置由管理后台、MDM 或引导服务器统一下发，走的是那条路。没有企业环境的个人电脑，走桌面端里的开发者模式，自己在配置窗口把 API 地址和 Key 填进去——这是装好之后手动开这个模式的做法，步骤、模型怎么填、各种报错怎么查，看 <a href="../../guides/claude-desktop-relay/index.html">Claude 桌面端怎么接中转站</a>。</p>
+  <p>它是整个应用层面的设置，配好之后桌面端里的对话和各功能都按这套配置走。这条路按调用量付费，钱从你接的服务那边扣，和官方订阅各算各的。要找接得上、价格合适的站，看 <a href="../../rankings/claude-api/index.html">Claude API 中转排行</a>。</p>
+
+  <details style="margin:18px 0;">
+    <summary><strong>两条路怎么选</strong></summary>
+    <ul>
+      <li>要用官方的网页、手机端，或需要 Claude Code、Cowork 这些功能，而且注册官方账号没障碍 → 路径一。</li>
+      <li>主要用来写代码、跑 agent，或者不想用官方账号额度 → 路径二。</li>
+      <li>两条路不冲突：装一次就行，用哪条在登录页或配置里选。</li>
+    </ul>
+  </details>
+
+  <h2 style="margin-top:36px;">四、桌面端和网页版差在哪</h2>
+
+  <table>
+    <thead><tr><th></th><th>网页版</th><th>桌面端</th></tr></thead>
+    <tbody>
+      <tr><td>怎么用</td><td>浏览器打开 claude.ai，不用装</td><td>先装应用，装完占本地空间</td></tr>
+      <tr><td>本地文件</td><td>要手动上传</td><td>能直接读你电脑上的文件、在你指定的目录里干活</td></tr>
+      <tr><td>本机扩展</td><td>无</td><td>能连本机的 MCP 服务</td></tr>
+      <tr><td>第三方推理</td><td>没有这个入口</td><td>有，按官方第三方部署文档配置后接 API</td></tr>
+    </tbody>
+  </table>
+  <p>一句话：只是偶尔聊两句，网页版够用；要在自己电脑上处理文件、跑 Cowork，或者要接第三方 API，就装桌面端。</p>
+
+  <h2 style="margin-top:36px;">五、常见问题排查</h2>
+
+  <h3>下载慢、下到一半断了</h3>
+  <p>安装包放在境外服务器上，网络不稳时会很慢。换个时间段再试，或者换个网络环境；浏览器下不动就换一个浏览器。装的时候提示文件损坏，是没下完整，删掉重下。</p>
+
+  <h3>装完打开一直转圈或者白屏</h3>
+  <ul>
+    <li>完全退出应用再打开一次，然后重启电脑。</li>
+    <li>同时看一下官方服务状态和网页版 claude.ai 能不能正常打开——两边都异常，先怀疑服务状态、网络连接或者账号提示，不要一上来就重装。</li>
+    <li>公司电脑上装在受管目录、或者杀毒软件拦了进程，也会这样，换个安装位置试试。</li>
+  </ul>
+
+  <h3>找不到应用图标</h3>
+  <p>Mac 在「应用程序」文件夹和启动台里找 Claude；Windows 在开始菜单里搜 Claude，找不到就是没装成功，重装一次。</p>
+
+  <h3>第一次打开要下载组件</h3>
+  <p>第一次启动时应用会再下载一批组件，个头不小，网络被拦或者下断了就会提示启动失败。重启应用会重新下，要保证应用本身能连上官方域名，只有浏览器能连不算。</p>
+
+  <h3>登录时提示地区不支持</h3>
+  <p>中国大陆、香港、澳门不在官方支持地区名单里。走第三方推理模式这条路的不受这条限制，它不经过官方账号登录。</p>
+
+  <h3>界面是英文，怎么改中文</h3>
+  <p>设置里找 Language 一项，列表里有简体或繁体中文就直接选。列表里没有，先把应用升到最新版再看；官方没有承诺每个版本都提供中文界面。用中文聊天不受这个影响，直接打中文就行。</p>
+
+  <h2 style="margin-top:36px;">常见问题</h2>
+
+  <p><strong>Claude 桌面端在哪里下载？</strong></p>
+  <p>官方下载页 claude.com/download。页面上按系统分几个安装包，选自己电脑对应的那个下载。除了这个页面和自己系统里的应用商店，其他地方流传的安装包都不要用。</p>
+
+  <p><strong>Claude 桌面端支持哪些系统？</strong></p>
+  <p>macOS 要 13（Ventura）及以上，Windows 要 10 及以上，Linux 版仍是 beta，支持 Ubuntu 22.04 LTS 及以上或 Debian 12 及以上，64 位和 arm64 都可以。Mac 分 Apple 芯片和 Intel 两种安装包，别下错。这些是应用本身的最低要求；Cowork 另有要求，第三方推理模式下 macOS 要 14（Sonoma）及以上、Windows 要 10 的 2004 版及以上。</p>
+
+  <p><strong>Claude 桌面端怎么设置中文？</strong></p>
+  <p>两回事：用中文聊天不用设置，直接把问题用中文打进去就行；界面语言在设置里的 Language 一项看，列表里有简体或繁体中文就选。列表里没有就先升级到最新版本，官方没有承诺每个版本都提供中文界面。</p>
+
+  <p><strong>Claude 桌面端下载不了或者很慢怎么办？</strong></p>
+  <p>安装包放在境外服务器上，网络不稳时会很慢或者下到一半断了。先换个时间段再试，或者换一个网络环境；浏览器下不动就换个浏览器。下完打开提示文件损坏，是没下完整，删掉重下。</p>
+
+  <p><strong>Claude 桌面端免费吗？</strong></p>
+  <p>应用本身免费下载，装上就能登录。官方账号有 Free 档，能聊天；Claude Code 和 Cowork 这两个功能要 Pro 及以上才有。桌面端还可以开启第三方推理模式接 API，按调用量付费，和官方账号的额度分开算。</p>
+
+  <p><strong>不登录官方账号能用 Claude 桌面端吗？</strong></p>
+  <p>用第三方推理模式可以，走的是开发者模式里手动填 API 地址和 Key 这条路，不经过 Anthropic 账号登录。前提是你接的服务提供 Anthropic 格式接口。官方的第三方部署文档讲的是企业统一下发配置，个人电脑上的手动开法见上面的路径二。</p>
+
+  <p><strong>Claude 桌面端和网页版有什么区别？</strong></p>
+  <p>网页版打开浏览器就能用，不用装；桌面端要装，装完多了几样本地能力：直接读写你电脑上的文件、连本机的 MCP 服务、接第三方推理模式，还能用 Cowork 在你自己的机器上干活。只是偶尔聊天，网页版就够。</p>
+
+  <h2 style="margin-top:36px;">相关阅读</h2>
+  <ul>
+    <li><a href="../../guides/claude-desktop-relay/index.html">Claude 桌面端怎么接中转站</a> → 桌面端接第三方 API 的配置步骤</li>
+    <li><a href="../../rankings/claude-api/index.html">Claude API 中转排行</a> → 哪家稳、哪家便宜</li>
+    <li><a href="../../guides/claude-usage-limit/index.html">Claude 额度不够用怎么办</a> → 订阅额度规则与价格</li>
+    <li><a href="../../guides/relay-client-setup/index.html">中转站接入客户端配置教程</a> → Claude Code / Codex / agent 怎么配</li>
+    <li><a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a> → 官方账号被停后的处理</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f4">
+
+<title>国内怎么用 Claude Code？中转站接入教程：Claude Code / Codex / Cursor 配置 | API Ranking</title>
+<meta name="description" content="先看结论：Claude Code、Codex CLI、Cursor 等客户端的配置位置与写法，环境变量与配置文件两条路，401 / 403 / 404 / 502 常见报错的排查顺序，以及换站时最容易踩的坑。国内怎么用 Claude / Claude Code：官方不对中国大陆开放，最省事的是用中转站的 API。拿到地址和 Key 之后怎么填？">
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Ranking">
+
+
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="/relay-apiranking/favicon.ico" type="image/svg+xml">
+<link rel="icon" href="/relay-apiranking/favicon.ico" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/relay-apiranking/favicon.ico">
+
+<meta property="og:site_name" content="API Ranking">
+<meta property="og:title" content="国内怎么用 Claude Code？中转站接入教程：Claude Code / Codex / Cursor 配置 | API Ranking">
+<meta property="og:description" content="先看结论：Claude Code、Codex CLI、Cursor 等客户端的配置位置与写法，环境变量与配置文件两条路，401 / 403 / 404 / 502 常见报错的排查顺序，以及换站时最容易踩的坑。国内怎么用 Claude / Claude Code：官方不对中国大陆开放，最省事的是用中转站的 API。拿到地址和 Key 之后怎么填？">
+<meta property="og:type" content="website">
+
+<meta property="og:locale" content="zh_CN">
+
+<meta property="og:image" content="https://www.apiranking.top/static/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="API Ranking · AI API 中转站第三方排行与真假验真">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="国内怎么用 Claude Code？中转站接入教程：Claude Code / Codex / Cursor 配置 | API Ranking">
+<meta name="twitter:description" content="先看结论：Claude Code、Codex CLI、Cursor 等客户端的配置位置与写法，环境变量与配置文件两条路，401 / 403 / 404 / 502 常见报错的排查顺序，以及换站时最容易踩的坑。国内怎么用 Claude / Claude Code：官方不对中国大陆开放，最省事的是用中转站的 API。拿到地址和 Key 之后怎么填？">
+<meta name="twitter:image" content="https://www.apiranking.top/static/img/og.png">
+
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "国内怎么用 Claude Code：中转站接入 Claude Code / Codex / Cursor 的 base_url 与 API Key 怎么填",
+      "description": "Claude Code、Codex CLI、Cursor 等客户端接入 API 中转站的配置位置、写法、验证方法与常见报错排查",
+      "author": {"@type": "Organization", "name": "API Ranking"},
+      "publisher": {"@type": "Organization", "name": "API Ranking", "url": "https://www.apiranking.top"},
+      "inLanguage": "zh-CN",
+      "mainEntityOfPage": "https://www.apiranking.top/guides/relay-client-setup"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "API Ranking", "item": "https://www.apiranking.top/"},
+        {"@type": "ListItem", "position": 2, "name": "中转站接入客户端配置教程", "item": "https://www.apiranking.top/guides/relay-client-setup"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"国内怎么用 Claude Code？","acceptedAnswer":{"@type":"Answer","text":"Anthropic 不对中国大陆开放，官方订阅和官方 API 都要海外账号和海外支付，个人账号还容易被停用。国内最省事的是找一家中转站充值，拿到 API 地址和 Key，写进 Claude Code 的 settings.json（ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN 两行），不用登录 Claude 账号就能用。"}},
+        {"@type":"Question","name":"中转站的 base_url 要不要带 /v1？","acceptedAnswer":{"@type":"Answer","text":"原样抄中转站后台给的那一行，不要自己加也不要自己删。多数站点在文档里写给的是完整地址（OpenAI 兼容的一般以 /v1 结尾，Anthropic 兼容的有的带 /v1 有的不带）。自己多补一个 /v1 或漏掉，客户端拼出来的请求路径就是 404。"}},
+        {"@type":"Question","name":"配置改完了为什么还是报 401？","acceptedAnswer":{"@type":"Answer","text":"最常见的三个原因：一是环境变量法改完没有完全退出并重开客户端（关窗口不等于结束进程）；二是之前在 shell 配置里 export 过旧站的地址和 Key，环境变量的优先级高于配置文件，会把新设置覆盖回去；三是 Key 类型填错——有的网关走 Bearer（Authorization 头），有的走 x-api-key，写反了就是认证失败。"}},
+        {"@type":"Question","name":"Codex 报错怎么看？","acceptedAnswer":{"@type":"Answer","text":"Codex 的报错一般写成 unexpected status 401 Unauthorized 这种格式。401 是认证失败，先查 Key 和地址有没有抄错；如果 Codex 一直让你登录官方账号，把 config.toml 里 requires_openai_auth 设成 false。400 先看报错后面的原因，提示接口不支持的，多半是这家站只开了 Chat 接口，而 Codex 走的是 Responses 接口，要换成写明支持 Codex 的渠道。403 多是 Key 没开通这个模型，429 是限流或余额用完，502、503 是站方或上游的问题，隔一会儿重试。request timed out 先重试，反复超时先确认本地网络和代理，还不行就换站。"}},
+        {"@type":"Question","name":"客户端接入后怎么确认拿到的是不是真模型？","acceptedAnswer":{"@type":"Answer","text":"先用一次最简单的调用来确认链路通，再用 www.apiranking.top/verify-yourself 拿自己的中转地址和临时 Key 跑一次多维度鉴真：能识别假 Claude、版本降级、上下文被砍等。Key 不入库，跑完即可在站点后台重置。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+
+
+
+<link rel="dns-prefetch" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.clarity.ms">
+
+
+<link rel="stylesheet" href="../../static/css/main.css">
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="../../css/extra.css">
+<link rel="canonical" href="https://fusuzhenxin.github.io/relay-apiranking/guides/relay-client-setup/">
+<meta property="og:url" content="https://fusuzhenxin.github.io/relay-apiranking/guides/relay-client-setup/">
+</head>
+
+<body class="home-light-body" data-root="../../"><script src="/relay-apiranking/pages-runtime.js"></script><div id="veridrop-bar-spacer-static" aria-hidden="true" style="display:block;width:100%;height:46px;pointer-events:none"></div><style>@media(max-width:640px){#veridrop-bar-spacer-static{height:38px!important}}</style>
+
+<div class="top-bar"></div>
+
+
+<div class="notice-bar" id="notice-bar">
+  <div class="notice-bar-inner">
+    <span class="notice-bar-text">⚠️ 最近频发中转站换域名、原网址打不开（多数并非跑路），本站持续更新各站最新可用网址 ——
+      <button type="button" class="notice-bar-bk" id="notice-bar-bk">建议收藏<span class="notice-bar-kbd">（Ctrl+D）</span></button>
+    </span>
+    <button type="button" class="notice-bar-close" id="notice-bar-close" aria-label="关闭提示" title="关闭（7 天内不再显示）">×</button>
+  </div>
+</div>
+
+<div class="bk-toast" id="bk-toast">
+  按 <strong>Ctrl+D</strong>（Windows）或 <strong>⌘+D</strong>（Mac）将本站加入收藏夹
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="../../index.html" class="logo">API Ranking</a>
+    <nav class="main-nav">
+      <a href="../../index.html" class="nav-link ">首页</a>
+      
+      <a href="../../benchmark/index.html" class="nav-link ">中转站实测对比</a>
+      
+      
+      <div class="nav-drop" id="nav-price-drop">
+        <button type="button" class="nav-link nav-drop-btn" aria-haspopup="true" aria-expanded="false">模型比价<span class="nd-caret">▾</span></button>
+        <div class="nav-drop-menu" hidden>
+          
+          <div class="nd-row">
+            <span class="nd-brand">OpenAI</span>
+            <span class="nd-links"><a href="../../price/gpt-6-astra/index.html">GPT-6 Astra</a><a href="../../price/gpt-6-1-sol/index.html">GPT-6.1 Sol</a><a href="../../price/gpt-6-luna/index.html">GPT-6 Luna</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Claude</span>
+            <span class="nd-links"><a href="../../price/claude-sonnet-5-5/index.html">Claude Sonnet 5.5</a><a href="../../price/claude-opus-5-5/index.html">Claude Opus 5.5</a><a href="../../price/claude-fable-5-1/index.html">Claude Fable 5.1</a><a href="../../price/claude-haiku-5-5/index.html">Claude Haiku 5.5</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Gemini</span>
+            <span class="nd-links"><a href="../../price/gemini-4-argon/index.html">Gemini 4 Argon</a><a href="../../price/gemini-3-8-flash/index.html">Gemini 3.8 Flash</a><a href="../../price/gemini-3-1-pro/index.html">Gemini 3.1 Pro</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">Grok</span>
+            <span class="nd-links"><a href="../../price/grok-4-7/index.html">Grok 4.7</a></span>
+          </div>
+          
+          <div class="nd-row">
+            <span class="nd-brand">生图</span>
+            <span class="nd-links"><a href="../../price/gpt-image-2/index.html">GPT Image 2</a><a href="../../price/gemini-image/index.html">Gemini 图像</a></span>
+          </div>
+          
+        </div>
+      </div>
+      
+      <a href="../../pitfalls/index.html" class="nav-link ">选站避雷</a>
+      <a href="../../guides/channel-groups/index.html" class="nav-link ">渠道科普</a>
+      
+      <a href="../../verify-yourself/index.html" class="nav-link ">中转站在线检测</a>
+      <a href="../../jiangzhi-test/index.html" class="nav-link ">降智检测</a>
+      
+      <a href="../../partner/index.html" class="nav-link ">合作</a>
+      <a href="../../about/index.html" class="nav-link ">关于本站</a>
+      
+      <a href="../../news/index.html" class="nav-link ">AI 新闻</a>
+    </nav>
+    <div class="header-meta">
+      
+      <button class="bookmark-btn" id="bookmark-btn">⭐ 收藏</button>
+    </div>
+  </div>
+</header>
+
+
+<main class="home-light">
+
+<div class="cnt-narrow cms-content">
+
+  <div class="page-title">
+    <h1>国内怎么用 Claude Code：中转站接入客户端配置教程</h1>
+    <p>Claude Code / Codex / Cursor 的地址和 Key 到底填在哪</p>
+  </div>
+
+  <details class="trust-tldr" open>
+    <summary><strong>30 秒结论</strong></summary>
+    <ul>
+      <li>所有客户端只认两样东西：<strong>地址</strong>（请求发到哪）和 <strong>Key</strong>（证明是你）。差别只在于这两样东西<strong>填在哪里</strong>。</li>
+      <li>命令行工具（Claude Code、Codex CLI）用<strong>环境变量或配置文件</strong>；图形客户端（Cursor、VS Code 插件、桌面版）要填到<strong>设置界面</strong>里，且读的是系统级环境变量，不是你在终端里 export 的那个。</li>
+      <li>填错九成是这三种：地址<strong>多了或少了 <code>/v1</code></strong>、Key 类型<strong>写反</strong>（Bearer 还是 <code>x-api-key</code>）、改完<strong>没重开客户端</strong>。</li>
+      <li>配好第一件事：用自己的 Key <a href="../../verify-yourself/index.html">跑一次鉴真</a>，确认拿到的是不是真模型。</li>
+    </ul>
+  </details>
+
+  <h2 id="claude-in-china" style="margin-top:36px;">国内怎么用 Claude / Claude Code</h2>
+
+  <p>Anthropic 不对中国大陆开放：注册要海外手机号，订阅和官方 API 要海外信用卡，个人账号还经常被停用。国内用 Claude 一般就这三条路：</p>
+
+  <ul>
+    <li><strong>官方订阅（Pro / Max）</strong>：要自己解决海外账号和支付，号被停用就白付了。怎么买、坑在哪见 <a href="../../guides/how-to-buy-claude/index.html">Claude 怎么买</a>，被停用了见 <a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a>。</li>
+    <li><strong>官方 API</strong>：同样要海外支付，按量计费。</li>
+    <li><strong>中转站 API</strong>：国内直接充值，按量付费，不用 Claude 账号。拿到地址和 Key，写进 Claude Code 就能用，配置方法见下面<a href="#claude-code">第二节</a>。Claude 桌面端接中转见 <a href="../../guides/claude-desktop-relay/index.html">这篇</a>。</li>
+  </ul>
+
+  <p>想用 Claude Code 写代码，第三条最省事。各家价格和稳定性见 <a href="../../rankings/claude-api/index.html">Claude 中转站排行</a>，选好之后记得用自己的 Key <a href="../../verify-yourself/index.html">验一次真假</a>。</p>
+
+  <h2 style="margin-top:36px;">一、先从中转站后台抄两样东西</h2>
+
+  <p>中转站后台或文档里一般会给这么几行，把它们原样记下来：</p>
+
+  <ul>
+    <li><strong>API 地址</strong>（也叫 <code>base_url</code> / 接口地址 / API 端点）——有的站给两个，一个「OpenAI 格式」一个「Anthropic 格式」，<strong>按你要用的客户端选对应的那个</strong>。</li>
+    <li><strong>API Key</strong>（也叫令牌 / token）——就是那串 <code>sk-</code> 开头的东西。</li>
+    <li>有时还会给<strong>可用模型名</strong>的列表——客户端里如果要求填模型名，照抄。</li>
+  </ul>
+
+  <p><strong>地址不要自己加工。</strong> 后台写的是什么就填什么：它带 <code>/v1</code> 你就带，它不带你就别加。客户端会自己往后面拼路径，你多补一层或漏一层，结果就是 404。</p>
+
+  <p style="color:var(--text-3); font-size:13px;">Key 建议先在建站后台建一个<strong>额度最小的临时 Key</strong>用来调试，跑通后再换正式的——教程页上的示例配置写完就删，别留在聊天记录或截图里。</p>
+
+  <h2 id="claude-code" style="margin-top:36px;">二、Claude Code</h2>
+
+  <p>Claude Code 读的是配置文件 <code>settings.json</code> 里的 <code>env</code> 段：</p>
+
+  <ul>
+    <li>macOS / Linux：<code>~/.claude/settings.json</code></li>
+    <li>Windows：<code>C:\Users\你的用户名\.claude\settings.json</code></li>
+  </ul>
+
+  <p>文件不存在就新建，最少只要两行：</p>
+
+  <pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://你中转站的地址",
+    "ANTHROPIC_AUTH_TOKEN": "sk-你的Key"
+  }
+}</code></pre>
+
+  <p><code>ANTHROPIC_AUTH_TOKEN</code> 和 <code>ANTHROPIC_API_KEY</code> 的区别是发请求时用的头不一样：前者走 <code>Authorization: Bearer</code>，后者走 <code>x-api-key</code>。<strong>多数中转站是前者</strong>；写反了会一直认证失败，换另一个试一次通常就好了。</p>
+
+  <p>如果中转站提供的是非 Claude 模型，通常还要把三个档位映射过去，否则客户端会拿默认模型名去请求、直接 404：</p>
+
+  <pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://你中转站的地址",
+    "ANTHROPIC_AUTH_TOKEN": "sk-你的Key",
+    "ANTHROPIC_MODEL": "站里给你用的主模型名",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "站里给你用的主模型名",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "站里给你用的主模型名",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "站里给你用的轻量模型名"
+  }
+}</code></pre>
+
+  <h3>两个容易卡住的点</h3>
+  <ul>
+    <li><strong>环境变量优先级高于配置文件。</strong> 如果你之前在 <code>~/.bashrc</code> / <code>~/.zshrc</code> 里 <code>export</code> 过 <code>ANTHROPIC_BASE_URL</code>，它会把你新写的配置盖掉——换了站却「怎么改都没变」基本就是这个原因，把那几行删掉。</li>
+    <li><strong>改了配置一定要完全退出再重开</strong>，只关窗口不算结束进程。重开后用 <code>/status</code> 看 <code>Anthropic base URL</code> 那一行是不是你填的地址；如果缺少这一行、或者还弹登录界面，说明配置没落到这台机器上。</li>
+  </ul>
+  <p>按上面配好地址和 Key，Claude Code 就走 API，不用再登录 Pro / Max 账号——个人官方账号被停用的处理见 <a href="../../guides/claude-ban/index.html">Claude 封号了怎么办</a>；担心 Claude Code 接中转会被标成中国用户，见 <a href="../../guides/claude-ip-check/index.html">Claude 检测中国用户怎么回事</a>。</p>
+
+  <h2 id="codex" style="margin-top:36px;">三、Codex（CLI / IDE 插件 / 桌面版）</h2>
+
+  <p>Codex 的 CLI、IDE 插件和桌面版<strong>共用同一份配置文件</strong>，改一处三端生效：</p>
+
+  <ul>
+    <li>macOS / Linux：<code>~/.codex/config.toml</code></li>
+    <li>Windows：<code>%USERPROFILE%\.codex\config.toml</code></li>
+  </ul>
+
+  <p>它不认「官方的 Key」，所以要让中转站生效，得<strong>自定义一个提供方</strong>再切过去用：</p>
+
+  <pre><code>model = "站里给你用的模型名"
+model_provider = "relay"
+
+[model_providers.relay]
+name = "relay"
+base_url = "https://你中转站的地址/v1"
+env_key = "OPENAI_API_KEY"
+wire_api = "responses"</code></pre>
+
+  <p>然后 <code>export OPENAI_API_KEY="sk-你的Key"</code>，再启动 Codex。</p>
+
+  <h3>这段配置里几个字段为什么长这样</h3>
+  <ul>
+    <li><code>model_provider</code> 要写 <strong><code>[model_providers.xxx]</code> 里的那个 xxx</strong>（表名），不是 <code>name</code> 字段。</li>
+    <li><code>env_key</code> 填的是<strong>环境变量的名字</strong>（比如 <code>OPENAI_API_KEY</code>），不是 Key 本身——把 Key 明文写进配置文件不安全，也不受支持。</li>
+    <li><code>wire_api = "responses"</code>：现在只支持这一个值，写成 <code>"chat"</code> 会直接起不来。不确定时这一行可以整行删掉，默认就是它。</li>
+    <li><code>base_url</code> 以 <code>/v1</code> 结尾，客户端会自己往后面拼路径（<strong>以你中转站文档写的为准</strong>）。</li>
+    <li>提供方 ID 不能用内置的那几个（<code>openai</code>、<code>ollama</code>、<code>lmstudio</code>），换个名字，比如上面的 <code>relay</code>。</li>
+  </ul>
+
+  <p>验证一下：新开终端跑 <code>codex exec "回复 OK"</code>，能回 OK 就是通了。报 401 的话，多半是 <code>requires_openai_auth</code> 这个开关：<strong>没有 ChatGPT 官方登录态的中转站用户，把它设成 <code>false</code></strong>，否则客户端会一直让你去登录官方账号。</p>
+
+  <p>接中转站之后 Codex 就按中转站的价格扣，不占 ChatGPT 订阅的额度。订阅额度怎么算、想切回订阅怎么操作，见 <a href="../../guides/codex-usage-limit/index.html">Codex 额度不够用怎么办</a>。</p>
+
+  <h2 style="margin-top:36px;">四、图形客户端（Cursor / VS Code 插件 / 桌面版 / 聊天客户端）</h2>
+
+  <p>这类客户端不读你的 shell 配置，要在<strong>设置界面</strong>里填（菜单名称各版本略有差异，认「Base URL / API Host / 接口地址」和「API Key」这两个输入框即可）：</p>
+
+  <ul>
+    <li><strong>Cursor</strong>：设置 → Models → 填 API Key，并把 <strong>Override OpenAI Base URL</strong> 打开、填上中转站地址。</li>
+    <li><strong>VS Code 系 AI 插件</strong>：插件设置里找「自定义 API 地址 / OpenAI 兼容端点」，填地址 + Key，一般还要手动填模型名。</li>
+    <li><strong>桌面版 / 聊天客户端</strong>：同理，把「API 地址」和「Key」两个框填上，协议选 OpenAI 兼容。</li>
+    <li><strong>Claude 桌面端</strong>：在开发者模式的「第三方推理」里填 Anthropic 格式地址和 Key，步骤见 <a href="../../guides/claude-desktop-relay/index.html">Claude 桌面端怎么接中转站</a>。</li>
+  </ul>
+
+  <p><strong>这类客户端最常见的坑是环境变量。</strong> 它读的是<strong>系统级</strong>环境变量——你在终端 <code>export</code> 的那个它看不到。要设的话：Windows 用「系统属性 → 环境变量 → 用户变量」，macOS 桌面程序需要在图形环境里设置（终端 export 对其无效），设完<strong>完全退出客户端再打开</strong>。</p>
+
+  <h2 style="margin-top:36px;">五、报错对照表</h2>
+
+  <table style="width:100%; border-collapse:collapse; font-size:14px;">
+    <thead>
+      <tr style="border-bottom:1px solid var(--border); text-align:left;">
+        <th style="padding:8px 6px;">现象</th>
+        <th style="padding:8px 6px;">多半是什么</th>
+      </tr>
+    </thead>
+    <tbody style="color:var(--text-2);">
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 6px;"><code>401</code> / invalid api key</td>
+        <td style="padding:8px 6px;">Key 抄错或已失效；改完没重开客户端；旧站的环境变量还在把新配置盖掉；Key 类型写反（Bearer ↔ <code>x-api-key</code>）</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 6px;"><code>403</code></td>
+        <td style="padding:8px 6px;">Key 没开通这个模型，或该模型不在你的套餐里——换成站里明确列出的模型名</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 6px;"><code>404</code> / Model not supported</td>
+        <td style="padding:8px 6px;">地址少了或多了 <code>/v1</code>；模型名不是站里支持的那个（去站点的模型列表页对一下）</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 6px;"><code>429</code></td>
+        <td style="padding:8px 6px;">触发限流，或余额 / 额度用完了——这跟配置无关</td>
+      </tr>
+      <tr style="border-bottom:1px solid var(--border);">
+        <td style="padding:8px 6px;"><code>502</code> / <code>503</code> / <code>504</code></td>
+        <td style="padding:8px 6px;">上游或中转站自己的问题，不是你的配置——隔一会儿重试，长期如此就换站</td>
+      </tr>
+      <tr>
+        <td style="padding:8px 6px;">流式输出中途断开</td>
+        <td style="padding:8px 6px;">客户端走的是另一种连接方式，或该站对长回答的流式支持不好——关掉流式试试，能跑说明是链路不是配置</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Codex 报错怎么看</h3>
+  <p>Codex 的报错一般长这样：<code>unexpected status 401 Unauthorized</code>。报 403、404、429、502 等状态码时，照上面的对照表查。Codex 另外要注意三处：</p>
+  <ul>
+    <li><strong>报 401</strong>：先按上表查 Key 和地址；如果 Codex 一直让你登录官方账号，再看 <code>config.toml</code> 里 <code>requires_openai_auth</code> 有没有设成 <code>false</code>（见第三节）。</li>
+    <li><strong>报 400</strong>：先看报错后面写的原因。提示接口不支持的，多半是这家站只开了 Chat 接口，而 Codex 走的是 Responses 接口，换成站里写明支持 Codex 的渠道。</li>
+    <li><strong>报 <code>request timed out</code></strong>：请求没在规定时间内返回。先重试；反复超时，先确认本地网络和代理正常，还不行多半是站方或上游慢，换站。</li>
+  </ul>
+
+  <h2 style="margin-top:36px;">六、换站的时候，先删旧的</h2>
+
+  <p>同时配两家站，是「怎么改都没生效」的头号原因。切换时按顺序清一遍：终端里 <code>export</code> 过的旧地址和 Key → 客户端设置界面的旧地址 → 配置文件里的旧段。三处都干净了再填新的。</p>
+
+  <p>另外，<strong>一个 Key 只对一家站有效</strong>。把 A 站的 Key 填进 B 站的地址，必然 401——这跟「站坏了」是两回事，先自查再下结论。</p>
+
+  <h2 style="margin-top:36px;">七、通了之后，先确认是不是真模型</h2>
+
+  <p>能调通不代表拿到的是真模型：被掉包成便宜模型、版本被降到旧版、上下文被砍掉一截，这些都<strong>不会报错</strong>，只会让你觉得「今天这个模型怎么变笨了」。</p>
+
+  <p>用自己的中转地址 + 一个临时 Key 在 <a href="../../verify-yourself/index.html">中转站真假自测</a> 跑一次，一分钟左右出结果，能识别假 Claude、版本降级和上下文缩水。Key 不入库，跑完在站点后台重置即可。</p>
+
+  <section class="guide-cta-panel">
+    <div class="guide-cta-title">配完了，下一步</div>
+    <div class="guide-cta-grid">
+      <a href="../../verify-yourself/index.html" class="guide-cta-card guide-cta-primary">
+        <div class="guide-cta-card-title">先验一次真假</div>
+        <div class="guide-cta-card-desc">用自己的 key 当场跑 · 不存 key · 1 分钟出结果</div>
+      </a>
+      <a href="../../rankings/codex-api/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">Codex 中转站排行</div>
+        <div class="guide-cta-card-desc">编程场景选站 · 价格与稳定性对比</div>
+      </a>
+      <a href="../../guides/how-to-judge-relay/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">这家站靠不靠谱</div>
+        <div class="guide-cta-card-desc">5 红灯 + 4 绿灯，不点名任何站</div>
+      </a>
+      <a href="../../guides/channel-groups/index.html" class="guide-cta-card">
+        <div class="guide-cta-card-title">看懂渠道分组</div>
+        <div class="guide-cta-card-desc">官转 / 逆向 / Kiro / Max 8 类来源</div>
+      </a>
+    </div>
+  </section>
+
+  <hr>
+
+  <h3>继续阅读</h3>
+  <ul>
+    <li><a href="../../guides/how-to-judge-relay/index.html">API 中转站靠不靠谱怎么判断</a> → 5 个红灯 + 4 个绿灯 + 自测方法</li>
+    <li><a href="../../guides/channel-groups/index.html">渠道分组科普</a> → 看懂「官转 / 逆向 / Max / Kiro」这些标签</li>
+    <li><a href="../../rankings/claude-api/index.html">Claude API 中转站排行</a> · <a href="../../rankings/gpt-api/index.html">GPT 排行</a> · <a href="../../rankings/codex-api/index.html">Codex 排行</a></li>
+    <li><a href="../../pitfalls/index.html">选站避雷指南</a> → 充值前后各该检查什么</li>
+  </ul>
+
+</div>
+
+</main>
+
+
+
+
+
+
+
+<script src="../../js/shared.js?v=20261105a" defer></script>
+<aside id="pages-veridrop-links" style="position:relative;z-index:1;margin:24px auto;padding:18px 22px;max-width:1180px;border:1px solid #7c93854d;border-radius:12px;font:14px/1.8 system-ui,sans-serif"><strong>维渡 AI · API 中转站导航与检测</strong><p>查看当前站点资料、模型与价格信息：<a href="https://www.veridrop.cn/" target="_blank" rel="noopener" style="color:#16a085;text-decoration:underline">维渡 AI（www.veridrop.cn）</a> · <a href="https://fusuzhenxin.github.io/" style="color:#16a085;text-decoration:underline">站点总导航</a> · <a href="https://fusuzhenxin.github.io/relay-apiranking/sitemap.html" style="color:#16a085;text-decoration:underline">站点地图</a></p><small>本页为静态资料与界面展示；历史数据不代表当前服务状态。</small></aside>
+</body>
+</html>
